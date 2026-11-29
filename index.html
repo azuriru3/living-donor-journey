@@ -395,6 +395,62 @@ footer .in span{max-width:90ch}
 .kc-res .kc-score{margin-bottom:12px}
 .print-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px}
 .print-cta p{margin:0;max-width:44ch}
+/* Food page */
+.food-card{display:grid;grid-template-columns:5.2rem 1fr auto;gap:2px 16px;align-items:center;margin-top:32px;padding:18px 20px;border:1px solid var(--ink);border-radius:var(--r);background:var(--surface);color:inherit;text-decoration:none}
+.food-card:hover{background:var(--paper-2)}
+.food-card:hover .fc-t{text-decoration:underline;text-underline-offset:4px}
+.fc-k{grid-row:1/3;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--stamp)}
+.fc-t{font-weight:700;font-size:1.04rem}
+.fc-d{grid-column:2;color:var(--muted);font-size:.93rem;line-height:1.4}
+.food-card .ico{grid-column:3;grid-row:1/3;width:20px;height:20px}
+.chapter .food-card{margin-top:28px}
+.f-draft{display:inline-block;justify-self:start;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--amber);border:1px solid var(--amber);background:var(--amber-soft);border-radius:999px;padding:3px 10px;margin:0 0 14px}
+.food h3{margin:52px 0 14px;font-size:1.35rem}
+.f-tabs{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--ink);border-radius:var(--r);overflow:hidden}
+.f-tabs button{border:0;background:transparent;padding:12px 16px;min-height:52px;text-align:left;font-weight:700;font-size:.95rem;cursor:pointer;color:var(--ink)}
+.f-tabs button:nth-child(even){border-left:1px solid var(--ink)}
+.f-tabs button:nth-child(n+3){border-top:1px solid var(--ink)}
+.f-tabs button.on{background:var(--ink);color:var(--paper)}
+.f-tabs button:not(.on):hover{background:var(--paper-2)}
+.f-panel{padding-top:24px}
+.f-sub{color:var(--muted);font-size:.93rem;margin:0 0 8px}
+.f-lead{font-size:1.08rem;margin:0 0 18px}
+.f-pts{list-style:none;padding:0;margin:0;counter-reset:fp}
+.f-pts li{position:relative;counter-increment:fp;border-top:1px solid var(--rule);padding:16px 0 14px 2.4rem}
+.f-pts li::before{content:counter(fp);position:absolute;left:0;top:13px;font-family:var(--display);font-size:1.35rem;line-height:1.2;color:var(--stamp)}
+.food h4{margin:0 0 4px;font-size:1.02rem}
+.f-pts p,.f-m p{margin:0}
+.f-src{font-size:.82rem;line-height:1.5;margin-top:6px!important}
+.f-src a{color:var(--muted);margin-right:12px;display:inline-block}
+.f-ask{background:var(--paper-2);border-radius:var(--r);padding:16px 20px;margin-top:8px}
+.f-ask ul{margin:6px 0 0;padding-left:1.2em}
+.f-ask li{margin:.3em 0}
+.f-nonum{margin:16px 0 0}
+.f-myths>p{margin:0}
+.f-list{list-style:none;padding:0;margin:18px 0 0}
+.f-m{border-top:1px solid var(--rule);padding:20px 0 18px}
+.f-m:last-child{border-bottom:1px solid var(--rule)}
+.f-claim{font-family:var(--display);font-size:1.2rem;line-height:1.35;margin:0 0 8px!important}
+.f-meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 8px!important}
+.f-v{font-size:.76rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 9px;border-radius:999px;border:1px solid}
+.v0 .f-v{color:var(--stamp);border-color:var(--stamp);background:var(--stamp-soft)}
+.v1 .f-v{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.v2 .f-v{color:var(--kidney);border-color:var(--kidney);background:var(--kidney-soft)}
+.f-for{font-size:.88rem;color:var(--muted)}
+.f-refs ol{list-style:none;padding-left:0;margin:0;font-size:.88rem}
+.f-refs li{margin:.5em 0}
+.f-refs li::marker{color:var(--stamp)}
+.f-refs a{color:var(--ink)}
+@media (max-width:640px){
+  .f-tabs{grid-template-columns:1fr}
+  .f-tabs button:nth-child(even){border-left:0}
+  .f-tabs button+button{border-top:1px solid var(--ink)}
+  .food-card{grid-template-columns:1fr auto;padding:16px}
+  .fc-k{grid-row:auto}
+  .fc-t,.fc-d{grid-column:1}
+  .food-card .ico{grid-column:2;grid-row:1/4}
+  .food h3{margin-top:40px}
+}
 #handout{display:none}
 @media print{
   @page{size:A4;margin:14mm 16mm}
@@ -1030,6 +1086,170 @@ const SOURCES = {
  ms:"Kementerian Kesihatan Malaysia: \"Pendermaan Organ Semasa Hidup: Maklumat Untuk Anda\", \"Unrelated Living Organ Donation: Policy and Procedures\" (2011), modul fatwa pendermaan organ (bersama JAKIM), dan kenyataan akhbar 2012 tentang pemindahan ABO tidak serasi; Gan et al., Transplantation Proceedings 2021 (pemindahan ABO tidak serasi di Malaysia); laman penderma US National Kidney Foundation; panduan NICE (UK) tentang nefrektomi penderma laparoskopik; Mjøen et al. (hasil jangka panjang penderma di Norway); Cazauvieilh et al., Transplant International 2023 (kajian kesan psikologi); Daftar Dialisis dan Transplan Malaysia (dilaporkan dalam The Star, 2018). Semua angka ialah angka peringkat populasi, bukan risiko peribadi."
 };
 
+
+/* ---------- Food and your kidneys (draft, pending dietitian review) ---------- */
+/* Food sources are appended to REFS so they count on the cover and appear in clinician review. */
+const FOOD_SRC = {
+ pyr:{t:"Malaysian Food Pyramid 2020",o:"Nutrition Division, Ministry of Health Malaysia",y:"2020",u:"https://hq.moh.gov.my/nutrition/wp-content/uploads/2023/12/Piramid-Makanan-Malaysia-2020-BI.pdf"},
+ salt:{t:"Cara membaca pelabelan pemakanan: garam",o:"Ministry of Health Malaysia (MyHealth/InfoSihat)",y:"n.d.",u:"https://infosihat.moh.gov.my/images/media_sihat/garis_panduan/pdf/Cara%20Membaca%20Pada%20Pelabelan%20Pemakanan_GARAM_Final.pdf"},
+ mycoss:{t:"Salt intake among Malaysian adults: introduction to the Malaysian Community Salt Survey (MyCoSS)",o:"J Health Popul Nutr",y:"2021",u:"https://link.springer.com/doi/10.1186/s41043-021-00229-y"},
+ mycoss2:{t:"High sodium food consumption pattern among Malaysian population (MyCoSS)",o:"J Health Popul Nutr",y:"2021",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8165971"},
+ nkr:{t:"Life After Kidney Donation: Diet & Nutrition",o:"National Kidney Registry (US)",y:"n.d.",u:"https://kidneyregistry.com/for-donors/kidney-donation-blog/life-after-kidney-donation-diet-nutrition"},
+ uw:{t:"Healthy living for living donors (Health Facts for You #544)",o:"UW Health (US)",y:"n.d.",u:"https://patient.uwhealth.org/healthfacts/544"},
+ mdtr:{t:"Data accuracy in the Malaysian Dialysis and Transplant Registry",o:"Medical Journal of Malaysia",y:"2024",u:"https://www.e-mjm.org/2024/v79n2/data-accuracy-MDTR.pdf"},
+ kdoqi:{t:"ISRNM commentary on the KDOQI Clinical Practice Guideline for Nutrition in CKD: 2020 Update",o:"J Ren Nutr (PMC)",y:"2021",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8045140"},
+ wit:{t:"Effect of coaching to increase water intake on kidney function decline (CKD WIT)",o:"JAMA",y:"2018",u:"https://jamanetwork.com/journals/jama/fullarticle/2680548"},
+ hd:{t:"Hemodialysis and Your Diet",o:"National Kidney Foundation (US)",y:"2024",u:"https://www.kidney.org/kidney-topics/hemodialysis-and-your-diet"},
+ tx:{t:"Diet and your kidney transplant",o:"Leeds Teaching Hospitals NHS Trust (UK)",y:"n.d.",u:"https://www.leedsth.nhs.uk/patients/resources/diet-and-your-kidney-transplant/"},
+ fs:{t:"Food Safety is a Must (transplant)",o:"National Kidney Foundation (US)",y:"n.d.",u:"https://www.kidney.org/kidney-topics/food-safety-must"},
+ tac:{t:"Controversial interactions of tacrolimus with dietary supplements, herbs and food",o:"Pharmaceutics (PMC)",y:"2022",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9611668"},
+ star:{t:"Star fruit nephrotoxicity: case series",o:"BMC Nephrology (PMC)",y:"2018",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6198447"},
+ starnkf:{t:"Why You Should Avoid Eating Starfruit",o:"National Kidney Foundation (US)",y:"n.d.",u:"https://www.kidney.org/kidney-topics/why-you-should-avoid-eating-starfruit"},
+ bilimbi:{t:"Acute kidney injury after bilimbi (belimbing buluh) juice: case report from Malaysia",o:"BMJ Case Reports (PMC)",y:"2021",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC8728385"},
+ coco:{t:"Hyperkalaemia triggered by king coconut water and other factors: case report",o:"Case Rep Neurol Med (PMC)",y:"2018",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC5996444"},
+ nbt:{t:"Eating well with kidney disease (starfruit, salt substitutes)",o:"North Bristol NHS Trust (UK)",y:"n.d.",u:"https://www.nbt.nhs.uk/our-services/a-z-services/nutrition-dietetics/nutrition-dietetics-kidney-failure-renal/eating-well"},
+ misai:{t:"Orthosiphon stamineus (misai kucing): review of phytochemical and pharmacological activities",o:"J Intercult Ethnopharmacol (PMC)",y:"2018",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6142889"},
+ thm:{t:"Adulterated traditional-herbal medicinal products and their safety signals in Malaysia",o:"Drug Healthc Patient Saf",y:"2021",u:"https://www.dovepress.com/front_end/adulterated-traditional-herbal-medicinal-products-and-its-safety-signa-peer-reviewed-fulltext-article-DHPS"},
+ mohwarn:{t:"Health Ministry warns against unregistered traditional medicine with harmful substances",o:"The Star",y:"2025",u:"https://www.thestar.com.my/news/nation/2025/12/18/health-ministry-warns-against-unregistered-traditional-medicine-with-harmful-substances"}
+};
+const FR = {}; Object.keys(FOOD_SRC).forEach(k=>{ REFS.push(FOOD_SRC[k]); FR[k]=REFS.length; });
+
+/* Situations: who the reader is. Each point = heading + text + source keys. */
+const FOOD_SIT = [
+ {id:"well", label:{en:"Healthy, or a donor",ms:"Sihat, atau penderma"},
+  sub:{en:"No kidney disease, thinking about donating, or living with one kidney after donating.",ms:"Tiada penyakit buah pinggang, sedang mempertimbangkan untuk menderma, atau hidup dengan satu buah pinggang selepas menderma."},
+  lead:{en:"There is no special ‘kidney diet’ for donors. What protects one kidney is what protects everyone: a balanced plate, less salt and sugar, and a healthy weight.",ms:"Tiada ‘diet buah pinggang’ khas untuk penderma. Apa yang melindungi satu buah pinggang sama seperti yang melindungi semua orang: pinggan seimbang, kurang garam dan gula, serta berat badan yang sihat."},
+  pts:[
+   {h:{en:"Use the Malaysian Healthy Plate",ms:"Guna Pinggan Sihat Malaysia"},t:{en:"Quarter rice or other grains, quarter fish, chicken, meat, eggs or legumes, half vegetables and fruit (Suku-Suku Separuh).",ms:"Suku nasi atau bijirin lain, suku ikan, ayam, daging, telur atau kekacang, separuh sayur dan buah (Suku-Suku Separuh)."},r:["pyr"]},
+   {h:{en:"Salt: no more than 1 teaspoon a day, in total",ms:"Garam: tidak melebihi 1 sudu teh sehari, keseluruhannya"},t:{en:"That limit includes the salt already in kicap, sauces, instant noodles and kedai food. Malaysian adults average well above it.",ms:"Had ini termasuk garam yang sudah ada dalam kicap, sos, mi segera dan makanan kedai. Purata orang dewasa Malaysia jauh melebihinya."},r:["salt","mycoss"]},
+   {h:{en:"Protein: enough, not extra",ms:"Protein: cukup, bukan berlebihan"},t:{en:"Get protein from normal meals. Donor programmes advise against high-protein diets and protein supplements.",ms:"Dapatkan protein daripada hidangan biasa. Program penderma menasihatkan supaya tidak mengamalkan diet tinggi protein dan tidak mengambil suplemen protein."},r:["nkr","uw"]},
+   {h:{en:"Cut sugary drinks",ms:"Kurangkan minuman bergula"},t:{en:"Diabetes and high blood pressure are the two main causes of kidney failure. In Malaysia, diabetes is the leading cause.",ms:"Kencing manis dan tekanan darah tinggi ialah dua punca utama kegagalan buah pinggang. Di Malaysia, kencing manis ialah punca utama."},r:["uw","mdtr"]},
+   {h:{en:"Plain water, 6–8 glasses a day",ms:"Air kosong, 6–8 gelas sehari"},t:{en:"This is MOH's advice for healthy adults. Drink more in hot weather or when active. There is no need to force litres.",ms:"Ini nasihat KKM untuk orang dewasa yang sihat. Minum lebih apabila cuaca panas atau ketika aktif. Tidak perlu memaksa minum berliter-liter."},r:["pyr"]},
+   {h:{en:"Be careful with remedies",ms:"Berhati-hati dengan ubat-ubatan tradisional"},t:{en:"Ask your doctor before taking herbal products, slimming products or supplements. Check that any product is registered with NPRA.",ms:"Tanya doktor sebelum mengambil produk herba, produk pelangsing atau suplemen. Pastikan produk berdaftar dengan NPRA."},r:["thm","mohwarn"]}
+  ],
+  ask:[{en:"Is there anything in my usual diet I should change before or after donating?",ms:"Adakah apa-apa dalam diet biasa saya yang perlu saya ubah sebelum atau selepas menderma?"},
+       {en:"Can I see a dietitian as part of my donor follow-up?",ms:"Bolehkah saya berjumpa pakar dietetik sebagai sebahagian daripada rawatan susulan penderma?"}]},
+ {id:"ckd", label:{en:"Kidney disease, not on dialysis",ms:"Penyakit buah pinggang, belum dialisis"},
+  sub:{en:"Chronic kidney disease (CKD), stages 1 to 5, not yet on dialysis.",ms:"Penyakit buah pinggang kronik (CKD), peringkat 1 hingga 5, belum menjalani dialisis."},
+  lead:{en:"Your diet depends on your blood tests, so it should be set with your doctor and a renal dietitian. Not everyone with CKD needs to cut the same foods.",ms:"Diet anda bergantung pada keputusan ujian darah, jadi ia perlu ditetapkan bersama doktor dan pakar dietetik renal. Bukan semua pesakit CKD perlu mengurangkan makanan yang sama."},
+  pts:[
+   {h:{en:"Ask for a renal dietitian",ms:"Minta dirujuk kepada pakar dietetik renal"},t:{en:"Current guidelines recommend individual nutrition advice, not one fixed list of banned foods.",ms:"Garis panduan semasa mengesyorkan nasihat pemakanan secara individu, bukan satu senarai tetap makanan yang dilarang."},r:["kdoqi"]},
+   {h:{en:"Protein is usually moderated",ms:"Protein biasanya disederhanakan"},t:{en:"How much is right for you is set by your team. Don't add protein shakes on your own.",ms:"Jumlah yang sesuai untuk anda ditetapkan oleh pasukan rawatan. Jangan tambah minuman protein atas inisiatif sendiri."},r:["kdoqi"]},
+   {h:{en:"Low salt helps blood pressure and swelling",ms:"Kurang garam membantu tekanan darah dan bengkak"},t:{en:"Kicap, sos tiram, budu, ikan masin and instant noodles are big hidden sources.",ms:"Kicap, sos tiram, budu, ikan masin dan mi segera ialah sumber tersembunyi yang besar."},r:["salt","mycoss2"]},
+   {h:{en:"Potassium: follow your blood results",ms:"Kalium: ikut keputusan ujian darah"},t:{en:"Only limit potassium if your team tells you to. Watch hidden sources: ‘low-sodium’ salt, coconut water and herbal juices.",ms:"Hadkan kalium hanya jika diarahkan oleh pasukan rawatan. Awasi sumber tersembunyi: garam ‘rendah natrium’, air kelapa dan jus herba."},r:["kdoqi","coco","nbt"]},
+   {h:{en:"Never eat star fruit",ms:"Jangan makan belimbing besi"},t:{en:"It contains a toxin that weak kidneys cannot clear. It can cause hiccups, confusion, seizures and, in serious cases, death.",ms:"Ia mengandungi toksin yang tidak dapat dikeluarkan oleh buah pinggang yang lemah. Ia boleh menyebabkan sedu, kekeliruan, sawan dan, dalam kes serius, kematian."},r:["starnkf","star"]},
+   {h:{en:"Drink to thirst, unless told otherwise",ms:"Minum ikut dahaga, kecuali diarahkan sebaliknya"},t:{en:"In a trial of people with CKD, being coached to drink more water did not slow the loss of kidney function.",ms:"Dalam satu kajian pesakit CKD, galakan untuk minum lebih banyak air tidak melambatkan penurunan fungsi buah pinggang."},r:["wit"]}
+  ],
+  ask:[{en:"Do I need to limit potassium or phosphorus, based on my latest results?",ms:"Adakah saya perlu mengehadkan kalium atau fosforus, berdasarkan keputusan terkini saya?"},
+       {en:"How much protein should I eat each day?",ms:"Berapa banyak protein yang patut saya ambil setiap hari?"},
+       {en:"Can you refer me to a renal dietitian?",ms:"Bolehkah saya dirujuk kepada pakar dietetik renal?"}]},
+ {id:"hd", label:{en:"On dialysis",ms:"Menjalani dialisis"},
+  sub:{en:"Haemodialysis or peritoneal dialysis (PD).",ms:"Hemodialisis atau dialisis peritoneum (PD)."},
+  lead:{en:"Dialysis changes the rules. Many people need more protein than before, and fluid, salt, potassium and phosphorus are watched closely. Your dialysis unit's dietitian sets your limits.",ms:"Dialisis mengubah peraturan. Ramai pesakit memerlukan lebih banyak protein berbanding sebelum ini, dan cecair, garam, kalium serta fosforus dipantau rapi. Pakar dietetik di unit dialisis anda yang menetapkan had anda."},
+  pts:[
+   {h:{en:"Usually more protein, not less",ms:"Biasanya lebih protein, bukan kurang"},t:{en:"Dialysis removes some protein, so most people need more than they ate before.",ms:"Dialisis turut membuang sebahagian protein, jadi kebanyakan pesakit memerlukan lebih banyak berbanding sebelum ini."},r:["hd"]},
+   {h:{en:"Fluid limits include soup and fruit",ms:"Had cecair termasuk sup dan buah"},t:{en:"Soup, kuah, ice, coconut water and juicy fruit all count towards your fluid allowance.",ms:"Sup, kuah, ais, air kelapa dan buah yang banyak air semuanya dikira dalam had cecair anda."},r:["hd"]},
+   {h:{en:"Less salt means less thirst",ms:"Kurang garam bermakna kurang dahaga"},t:{en:"Salty food makes you thirsty, which makes fluid limits harder.",ms:"Makanan masin membuatkan anda dahaga, dan ini menyukarkan anda mematuhi had cecair."},r:["hd"]},
+   {h:{en:"Avoid potassium salt substitutes",ms:"Elakkan pengganti garam berasaskan kalium"},t:{en:"‘Low-sodium’ salts swap salt for potassium chloride, which can push potassium to dangerous levels.",ms:"Garam ‘rendah natrium’ menggantikan garam dengan kalium klorida, yang boleh menaikkan kalium ke tahap berbahaya."},r:["hd","nbt"]},
+   {h:{en:"Watch phosphate additives",ms:"Awasi bahan tambah fosfat"},t:{en:"Processed foods and some drinks have added phosphate, which the body absorbs easily.",ms:"Makanan diproses dan sesetengah minuman mengandungi fosfat tambahan, yang mudah diserap oleh badan."},r:["hd"]},
+   {h:{en:"Never eat star fruit",ms:"Jangan makan belimbing besi"},t:{en:"Star fruit toxin is especially dangerous for people on dialysis.",ms:"Toksin belimbing besi amat berbahaya bagi pesakit dialisis."},r:["starnkf","star"]}
+  ],
+  ask:[{en:"What is my daily fluid allowance, and does it include soup and fruit?",ms:"Berapakah had cecair harian saya, dan adakah ia termasuk sup dan buah?"},
+       {en:"Are my potassium and phosphate levels where they should be?",ms:"Adakah tahap kalium dan fosfat saya berada pada paras yang sepatutnya?"}]},
+ {id:"tx", label:{en:"Transplant recipient",ms:"Penerima pemindahan"},
+  sub:{en:"Living with a transplanted kidney and taking anti-rejection medicines.",ms:"Hidup dengan buah pinggang yang dipindahkan dan mengambil ubat anti-penolakan."},
+  lead:{en:"Most people can eat a wider range of food after a transplant. Two new things matter: food safety, because your immune system is suppressed, and foods that interfere with your medicines.",ms:"Kebanyakan penerima boleh makan makanan yang lebih pelbagai selepas pemindahan. Dua perkara baharu penting: keselamatan makanan, kerana sistem imun anda ditekan, dan makanan yang mengganggu ubat anda."},
+  pts:[
+   {h:{en:"Food safety, especially in the first 6 months",ms:"Keselamatan makanan, terutamanya 6 bulan pertama"},t:{en:"Avoid raw or undercooked meat, fish, shellfish and eggs (including half-boiled eggs), and unpasteurised milk. Keep raw and cooked food apart.",ms:"Elakkan daging, ikan, kerang-kerangan dan telur yang mentah atau tidak cukup masak (termasuk telur separuh masak), serta susu tidak dipasteur. Asingkan makanan mentah dan yang sudah dimasak."},r:["fs","tx"]},
+   {h:{en:"Pomelo and grapefruit raise tacrolimus",ms:"Limau bali dan limau gedang menaikkan tacrolimus"},t:{en:"They can push tacrolimus levels up, which can harm the new kidney. Some herbal products (such as turmeric or ginger supplements) can too.",ms:"Ia boleh menaikkan paras tacrolimus, yang boleh memudaratkan buah pinggang baharu. Sesetengah produk herba (seperti suplemen kunyit atau halia) juga boleh berbuat demikian."},r:["tac"]},
+   {h:{en:"Keep a healthy weight",ms:"Kekalkan berat badan yang sihat"},t:{en:"Weight gain is common after transplant and raises the risk of diabetes and heart disease, which shortens the life of the kidney.",ms:"Kenaikan berat badan biasa berlaku selepas pemindahan dan meningkatkan risiko kencing manis serta penyakit jantung, yang memendekkan hayat buah pinggang."},r:["tx"]},
+   {h:{en:"Still go easy on salt",ms:"Tetap kurangkan garam"},t:{en:"Blood pressure control protects the transplanted kidney too.",ms:"Kawalan tekanan darah turut melindungi buah pinggang yang dipindahkan."},r:["tx","salt"]}
+  ],
+  ask:[{en:"Which foods and supplements interact with my medicines?",ms:"Makanan dan suplemen apakah yang berinteraksi dengan ubat saya?"},
+       {en:"How long should I follow the food safety rules?",ms:"Berapa lama saya perlu mengikut peraturan keselamatan makanan?"}]}
+];
+
+/* "Healthy or not?" Each: claim, verdict (0 myth, 1 depends, 2 can harm), who it matters for, answer, sources. */
+const FOOD_MYTHS = [
+ {s:{en:"Misai kucing tea cleans and heals the kidneys.",ms:"Teh misai kucing membersihkan dan memulihkan buah pinggang."},v:0,
+  w:{en:"Everyone",ms:"Semua"},
+  a:{en:"Most of the research is in rats or test tubes. There is no good evidence in people that it protects or repairs kidneys. If you have kidney disease or a transplant, ask before taking any herbal tea regularly.",ms:"Kebanyakan kajian dibuat pada tikus atau di makmal. Tiada bukti kukuh pada manusia bahawa ia melindungi atau memulihkan buah pinggang. Jika anda ada penyakit buah pinggang atau telah menerima pemindahan, tanya dahulu sebelum mengambil teh herba secara kerap."},r:["misai"]},
+ {s:{en:"Herbal and traditional products are natural, so they are safe for the kidneys.",ms:"Produk herba dan tradisional adalah semula jadi, jadi ia selamat untuk buah pinggang."},v:2,
+  w:{en:"Everyone",ms:"Semua"},
+  a:{en:"Some unregistered products sold in Malaysia have been found to contain hidden steroids or painkillers, and have caused kidney injury. Check registration on the NPRA website and tell your doctor what you take.",ms:"Sesetengah produk tidak berdaftar yang dijual di Malaysia didapati mengandungi steroid atau ubat tahan sakit tersembunyi, dan telah menyebabkan kecederaan buah pinggang. Semak status pendaftaran di laman web NPRA dan beritahu doktor apa yang anda ambil."},r:["thm","mohwarn"]},
+ {s:{en:"Coconut water is a healthy drink for everyone.",ms:"Air kelapa ialah minuman sihat untuk semua orang."},v:1,
+  w:{en:"Kidney disease, dialysis",ms:"Penyakit buah pinggang, dialisis"},
+  a:{en:"Fine in moderation for healthy people. But it is high in potassium, and drinking a lot of it has caused dangerous potassium levels in people with weak kidneys.",ms:"Tidak mengapa secara sederhana bagi orang yang sihat. Tetapi ia tinggi kalium, dan minum terlalu banyak telah menyebabkan paras kalium berbahaya pada pesakit yang buah pinggangnya lemah."},r:["coco"]},
+ {s:{en:"A little kicap or sos tiram doesn't count as salt.",ms:"Sedikit kicap atau sos tiram tidak dikira sebagai garam."},v:0,
+  w:{en:"Everyone",ms:"Semua"},
+  a:{en:"Soy sauce is one of the biggest sources of salt in Malaysian diets. So are budu, ikan masin and instant noodle seasoning. They all count towards the 1-teaspoon limit.",ms:"Kicap ialah antara sumber garam terbesar dalam pemakanan rakyat Malaysia. Begitu juga budu, ikan masin dan perencah mi segera. Semuanya dikira dalam had 1 sudu teh."},r:["mycoss2","salt"]},
+ {s:{en:"‘Low-sodium’ salt is the healthy swap.",ms:"Garam ‘rendah natrium’ ialah pilihan yang lebih sihat."},v:1,
+  w:{en:"Kidney disease, dialysis",ms:"Penyakit buah pinggang, dialisis"},
+  a:{en:"These salts replace sodium with potassium. For people with kidney disease or on dialysis, that can raise potassium to dangerous levels. Herbs, spices, lime and garlic are safer ways to add flavour.",ms:"Garam ini menggantikan natrium dengan kalium. Bagi pesakit buah pinggang atau dialisis, ini boleh menaikkan kalium ke tahap berbahaya. Herba, rempah, limau dan bawang putih ialah cara lebih selamat untuk menambah rasa."},r:["hd","nbt"]},
+ {s:{en:"Star fruit juice is good for diabetes and blood pressure.",ms:"Jus belimbing besi baik untuk kencing manis dan tekanan darah."},v:2,
+  w:{en:"Everyone, especially kidney disease",ms:"Semua, terutamanya pesakit buah pinggang"},
+  a:{en:"Star fruit can injure even healthy kidneys, especially as juice, in large amounts, on an empty stomach or when dehydrated. For anyone with kidney disease it can be fatal.",ms:"Belimbing besi boleh mencederakan buah pinggang yang sihat sekalipun, terutamanya dalam bentuk jus, dalam jumlah yang banyak, ketika perut kosong atau semasa kekurangan air. Bagi pesakit buah pinggang, ia boleh membawa maut."},r:["star","starnkf"]},
+ {s:{en:"Belimbing buluh juice is a safe home remedy.",ms:"Jus belimbing buluh ialah ubat rumah yang selamat."},v:2,
+  w:{en:"Everyone",ms:"Semua"},
+  a:{en:"Belimbing buluh (bilimbi) is a close relative of star fruit and is also high in oxalate. A case of acute kidney injury after drinking it has been reported in Malaysia.",ms:"Belimbing buluh adalah saudara dekat belimbing besi dan juga tinggi oksalat. Satu kes kecederaan buah pinggang akut selepas meminumnya telah dilaporkan di Malaysia."},r:["bilimbi"]},
+ {s:{en:"Drinking 4 litres of water a day flushes and protects the kidneys.",ms:"Minum 4 liter air sehari membersihkan dan melindungi buah pinggang."},v:0,
+  w:{en:"Everyone; dialysis most",ms:"Semua; dialisis paling penting"},
+  a:{en:"Healthy adults are advised 6–8 glasses of plain water a day. In a trial of people with kidney disease, drinking more did not slow decline. On dialysis, too much fluid is dangerous.",ms:"Orang dewasa yang sihat dinasihatkan minum 6–8 gelas air kosong sehari. Dalam satu kajian pesakit buah pinggang, minum lebih banyak tidak melambatkan penurunan fungsi. Bagi pesakit dialisis, cecair berlebihan adalah berbahaya."},r:["pyr","wit","hd"]},
+ {s:{en:"Protein shakes help you recover and stay strong after donating.",ms:"Minuman protein membantu pemulihan dan mengekalkan kekuatan selepas menderma."},v:1,
+  w:{en:"Donors, kidney disease",ms:"Penderma, penyakit buah pinggang"},
+  a:{en:"Donor programmes advise against high-protein diets and protein supplements, because they make the remaining kidney work harder. Normal meals give enough. Dialysis is different: there, more protein is often needed.",ms:"Program penderma menasihatkan supaya tidak mengamalkan diet tinggi protein dan tidak mengambil suplemen protein, kerana ia membebankan buah pinggang yang tinggal. Hidangan biasa sudah mencukupi. Dialisis berbeza: lebih banyak protein selalunya diperlukan."},r:["nkr","uw","hd"]},
+ {s:{en:"3-in-1 drinks and sweet teh tarik are harmless for the kidneys.",ms:"Minuman 3-dalam-1 dan teh tarik manis tidak memudaratkan buah pinggang."},v:0,
+  w:{en:"Everyone",ms:"Semua"},
+  a:{en:"Not directly, but daily sugary drinks raise the risk of diabetes and weight gain. Diabetes is the leading cause of kidney failure in Malaysia.",ms:"Bukan secara langsung, tetapi minuman bergula setiap hari meningkatkan risiko kencing manis dan kenaikan berat badan. Kencing manis ialah punca utama kegagalan buah pinggang di Malaysia."},r:["mdtr","uw"]},
+ {s:{en:"Pomelo is a healthy fruit for transplant patients.",ms:"Limau bali ialah buah yang sihat untuk pesakit pemindahan."},v:2,
+  w:{en:"Transplant recipients",ms:"Penerima pemindahan"},
+  a:{en:"Pomelo and grapefruit can raise tacrolimus levels in the blood. Too much tacrolimus can damage the new kidney. Ask your transplant team which fruits to avoid.",ms:"Limau bali dan limau gedang boleh menaikkan paras tacrolimus dalam darah. Tacrolimus yang berlebihan boleh merosakkan buah pinggang baharu. Tanya pasukan transplan buah apa yang perlu dielakkan."},r:["tac"]},
+ {s:{en:"Half-boiled eggs are a good protein breakfast after a transplant.",ms:"Telur separuh masak ialah sarapan protein yang baik selepas pemindahan."},v:1,
+  w:{en:"Transplant recipients",ms:"Penerima pemindahan"},
+  a:{en:"Eggs are good protein, but undercooked eggs can carry Salmonella. Anti-rejection medicines make food poisoning more dangerous, so eat eggs cooked until firm.",ms:"Telur ialah sumber protein yang baik, tetapi telur yang tidak cukup masak boleh membawa Salmonella. Ubat anti-penolakan menjadikan keracunan makanan lebih berbahaya, jadi makan telur yang dimasak sehingga pejal."},r:["fs","tx"]}
+];
+
+/* Claims for clinician review (English, like the stage claims). Group "f". */
+[
+ ["The Malaysian Healthy Plate (Suku-Suku Separuh) is suitable everyday guidance for healthy adults and living donors.",["pyr"]],
+ ["MOH/WHO advise no more than 5 g salt (2,000 mg sodium, about 1 teaspoon) a day; Malaysian adults average above this (MyCoSS).",["salt","mycoss"]],
+ ["Living donors need no special diet but should avoid high-protein diets and protein supplements.",["nkr","uw"]],
+ ["Diabetes is the leading cause of kidney failure in Malaysia; diabetes and hypertension are the two main causes overall.",["mdtr","uw"]],
+ ["Healthy adults: 6–8 glasses of plain water a day (MOH). In CKD, coaching to drink more did not slow eGFR decline (CKD WIT).",["pyr","wit"]],
+ ["CKD diet (protein, potassium, phosphorus) should be individualised by a renal dietitian; not all CKD patients need potassium restriction.",["kdoqi"]],
+ ["People with kidney disease should avoid star fruit entirely; large amounts or juice can cause AKI even with normal kidneys.",["starnkf","star"]],
+ ["Belimbing buluh (bilimbi) juice has caused acute kidney injury in Malaysia.",["bilimbi"]],
+ ["Coconut water is high in potassium and has caused severe hyperkalaemia in patients with kidney impairment.",["coco"]],
+ ["Potassium-based salt substitutes should be avoided in CKD and dialysis.",["hd","nbt"]],
+ ["Most people on haemodialysis need more protein than before dialysis; fluid, sodium, potassium and phosphorus are individually limited.",["hd"]],
+ ["Transplant recipients should avoid raw/undercooked meat, fish, shellfish and eggs and unpasteurised dairy, especially in the first 6 months.",["fs","tx"]],
+ ["Pomelo and grapefruit (and some herbal products such as turmeric/ginger) can raise tacrolimus levels.",["tac"]],
+ ["There is no good human evidence that misai kucing protects or repairs kidneys.",["misai"]],
+ ["Unregistered traditional products in Malaysia have been found adulterated with steroids/NSAIDs and linked to kidney injury; check NPRA registration.",["thm","mohwarn"]]
+].forEach(([t,r])=>CLAIMS.push(["f",t,r.map(k=>FR[k])]));
+
+Object.assign(UI.en,{
+ foodTitle:"Food and your kidneys", foodShort:"Food",
+ foodDraft:"Draft · pending dietitian review",
+ foodIntro:"Lots of food advice about kidneys is passed around in families and WhatsApp groups. Some is right, some is wrong, and some depends on your situation. Pick the one that describes you, then check the common beliefs below.",
+ foodWho:"Which describes you?", foodAsk:"Ask your team", foodSrc:"Sources",
+ foodMythH:"Healthy or not?", foodMythIntro:"Common Malaysian food beliefs, checked against the evidence.",
+ foodV:["Myth","Depends on you","Can harm"], foodFor:"Matters most for",
+ foodNoNum:"This page gives no gram or millilitre limits for people with kidney disease on purpose. Those depend on your blood tests and are set by your doctor and dietitian.",
+ foodBack:"Back to the booklet", foodToStage:"Life after donation",
+ foodLink:"Food and your kidneys", foodLinkD:"What to eat for your situation, and food myths checked"
+});
+Object.assign(UI.ms,{
+ foodTitle:"Makanan dan buah pinggang anda", foodShort:"Makanan",
+ foodDraft:"Draf · menunggu semakan pakar dietetik",
+ foodIntro:"Banyak nasihat makanan tentang buah pinggang tersebar dalam keluarga dan kumpulan WhatsApp. Ada yang betul, ada yang salah, dan ada yang bergantung pada keadaan anda. Pilih keadaan yang paling tepat menggambarkan anda, kemudian semak kepercayaan biasa di bawah.",
+ foodWho:"Yang mana menggambarkan anda?", foodAsk:"Tanya pasukan rawatan", foodSrc:"Sumber",
+ foodMythH:"Sihat atau tidak?", foodMythIntro:"Kepercayaan makanan yang biasa di Malaysia, disemak berdasarkan bukti.",
+ foodV:["Mitos","Bergantung pada anda","Boleh memudaratkan"], foodFor:"Paling penting untuk",
+ foodNoNum:"Halaman ini sengaja tidak memberi had gram atau mililiter untuk pesakit buah pinggang. Had itu bergantung pada ujian darah anda dan ditetapkan oleh doktor serta pakar dietetik.",
+ foodBack:"Kembali ke buku panduan", foodToStage:"Kehidupan selepas menderma",
+ foodLink:"Makanan dan buah pinggang anda", foodLinkD:"Apa yang patut dimakan mengikut keadaan anda, dan mitos makanan disemak"
+});
 /* ---------- State ---------- */
 const store = {
  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
@@ -1041,6 +1261,7 @@ const answered = {}, mythAns = {};
 let myQs = store.get("ld_qs2", []);
 let review = store.get("ld_review", {marks:{}, notes:{}, general:"", reviewer:""});
 let kc = store.get("ld_kc",{pre:null,post:null}), kcDraft = {}, kcPhase = "pre";
+let foodSit = store.get("ld_food",0);
 let riskSel = 0, btD = "O", btR = "A";
 const L = o => (o && typeof o==="object" && (lang in o)) ? o[lang] : o;
 const U = k => UI[lang][k];
@@ -1194,14 +1415,15 @@ function render(){
  if(view==="cover") return renderCover();
  if(view==="review") return renderReview();
  if(view==="check") return renderCheck();
+ if(view==="food") return renderFood();
  renderJourney();
 }
 /* Each view gets its own address (?step=N, ?check, ?review): back button works, links can point at a stage,
    and Cloudflare Web Analytics counts each one as a page view. */
-function viewURL(){ return location.pathname+(view==="journey"?"?step="+(cur+1):view==="check"?"?check":view==="review"?"?review":""); }
+function viewURL(){ return location.pathname+(view==="journey"?"?step="+(cur+1):view==="check"?"?check":view==="review"?"?review":view==="food"?"?food":""); }
 function syncURL(){ if(syncURL.off) return; const u=viewURL(); if(u!==location.pathname+location.search){ try{ history.pushState(null,"",u); }catch(e){} } }
 function readURL(){ const q=new URLSearchParams(location.search), st=parseInt(q.get("step"),10);
- if(st>=1&&st<=TOTAL){ view="journey"; cur=st-1; } else if(q.has("check")) view="check"; else if(q.has("review")) view="review"; else view="cover"; }
+ if(st>=1&&st<=TOTAL){ view="journey"; cur=st-1; } else if(q.has("check")) view="check"; else if(q.has("review")) view="review"; else if(q.has("food")) view="food"; else view="cover"; }
 window.addEventListener("popstate",()=>{ readURL(); syncURL.off=true; render(); syncURL.off=false; window.scrollTo(0,0); });
 function toTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
 function goStage(i){ view="journey"; cur=Math.max(0,Math.min(TOTAL-1,i)); render(); toTop(); }
@@ -1233,6 +1455,7 @@ function renderCover(){
    <li><button data-i="${MYTH_IDX}"><span class="n num-t">${MYTH_IDX+1}</span><span class="t">${U("myths")}</span><span class="d">${MYTHS.length} ${lang==="ms"?"kenyataan untuk dinilai":"statements to judge"}</span></button></li>
    <li><button data-i="${FIN_IDX}"><span class="n num-t">${FIN_IDX+1}</span><span class="t">${U("summary")}</span><span class="d">${lang==="ms"?"Skor anda dan soalan untuk pasukan transplan":"Your score and your questions for the transplant team"}</span></button></li>
   </ol>
+  <a class="food-card" href="?food" data-food><span class="fc-k">${U("foodShort")}</span><span class="fc-t">${U("foodLink")}</span><span class="fc-d">${U("foodLinkD")}</span>${ICO.right}</a>
  </section>
  </div>`;
  $("#startBtn").onclick=()=>{ if(kc.pre){ goStage(0); return; } view="check"; kcDraft={}; render(); toTop(); };
@@ -1280,6 +1503,7 @@ function renderJourney(){
  $("#view").innerHTML = shell(`
   <header class="chap-h"><span class="chap-n num-t" aria-hidden="true">${cur+1}</span><h2><span class="sr">${U("stage")} ${cur+1}: </span>${stageHeading(s)}</h2></header>
   ${L(s.body)}
+  ${cur===9?`<a class="food-card" href="?food" data-food><span class="fc-k">${U("foodShort")}</span><span class="fc-t">${U("foodLink")}</span><span class="fc-d">${U("foodLinkD")}</span>${ICO.right}</a>`:""}
   ${s.widget?`<section class="figure" id="widget"></section>`:""}
   <section class="scenario" aria-labelledby="scH">
    <h3 id="scH">${U("scenario")}</h3>
@@ -1378,6 +1602,43 @@ function renderMyths(){
  document.querySelectorAll(".myth .chips button").forEach(b=>b.onclick=()=>{ mythAns[+b.dataset.i]=b.dataset.v==="1"; const y=window.scrollY; render(); window.scrollTo(0,y); });
  $("#prev").onclick=()=>goStage(cur-1); $("#next").onclick=()=>goStage(cur+1);
 }
+
+/* ---------- Food and your kidneys ---------- */
+const fRef = keys => keys.map(k=>{ const n=FR[k], r=REFS[n-1]; return `<a href="${r.u}" target="_blank" rel="noopener">[${n}] ${esc(r.o)}${r.y!=="n.d."?", "+r.y:""}</a>`; }).join("");
+function foodPanel(){
+ const s=FOOD_SIT[foodSit];
+ return `<p class="f-sub">${L(s.sub)}</p><p class="f-lead">${L(s.lead)}</p>
+  <ol class="f-pts">${s.pts.map(p=>`<li><h4>${L(p.h)}</h4><p>${L(p.t)}</p><p class="f-src">${fRef(p.r)}</p></li>`).join("")}</ol>
+  <div class="f-ask"><h4>${U("foodAsk")}</h4><ul>${s.ask.map(q=>`<li>${L(q)}</li>`).join("")}</ul></div>`;
+}
+function renderFood(){
+ const all=[...new Set([...FOOD_SIT.flatMap(s=>s.pts.flatMap(p=>p.r)),...FOOD_MYTHS.flatMap(m=>m.r)])].map(k=>FR[k]).sort((a,b)=>a-b);
+ $("#view").innerHTML=`<div class="page"><article class="check food">
+  <header class="chap-h" style="grid-template-columns:1fr"><p class="f-draft">${U("foodDraft")}</p><h2>${U("foodTitle")}</h2></header>
+  <p class="lead-s">${U("foodIntro")}</p>
+  <section class="f-who" aria-labelledby="fWhoH"><h3 id="fWhoH">${U("foodWho")}</h3>
+   <div class="f-tabs" role="tablist">${FOOD_SIT.map((s,i)=>`<button role="tab" id="ft-${i}" aria-controls="fPanel" aria-selected="${i===foodSit}" tabindex="${i===foodSit?0:-1}" data-s="${i}" class="${i===foodSit?"on":""}">${L(s.label)}</button>`).join("")}</div>
+   <div class="f-panel" id="fPanel" role="tabpanel" aria-labelledby="ft-${foodSit}">${foodPanel()}</div>
+   <p class="small f-nonum">${U("foodNoNum")}</p>
+  </section>
+  <section class="f-myths" aria-labelledby="fMythH"><h3 id="fMythH">${U("foodMythH")}</h3><p>${U("foodMythIntro")}</p>
+   <ol class="f-list">${FOOD_MYTHS.map(m=>`<li class="f-m v${m.v}"><p class="f-claim">${L(m.s)}</p>
+    <p class="f-meta"><span class="f-v">${U("foodV")[m.v]}</span><span class="f-for">${U("foodFor")}: ${L(m.w)}</span></p>
+    <p>${L(m.a)}</p><p class="f-src">${fRef(m.r)}</p></li>`).join("")}</ol>
+  </section>
+  <section class="f-refs refs"><h3>${U("foodSrc")}</h3><ol>${all.map(n=>`<li><a href="${REFS[n-1].u}" target="_blank" rel="noopener">[${n}] ${esc(REFS[n-1].t)}. ${esc(REFS[n-1].o)}${REFS[n-1].y!=="n.d."?", "+REFS[n-1].y:""}</a></li>`).join("")}</ol></section>
+  <div class="pager"><button class="btn ghost" id="fBack">${ICO.left} ${U("foodBack")}</button><button class="btn" id="fStage"><span class="next-l"><small>${U("stage")} 10</small>${U("foodToStage")}</span> ${ICO.right}</button></div>
+ </article></div>`;
+ const tabs=[...document.querySelectorAll(".f-tabs button")];
+ const pick=(i,focus)=>{ foodSit=i; store.set("ld_food",i);
+  tabs.forEach((b,j)=>{const on=j===i; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1;});
+  const p=$("#fPanel"); p.innerHTML=foodPanel(); p.setAttribute("aria-labelledby","ft-"+i); if(focus) tabs[i].focus(); };
+ tabs.forEach((b,i)=>{ b.onclick=()=>pick(i);
+  b.onkeydown=e=>{ const k=e.key; if(k==="ArrowRight"||k==="ArrowDown"){e.preventDefault();pick((i+1)%tabs.length,true);} else if(k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();pick((i+tabs.length-1)%tabs.length,true);} }; });
+ $("#fBack").onclick=()=>{view="cover";render();toTop();};
+ $("#fStage").onclick=()=>goStage(9);
+}
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-food]"); if(!a||e.metaKey||e.ctrlKey) return; e.preventDefault(); view="food"; render(); toTop(); });
 
 /* ---------- Knowledge check ---------- */
 const kcScore = arr => arr ? arr.filter((v,i)=>v===KC[i].a).length : 0;
@@ -1492,9 +1753,9 @@ function reviewCounts(){ const v=Object.values(review.marks); return [v.filter(x
 function rvGroupCount(g){ return g.items.filter(({ci})=>review.marks[ci]).length+"/"+g.items.length; }
 function renderReview(){
  const [o,c,u]=reviewCounts();
- const groups=STAGES.map((s,si)=>({si,items:CLAIMS.map((cl,ci)=>({cl,ci})).filter(x=>x.cl[0]===si)}));
+ const groups=[...STAGES.map((s,si)=>({si,n:si+1,label:L(s.short)})),{si:"f",n:"F",label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>({cl,ci})).filter(x=>x.cl[0]===g.si)}));
  $("#view").innerHTML=`<div class="page book">
-  <nav class="rail" aria-label="${U("contents")}"><ol>${groups.map(g=>`<li><button data-g="${g.si}"><span class="rn num-t">${g.si+1}</span><span>${L(STAGES[g.si].short)}</span><span class="rv-n num-t" data-gc="${g.si}">${rvGroupCount(g)}</span></button></li>`).join("")}</ol>
+  <nav class="rail" aria-label="${U("contents")}"><ol>${groups.map(g=>`<li><button data-g="${g.si}"><span class="rn num-t">${g.n}</span><span>${g.label}</span><span class="rv-n num-t" data-gc="${g.si}">${rvGroupCount(g)}</span></button></li>`).join("")}</ol>
    <div class="rail-foot num-t"><span id="rvCountSide">${U("rvCount")(o,c,u,CLAIMS.length).split(" · ").join("<br>")}</span>
    <button class="btn" id="rvCopySide" style="margin-top:12px;width:100%;justify-content:center">${U("rvCopy")}</button><span id="rvCopiedSide" class="small" aria-live="polite"></span></div></nav>
   <article class="chapter review">
@@ -1503,7 +1764,7 @@ function renderReview(){
   ${U("rvLangNote")?`<p class="small">${U("rvLangNote")}</p>`:""}</div>
   <div class="field"><label for="rvName">${U("rvReviewer")}</label><input type="text" id="rvName" value="${esc(review.reviewer||"")}" autocomplete="name"></div>
   <p class="rv-count" id="rvCount" aria-live="polite">${U("rvCount")(o,c,u,CLAIMS.length)}</p>
-  ${groups.map(g=>`<section class="rv-group" id="rvg-${g.si}"><h3><span class="rn num-t">${g.si+1}</span>${L(STAGES[g.si].short)}</h3>
+  ${groups.map(g=>`<section class="rv-group" id="rvg-${g.si}"><h3><span class="rn num-t">${g.n}</span>${g.label}</h3>
    ${g.items.map(({cl,ci})=>{ const m=review.marks[ci]||"";
     return `<div class="claim ${m?'s-'+m:''}" data-c="${ci}">
      <div class="ct"><b>${ci+1}</b><span>${esc(cl[1])}</span></div>
@@ -1534,7 +1795,7 @@ function renderReview(){
    el.querySelectorAll(".ctl button").forEach(x=>{const on=x.dataset.s===review.marks[ci];x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});
    const [o,c,u]=reviewCounts(); $("#rvCount").textContent=U("rvCount")(o,c,u,CLAIMS.length);
    $("#rvCountSide").innerHTML=U("rvCount")(o,c,u,CLAIMS.length).split(" · ").join("<br>");
-   const si=CLAIMS[ci][0], gc=$(`[data-gc="${si}"]`); if(gc) gc.textContent=rvGroupCount(groups[si]);
+   const si=CLAIMS[ci][0], gc=$(`[data-gc="${si}"]`); if(gc) gc.textContent=rvGroupCount(groups.find(g=>g.si===si));
   });
   el.querySelector("textarea").oninput=e=>{ review.notes[ci]=e.target.value; saveReview(); };
  });
@@ -1547,7 +1808,7 @@ function renderReview(){
   if(review.reviewer) t+=`Reviewer: ${review.reviewer}\n`;
   t+=`Summary: ${o} accurate, ${c} need change, ${u} unsure, ${CLAIMS.length-o-c-u} not reviewed\n\n`;
   CLAIMS.forEach((cl,ci)=>{ const m=review.marks[ci], n=(review.notes[ci]||"").trim();
-   if(m||n){ t+=`#${ci+1} [${m?lbl[m]:"NO MARK"}] (Stage ${cl[0]+1}) ${cl[1]}\n`; if(n) t+=`   Note: ${n}\n`; } });
+   if(m||n){ t+=`#${ci+1} [${m?lbl[m]:"NO MARK"}] (${cl[0]==="f"?"Food page":"Stage "+(cl[0]+1)}) ${cl[1]}\n`; if(n) t+=`   Note: ${n}\n`; } });
   if((review.general||"").trim()) t+=`\nGeneral comments:\n${review.general.trim()}\n`;
   copyText(t,el);
  };

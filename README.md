@@ -74,3 +74,7 @@ Fork the repo, make your changes, and open a pull request describing what change
 ## License
 
 [MIT](LICENSE). Free to use, copy, modify and share, with attribution. The referenced sources remain the property of their respective publishers.
+
+## Food and your kidneys (`?food`)
+
+A separate page, linked from the cover and Stage 10. Visitors pick their situation (healthy or donor, kidney disease not on dialysis, on dialysis, transplant recipient) and see sourced guidance. A "Healthy or not?" section checks 12 common Malaysian food beliefs. On purpose it gives no gram or millilitre limits for kidney patients. It is marked as a draft pending dietitian review, and its 15 claims are in clinician review mode as group F.
