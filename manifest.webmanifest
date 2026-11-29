@@ -1,0 +1,15 @@
+{
+  "name": "My Kidney · Living Donor Journey",
+  "short_name": "My Kidney",
+  "description": "Learn about living kidney donation in Malaysia and keep a private diary of your own donor journey.",
+  "start_url": "./?diary",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f2ea",
+  "theme_color": "#f5f2ea",
+  "lang": "en",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

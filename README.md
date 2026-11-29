@@ -13,7 +13,7 @@ It walks a prospective donor through 10 stages: how kidneys work, who can donate
 - Myth-or-fact round, glossary, and an exportable question list
 - **Clinician review mode**: 34 key claims, each linked to its source, that a doctor can mark *Accurate / Needs change / Unsure* with notes, then copy as text
 - 18 numbered references (MOH Malaysia, peer-reviewed papers, NICE)
-- Works on phones, supports light and dark mode, and is keyboard accessible
+- Works on phones, and is keyboard accessible
 
 ## Run it
 
@@ -99,3 +99,13 @@ SELECT ref,name,role,hospital,reg_no,email,endorse,created_at FROM reviews WHERE
 UPDATE reviews SET status='verified', verified_at=datetime('now') WHERE ref='REV-0007';
 UPDATE reviews SET status='rejected', admin_note='reason' WHERE ref='REV-0008';
 ```
+
+## My Journey (`?diary`)
+
+A private diary for a donor going through evaluation. After each visit, a five-step debrief records the date and place, which tests were done, what the team said, the next visit with its preparation tasks, and an optional private note. The page shows the next visit with a countdown, a prep checklist and questions to ask (saved stage questions plus your own). It also shows which evaluation tests you have recorded so far and a timeline of your visits.
+
+**Papers:** each visit can hold photos or PDFs (forms, letters, appointment cards). They are stored in IndexedDB on the device, large photos are resized to 2000px, they are included in the backup file, and they are never added to family messages.
+
+**Update my family** writes a short or detailed message in English or BM from a logged visit. You can edit it, then send it with WhatsApp, the share sheet or copy. Private notes are never included.
+
+**Privacy:** everything is stored in the browser (IndexedDB, with a localStorage fallback). Nothing is sent to a server. Users can save and restore a JSON backup. The site is installable as an app (`manifest.webmanifest`, `sw.js`, `icons/`). Installing matters on iPhone, because Safari can clear website data after 7 days of not using the site.

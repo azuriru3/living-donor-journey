@@ -6,6 +6,9 @@
 <title>My Kidney · Living Donor Journey</title>
 <meta name="description" content="A bilingual (English and Bahasa Malaysia) guide to living kidney donation in Malaysia, stage by stage, with sources.">
 <meta name="theme-color" content="#f5f2ea">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -632,6 +635,128 @@ footer .in span{max-width:90ch}
   .f-m .chips{grid-template-columns:1fr}
   .f-m .chips button+button{border-left:0;border-top:1px solid var(--ink)}
 }
+/* ---------- My Journey (personal diary, ?diary) ---------- */
+.tbtn.tj{border:1.5px solid var(--stamp);color:var(--stamp);font-weight:700;text-decoration:none;padding:8px 12px;margin-right:4px;white-space:nowrap}
+.tbtn.tj:hover,.tbtn.tj.on{background:var(--stamp);color:#fff}
+.food-card+.food-card{margin-top:12px}
+.food-card.dy-cardlink{border-left:4px solid var(--stamp)}
+.dy h3{margin:44px 0 12px;font-size:1.35rem}
+.dy-pill{display:inline-flex;align-items:center;gap:6px;justify-self:start;font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--good);border:1px solid var(--good);background:var(--good-soft);border-radius:999px;padding:3px 10px;margin:0 0 14px}
+.dy-acts{display:flex;flex-wrap:wrap;gap:10px 14px;margin:22px 0 0}
+.dy-card{border:1px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:20px 22px;margin:24px 0 0}
+.dy-card.empty{border-style:dashed}
+.dy-next{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.dy-cal{grid-row:1/3;width:68px;border:1.5px solid var(--stamp);border-radius:var(--r);text-align:center;overflow:hidden;background:var(--paper)}
+.dy-cal span{display:block;background:var(--stamp);color:#fff;font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 0}
+.dy-cal b{display:block;font:560 1.9rem/1.25 var(--display);color:var(--stamp)}
+.dy-next h4{margin:0;font:560 1.25rem/1.2 var(--display)}
+.dy-next p{margin:0;color:var(--muted)}
+.dy-next .soon{color:var(--stamp);font-weight:700}
+.dy-next .late{color:var(--amber);font-weight:700}
+.dy-sub{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 6px}
+.dy-ticks{list-style:none;padding:0;margin:0}
+.dy-ticks li{border-top:1px solid var(--rule)}
+.dy-ticks li:last-child{border-bottom:1px solid var(--rule)}
+.dy-tick{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;width:100%;background:none;border:0;text-align:left;padding:10px 2px;min-height:48px;cursor:pointer;color:var(--ink)}
+.dy-tick .box{width:24px;height:24px;border:1.5px solid var(--ink);border-radius:3px;display:grid;place-items:center;color:transparent;background:var(--paper)}
+.dy-tick.on .box{background:var(--good);border-color:var(--good);color:#fff}
+.dy-tick.on .tx{text-decoration:line-through;text-decoration-color:var(--muted);color:var(--muted)}
+.dy-tick small{color:var(--muted);font-size:.8rem}
+.dy-x{border:0;background:none;color:var(--muted);cursor:pointer;padding:8px;min-width:40px;min-height:40px;border-radius:var(--r)}
+.dy-x:hover{background:var(--paper-2);color:var(--kidney)}
+.dy-add{display:flex;gap:8px;margin:10px 0 0}
+.dy-add input,.dy-f input[type=text],.dy-f input[type=date],.dy-f textarea,.dy-fam select,.dy-fam textarea{flex:1;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--surface);border:1.5px solid var(--ink);border-radius:var(--r);padding:10px 12px;min-height:48px}
+.dy-add .btn{padding:10px 16px;flex:none}
+.dy-more{font-size:.92rem;margin:8px 0 0}
+.dy-prog{display:grid;gap:18px;margin:6px 0 0}
+.dy-grp h4{margin:0 0 6px;font-size:1rem}
+.dy-tests{display:flex;flex-wrap:wrap;gap:8px}
+.dy-t{display:inline-flex;align-items:center;gap:6px;font-size:.9rem;padding:6px 12px;border-radius:999px;border:1px solid var(--rule-strong);color:var(--muted);background:var(--paper)}
+.dy-t.done{border-color:var(--good);background:var(--good-soft);color:var(--ink)}
+.dy-t.done .ico{color:var(--good)}
+.dy-t i{font-style:normal;font-size:.78rem;color:var(--muted)}
+.dy-tl{list-style:none;padding:0;margin:0;border-left:2px solid var(--rule-strong);margin-left:8px}
+.dy-v{position:relative;padding:0 0 26px 24px}
+.dy-v::before{content:"";position:absolute;left:-8px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--stamp)}
+.dy-v h4{margin:0 0 4px;font:560 1.15rem/1.3 var(--display)}
+.dy-v h4 span{font:400 .9rem var(--body);color:var(--muted)}
+.dy-v p{margin:4px 0}
+.dy-v .dy-tests{margin:8px 0}
+.dy-files{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.dy-file{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--paper);border-radius:var(--r);padding:5px 6px 5px 5px;font-size:.88rem;max-width:100%}
+.dy-file a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);min-width:0}
+.dy-file .th{width:40px;height:40px;flex:none;border-radius:3px;background:var(--paper-2);display:grid;place-items:center;font-size:.66rem;font-weight:700;color:var(--muted);overflow:hidden}
+.dy-file .th img{width:100%;height:100%;object-fit:cover}
+.dy-file .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}
+.dy-file .dy-x{width:32px;height:32px}
+.dy-filein{margin-top:10px}
+.dy-err{color:var(--kidney);font-size:.9rem;margin:6px 0 0}
+.dy-priv{border-left:3px solid var(--amber);padding:2px 0 2px 10px;color:var(--muted);font-size:.94rem}
+.dy-vact{display:flex;gap:4px 14px;flex-wrap:wrap;margin-top:6px}
+.dy-vact button{border:0;background:none;padding:6px 0;cursor:pointer;font-size:.9rem;text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.dy-vact .del{color:var(--kidney)}
+/* debrief steps */
+.dy-f{border:1px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:24px 24px 20px;margin-top:8px}
+.dy-steps{display:flex;gap:6px;margin:0 0 6px}
+.dy-steps i{flex:1;height:5px;border-radius:3px;background:var(--rule)}
+.dy-steps i.on{background:var(--stamp)}
+.dy-f .stepn{font-size:.84rem;color:var(--muted);margin:0 0 16px}
+.dy-f h3{margin:0 0 6px;font-size:1.45rem}
+.dy-f label.fl{display:block;font-weight:700;margin:16px 0 6px}
+.dy-f .hint{color:var(--muted);font-size:.94rem;margin:0 0 10px}
+.dy-f textarea{width:100%;min-height:96px;resize:vertical}
+.dy-chk{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 6px}
+.dy-chk button{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--ink);background:var(--paper);border-radius:999px;padding:9px 14px;min-height:44px;cursor:pointer;font-size:.95rem;color:var(--ink)}
+.dy-chk button .ico{display:none}
+.dy-chk button.on{background:var(--ink);color:var(--paper)}
+.dy-chk button.on .ico{display:inline-block}
+.dy-g{margin:0 0 14px}
+.dy-g h4{margin:0 0 4px;font-size:.84rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.dy-opts{display:grid;gap:8px}
+.dy-opts button{display:flex;gap:12px;align-items:center;text-align:left;border:1.5px solid var(--ink);background:var(--paper);border-radius:var(--r);padding:12px 14px;min-height:52px;cursor:pointer;font-size:1rem;color:var(--ink)}
+.dy-opts button .dot{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--ink);flex:none;background:var(--surface)}
+.dy-opts button.on{border-color:var(--stamp);background:var(--stamp-soft)}
+.dy-opts button.on .dot{border:6px solid var(--stamp)}
+.dy-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:18px;border-top:1px solid var(--rule)}
+.dy-lock{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--amber);background:var(--amber-soft);border-radius:var(--r);padding:12px 14px;font-size:.94rem;margin:0 0 12px}
+.dy-toast{margin:18px 0 0}
+/* family update */
+.dy-fam{display:grid;gap:14px}
+.dy-fam .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dy-fam label{display:block;font-weight:700;margin:0 0 6px;font-size:.94rem}
+.dy-fam select{width:100%}
+.dy-fam .chips{margin:0}
+.dy-inc{display:flex;flex-wrap:wrap;gap:8px}
+.dy-fam textarea{width:100%;min-height:190px;font-size:1rem;line-height:1.5;resize:vertical}
+.dy-fam .acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dy-wa{background:#1f7a4d;border-color:#1f7a4d}
+.dy-wa:hover{background:#17603c;border-color:#17603c}
+.dy-ok{color:var(--good);font-weight:700}
+/* safety */
+.dy-safe{display:grid;gap:12px}
+.dy-safe .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.dy-warn{color:var(--amber);font-weight:700}
+@media (max-width:640px){
+  .dy-card,.dy-f{padding:16px}
+  .dy-fam .row{grid-template-columns:1fr}
+  .dy-nav .btn{flex:1;justify-content:center}
+  .dy-acts .btn{flex:1 1 100%;justify-content:center}
+  .dy-fam .acts .btn{flex:1 1 100%;justify-content:center}
+}
+@media (max-width:560px){
+  .tbtn.tj{padding:7px 9px;font-size:.86rem;margin-right:0}
+  #refsBtn{display:none}
+  .foot-nav{display:flex!important}
+}
+@media (max-width:440px){
+  .brand b{display:none}
+  .brand svg{display:block!important}
+  .tbtn{padding:10px 8px}
+}
+@media (max-width:350px){ .brand b{display:block} }
+.foot-nav{display:none;gap:18px;flex-wrap:wrap}
+.foot-nav button{border:0;background:none;padding:6px 0;font:inherit;font-size:.92rem;color:var(--ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+@media print{ .dy-f,.dy-fam,.dy-safe{display:none} }
 #handout{display:none}
 @media print{
   @page{size:A4;margin:14mm 16mm}
@@ -669,6 +794,7 @@ footer .in span{max-width:90ch}
     <span><b>My Kidney</b><span id="brandSub"></span></span>
   </button>
   <div class="tools">
+    <button class="tbtn tj" id="diaryBtn"></button>
     <button class="tbtn" id="glossBtn"></button>
     <button class="tbtn" id="refsBtn"></button>
     <div class="seg" role="group" aria-label="Language / Bahasa"><button data-l="en" lang="en">EN</button><button data-l="ms" lang="ms">BM</button></div>
@@ -680,7 +806,7 @@ footer .in span{max-width:90ch}
 
 <script>
 /* ---------- Edition ---------- */
-const EDITION = {version:"1.0", checked:"2026-11-29"};
+const EDITION = {version:"1.1", checked:"2026-11-29"};
 
 /* ---------- UI strings ---------- */
 const UI = {
@@ -1635,6 +1761,137 @@ Object.assign(UI.ms,{
  ["Food checker: processed meats, cola, processed cheese, fast food, 3-in-1 drinks, milk and nuts are flagged for phosphorus or phosphate additives (CKD and dialysis only).",["nkfp"]],
  ["Durian is high in potassium and has caused life-threatening hyperkalaemia in a Malaysian dialysis patient.",["durian"]]
 ].forEach(([t,r])=>CLAIMS.push(["f",t,r.map(k=>FR[k])]));
+/* ---------- My Journey: words and lists ----------
+   Records only what the user tells it. It never interprets results. */
+Object.assign(UI.en,{
+ dyNav:"My Journey", dyTitle:"My Journey", dyPill:"Private · stays on this device",
+ dyLead:"A diary for your own donor evaluation. After each hospital visit, take two minutes to note what was done, what the team said and when you go back. Then send your family a calm update in one tap.",
+ dyLoading:"Opening your diary…",
+ dyEmptyH:"Start with your last visit",
+ dyEmptyP:"Already been to the hospital? Log each visit with its date, oldest first. It takes about two minutes each.",
+ dyLog:"Log a visit", dyFam:"Update my family", dyNextNone:"No next visit saved yet.", dySetNext:"Add next visit", dyEditNext:"Change",
+ dyNextH:"Next visit", dyToday:"Today", dyTomorrow:"Tomorrow", dyIn:n=>`In ${n} days`, dyAgo:n=>n===1?"Yesterday. Log how it went?":`${n} days ago. Log how it went?`,
+ dyPrep:"Before you go", dyPrepNone:"Nothing to prepare. Add a task if the nurse gave you one.", dyPrepPh:"Add a task, e.g. bring IC", dyAdd:"Add",
+ dyQs:"Questions to ask", dyQsNone:"No questions yet. Save some from the stages, or write your own.", dyQsPh:"Write your own question", dyQsMore:"Find more questions in the 10 stages",
+ dyAsked:n=>`Asked (${n})`, dyFromStage:n=>`Stage ${n}`, dyMine:"Mine",
+ dyProgH:"Your evaluation so far", dyProgNote:"Each hospital's list is different, and your team decides what you need. This only shows what you have recorded.",
+ dyTimes:n=>n>1?`×${n}`:"",
+ dyVisitsH:"Visits", dyVisitN:n=>`Visit ${n}`, dyEdit:"Edit", dyDel:"Delete", dyDelQ:"Delete this visit?", dyYes:"Yes, delete", dyNo:"Keep it",
+ dyDone:"Done", dySaid:"The team said", dyNext:"Next", dyPrivate:"Private note",
+ dyStep:(a,b)=>`Step ${a} of ${b}`, dyBack:"Back", dyCont:"Next", dySave:"Save visit", dyCancel:"Cancel", dySaveNext:"Save",
+ dyS1:"When and where?", dyS1h:"The date of the visit and the hospital or clinic.", dyDate:"Date of visit", dyPlace:"Hospital or clinic", dyPlacePh:"e.g. HKL",
+ dyS2:"What was done?", dyS2h:"Tap everything that happened. You don't need the exact names.", dyOther:"Anything else?", dyOtherPh:"e.g. weighed, height measured",
+ dyFiles:"Papers from the hospital", dyFilesH:"Optional. A photo or PDF of a form, letter or appointment card. Forms often show your IC number: they stay on this phone and are never added to family messages.", dyAddFile:"Add photo or PDF", dyFileBig:"That file is too big (15 MB at most).", dyFileNo:"This browser can't keep files. Try Chrome or Safari, not private mode.", dyRm:"Remove", dyOpen:"Open", dyPapers:"Papers",
+ dyS3:"What did the doctor or nurse say?", dyS3h:"Pick the closest one. Add their words if you remember them.", dyNote:"In their words (optional)", dyNotePh:"e.g. results in 2 weeks",
+ dyUnsureTip:"Good to know. Add it as a question for next time:", dyUnsureAdd:"Add question",
+ dyS4:"When is the next visit?", dyS4h:"Leave the date empty if you don't know yet.", dyNDate:"Date", dyNWhat:"What it's for", dyNWhatPh:"e.g. glucose test", dyNPrep:"Anything to do before?",
+ dyS5:"Anything on your mind?", dyS5h:"Worries, feelings, things you didn't ask. Just for you.", dyLock:"This note is private. It is never added to family updates.",
+ dyWorryPh:"Write anything you like",
+ dySaved:"Visit saved.", dySavedFam:"Send your family an update?",
+ dyFamH:"Update my family", dyFamP:"Choose what to share. You can edit the message before sending.",
+ dyFamVisit:"Which visit", dyFamLang:"Message language", dyFamLen:"Length", dyShort:"Short", dyLong:"Detailed",
+ dyInc:"Include", dyIncDone:"What was done", dyIncSaid:"What the team said", dyIncNext:"Next visit", dyIncOk:"\"I'm doing okay\"",
+ dyMsg:"Message", dyWa:"Send on WhatsApp", dyShare:"Share", dyCopy:"Copy", dyCopied:"Copied", dyResetMsg:"Undo my edits",
+ dyFamNone:"Log a visit first, then you can send an update.",
+ dySafeH:"Keep your diary safe", dySafeP:"Your diary is stored only in this browser on this device. Nobody else can see it, including us. That also means it can be lost if you clear your browser, change phones or lose this one.",
+ dyBackup:"Save a backup file", dyRestore:"Restore from a backup", dyLastB:d=>`Last backup: ${d}.`, dyNoB:"No backup yet.", dyNeedB:n=>`${n} visit${n>1?"s":""} not in a backup yet.`,
+ dyBTip:"Keep the file somewhere safe, for example your Google Drive or email it to yourself.",
+ dyReplace:"Replace", dyRestOk:n=>`Restored ${n} visit${n===1?"":"s"}.`, dyRestBad:"That file isn't a My Kidney backup.", dyRestQ:"Replace your current diary with this backup?",
+ dyInstall:"Install on this phone", dyInstallP:"Installed, it opens straight to My Journey, works without signal, and your diary is kept more safely.",
+ dyIosTip:"On iPhone: tap the Share button in Safari, then “Add to Home Screen”. Without this, Safari may clear the diary if you don't open it for a week.",
+ dyAndTip:"On Android: open the browser menu (⋮), then “Install app” or “Add to Home screen”.",
+ dyInstalled:"Installed. You're opening My Kidney as an app.",
+ dyPersist:"Your browser has agreed to keep this diary.", dyNoPersist:"Your browser may clear this diary if storage runs low. Installing and backing up both help.",
+ dyWipe:"Delete my diary", dyWipeQ:"Delete every visit and note on this device? This can't be undone unless you have a backup.",
+ dyCardK:"Diary", dyCardT:"My Journey", dyCardD:"Your own visits, tests and next appointment, kept on your phone",
+ dyFoot:"My Journey records what you enter. It does not give medical advice or explain results: ask your transplant team."
+});
+Object.assign(UI.ms,{
+ dyNav:"Perjalanan Saya", dyTitle:"Perjalanan Saya", dyPill:"Peribadi · kekal dalam peranti ini",
+ dyLead:"Diari untuk penilaian penderma anda sendiri. Selepas setiap lawatan ke hospital, luangkan dua minit untuk mencatat apa yang dibuat, apa kata pasukan dan bila anda perlu kembali. Kemudian hantar berita yang tenang kepada keluarga dengan satu tekan.",
+ dyLoading:"Membuka diari anda…",
+ dyEmptyH:"Mulakan dengan lawatan terakhir anda",
+ dyEmptyP:"Sudah pergi ke hospital? Catat setiap lawatan dengan tarikhnya, bermula dari yang paling awal. Setiap satu mengambil masa kira-kira dua minit.",
+ dyLog:"Catat lawatan", dyFam:"Kemas kini keluarga", dyNextNone:"Belum ada lawatan seterusnya.", dySetNext:"Tambah lawatan seterusnya", dyEditNext:"Tukar",
+ dyNextH:"Lawatan seterusnya", dyToday:"Hari ini", dyTomorrow:"Esok", dyIn:n=>`Dalam ${n} hari`, dyAgo:n=>n===1?"Semalam. Catat bagaimana ia berjalan?":`${n} hari lalu. Catat bagaimana ia berjalan?`,
+ dyPrep:"Sebelum anda pergi", dyPrepNone:"Tiada persediaan. Tambah tugasan jika jururawat memberikannya.", dyPrepPh:"Tambah tugasan, cth. bawa IC", dyAdd:"Tambah",
+ dyQs:"Soalan untuk ditanya", dyQsNone:"Belum ada soalan. Simpan dari peringkat-peringkat, atau tulis sendiri.", dyQsPh:"Tulis soalan anda sendiri", dyQsMore:"Cari lagi soalan dalam 10 peringkat",
+ dyAsked:n=>`Sudah ditanya (${n})`, dyFromStage:n=>`Peringkat ${n}`, dyMine:"Saya",
+ dyProgH:"Penilaian anda setakat ini", dyProgNote:"Senarai setiap hospital berbeza, dan pasukan anda yang menentukan apa yang anda perlukan. Ini hanya menunjukkan apa yang anda catat.",
+ dyTimes:n=>n>1?`×${n}`:"",
+ dyVisitsH:"Lawatan", dyVisitN:n=>`Lawatan ${n}`, dyEdit:"Ubah", dyDel:"Padam", dyDelQ:"Padam lawatan ini?", dyYes:"Ya, padam", dyNo:"Simpan",
+ dyDone:"Dibuat", dySaid:"Kata pasukan", dyNext:"Seterusnya", dyPrivate:"Nota peribadi",
+ dyStep:(a,b)=>`Langkah ${a} daripada ${b}`, dyBack:"Kembali", dyCont:"Seterusnya", dySave:"Simpan lawatan", dyCancel:"Batal", dySaveNext:"Simpan",
+ dyS1:"Bila dan di mana?", dyS1h:"Tarikh lawatan dan nama hospital atau klinik.", dyDate:"Tarikh lawatan", dyPlace:"Hospital atau klinik", dyPlacePh:"cth. HKL",
+ dyS2:"Apa yang dibuat?", dyS2h:"Tekan semua yang berlaku. Anda tidak perlu tahu nama tepatnya.", dyOther:"Ada lagi?", dyOtherPh:"cth. timbang berat, ukur tinggi",
+ dyFiles:"Kertas dari hospital", dyFilesH:"Pilihan. Gambar atau PDF borang, surat atau kad temu janji. Borang biasanya ada nombor IC anda: ia kekal di telefon ini dan tidak dimasukkan ke dalam mesej keluarga.", dyAddFile:"Tambah gambar atau PDF", dyFileBig:"Fail itu terlalu besar (maksimum 15 MB).", dyFileNo:"Pelayar ini tidak boleh menyimpan fail. Cuba Chrome atau Safari, bukan mod peribadi.", dyRm:"Buang", dyOpen:"Buka", dyPapers:"Kertas",
+ dyS3:"Apa kata doktor atau jururawat?", dyS3h:"Pilih yang paling hampir. Tambah kata-kata mereka jika anda ingat.", dyNote:"Dalam kata-kata mereka (pilihan)", dyNotePh:"cth. keputusan dalam 2 minggu",
+ dyUnsureTip:"Bagus anda sedar. Jadikan soalan untuk lawatan akan datang:", dyUnsureAdd:"Tambah soalan",
+ dyS4:"Bila lawatan seterusnya?", dyS4h:"Biarkan tarikh kosong jika anda belum tahu.", dyNDate:"Tarikh", dyNWhat:"Untuk apa", dyNWhatPh:"cth. ujian glukosa", dyNPrep:"Ada apa-apa yang perlu dibuat sebelumnya?",
+ dyS5:"Ada apa-apa dalam fikiran?", dyS5h:"Kebimbangan, perasaan, perkara yang tidak sempat ditanya. Untuk anda sahaja.", dyLock:"Nota ini peribadi. Ia tidak sekali-kali dimasukkan dalam kemas kini keluarga.",
+ dyWorryPh:"Tulis apa sahaja",
+ dySaved:"Lawatan disimpan.", dySavedFam:"Hantar kemas kini kepada keluarga?",
+ dyFamH:"Kemas kini keluarga", dyFamP:"Pilih apa yang hendak dikongsi. Anda boleh mengubah mesej sebelum menghantarnya.",
+ dyFamVisit:"Lawatan mana", dyFamLang:"Bahasa mesej", dyFamLen:"Panjang", dyShort:"Ringkas", dyLong:"Terperinci",
+ dyInc:"Masukkan", dyIncDone:"Apa yang dibuat", dyIncSaid:"Kata pasukan", dyIncNext:"Lawatan seterusnya", dyIncOk:"\"Saya okay\"",
+ dyMsg:"Mesej", dyWa:"Hantar melalui WhatsApp", dyShare:"Kongsi", dyCopy:"Salin", dyCopied:"Disalin", dyResetMsg:"Batalkan suntingan saya",
+ dyFamNone:"Catat satu lawatan dahulu, kemudian anda boleh menghantar kemas kini.",
+ dySafeH:"Jaga diari anda", dySafeP:"Diari anda disimpan hanya dalam pelayar ini pada peranti ini. Tiada orang lain boleh melihatnya, termasuk kami. Ini juga bermakna ia boleh hilang jika anda mengosongkan pelayar, menukar telefon atau kehilangan telefon ini.",
+ dyBackup:"Simpan fail sandaran", dyRestore:"Pulihkan dari sandaran", dyLastB:d=>`Sandaran terakhir: ${d}.`, dyNoB:"Belum ada sandaran.", dyNeedB:n=>`${n} lawatan belum ada dalam sandaran.`,
+ dyBTip:"Simpan fail di tempat yang selamat, contohnya Google Drive anda atau e-mel kepada diri sendiri.",
+ dyReplace:"Gantikan", dyRestOk:n=>`${n} lawatan dipulihkan.`, dyRestBad:"Fail itu bukan sandaran My Kidney.", dyRestQ:"Gantikan diari semasa anda dengan sandaran ini?",
+ dyInstall:"Pasang pada telefon ini", dyInstallP:"Apabila dipasang, ia terus dibuka ke Perjalanan Saya, berfungsi tanpa liputan, dan diari anda disimpan dengan lebih selamat.",
+ dyIosTip:"Di iPhone: tekan butang Kongsi dalam Safari, kemudian “Tambah ke Skrin Utama”. Tanpa ini, Safari mungkin memadam diari jika anda tidak membukanya selama seminggu.",
+ dyAndTip:"Di Android: buka menu pelayar (⋮), kemudian “Pasang apl” atau “Tambah ke skrin utama”.",
+ dyInstalled:"Sudah dipasang. Anda sedang membuka My Kidney sebagai apl.",
+ dyPersist:"Pelayar anda bersetuju untuk menyimpan diari ini.", dyNoPersist:"Pelayar anda mungkin memadam diari ini jika storan hampir penuh. Memasang apl dan membuat sandaran kedua-duanya membantu.",
+ dyWipe:"Padam diari saya", dyWipeQ:"Padam setiap lawatan dan nota dalam peranti ini? Ia tidak boleh dikembalikan kecuali anda ada sandaran.",
+ dyCardK:"Diari", dyCardT:"Perjalanan Saya", dyCardD:"Lawatan, ujian dan temujanji seterusnya anda sendiri, disimpan dalam telefon anda",
+ dyFoot:"Perjalanan Saya merekod apa yang anda masukkan. Ia tidak memberi nasihat perubatan atau menerangkan keputusan: tanya pasukan transplan anda."
+});
+/* Tests follow the groups in Stage 4. Labels name what happened; they explain nothing. */
+const DY_TESTS = [
+ {g:{en:"Kidneys",ms:"Buah pinggang"}, t:[
+  ["blood",{en:"Blood test",ms:"Ujian darah"}],
+  ["urine",{en:"Urine sample",ms:"Sampel air kencing"}],
+  ["urine24",{en:"24-hour urine collection",ms:"Air kencing 24 jam"}],
+  ["ct",{en:"CT scan",ms:"Imbasan CT"}],
+  ["us",{en:"Ultrasound",ms:"Ultrabunyi"}] ]},
+ {g:{en:"Matching",ms:"Padanan"}, t:[
+  ["bloodgroup",{en:"Blood group",ms:"Kumpulan darah"}],
+  ["xmatch",{en:"Crossmatch / tissue typing",ms:"Padanan silang / penjenisan tisu"}] ]},
+ {g:{en:"Body",ms:"Badan"}, t:[
+  ["bp",{en:"Blood pressure",ms:"Tekanan darah"}],
+  ["glucose",{en:"Glucose test",ms:"Ujian glukosa"}],
+  ["ecg",{en:"ECG",ms:"ECG"}],
+  ["heart",{en:"Other heart test",ms:"Ujian jantung lain"}],
+  ["xray",{en:"Chest X-ray",ms:"X-ray dada"}],
+  ["cancer",{en:"Cancer screening",ms:"Saringan kanser"}] ]},
+ {g:{en:"Mind and support",ms:"Minda dan sokongan"}, t:[
+  ["psych",{en:"Psychiatry / psychology",ms:"Psikiatri / psikologi"}],
+  ["social",{en:"Social worker",ms:"Pegawai kerja sosial"}],
+  ["advocate",{en:"Donor advocate",ms:"Advokat penderma"}] ]},
+ {g:{en:"Meetings",ms:"Pertemuan"}, t:[
+  ["doctor",{en:"Saw the doctor",ms:"Jumpa doktor"}],
+  ["nurse",{en:"Saw the coordinator / nurse",ms:"Jumpa penyelaras / jururawat"}] ]}
+];
+const DY_T = Object.fromEntries(DY_TESTS.flatMap(g=>g.t));
+const DY_SAID = [
+ ["fine",{en:"So far, so good",ms:"Setakat ini baik"}],
+ ["wait",{en:"Waiting for results",ms:"Menunggu keputusan"}],
+ ["more",{en:"Need more tests",ms:"Perlu ujian lanjut"}],
+ ["discuss",{en:"Something to talk through with the team",ms:"Ada perkara untuk dibincang dengan pasukan"}],
+ ["unsure",{en:"I'm not sure what they meant",ms:"Saya kurang pasti maksud mereka"}],
+ ["none",{en:"Nothing in particular",ms:"Tiada apa-apa yang khusus"}]
+];
+const DY_S = Object.fromEntries(DY_SAID);
+const DY_PREP = [
+ ["urine24",{en:"Collect 24-hour urine",ms:"Kumpul air kencing 24 jam"}],
+ ["fast",{en:"Fast before the visit",ms:"Berpuasa sebelum lawatan"}],
+ ["docs",{en:"Bring IC and appointment card",ms:"Bawa IC dan kad temujanji"}],
+ ["results",{en:"Bring earlier results or letters",ms:"Bawa keputusan atau surat terdahulu"}]
+];
+
 /* ---------- State ---------- */
 const store = {
  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
@@ -1792,8 +2049,9 @@ function chrome(){
  document.title = "My Kidney · "+U("brand");
  $("#brandSub").textContent=U("brandSub");
  $("#glossBtn").textContent=U("glossary"); $("#refsBtn").textContent=U("refs");
+ $("#diaryBtn").textContent=U("dyNav"); $("#diaryBtn").classList.toggle("on",view==="diary"); if(view==="diary") $("#diaryBtn").setAttribute("aria-current","page"); else $("#diaryBtn").removeAttribute("aria-current");
  document.querySelectorAll(".seg button").forEach(b=>{b.classList.toggle("on",b.dataset.l===lang); b.setAttribute("aria-pressed",b.dataset.l===lang);});
- $("#foot").innerHTML=`<span>${U("foot1")}</span><span>${U("foot2")(EDITION.version,fmtDate(EDITION.checked),rvStatus?rvStatus.verified:0,rvStatus?rvStatus.endorsed:0)}</span>`;
+ $("#foot").innerHTML=`<span class="foot-nav"><button data-ov="gloss">${U("glossary")}</button><button data-ov="refs">${U("refs")}</button></span><span>${U("foot1")}</span><span>${U("foot2")(EDITION.version,fmtDate(EDITION.checked),rvStatus?rvStatus.verified:0,rvStatus?rvStatus.endorsed:0)}</span>`;
 }
 function render(){
  chrome(); syncURL();
@@ -1801,14 +2059,15 @@ function render(){
  if(view==="review") return renderReview();
  if(view==="check") return renderCheck();
  if(view==="food") return renderFood();
+ if(view==="diary") return renderDiary();
  renderJourney();
 }
 /* Each view gets its own address (?step=N, ?check, ?review): back button works, links can point at a stage,
    and Cloudflare Web Analytics counts each one as a page view. */
-function viewURL(){ return location.pathname+(view==="journey"?"?step="+(cur+1):view==="check"?"?check":view==="review"?"?review":view==="food"?"?food":""); }
+function viewURL(){ return location.pathname+(view==="journey"?"?step="+(cur+1):view==="check"?"?check":view==="review"?"?review":view==="food"?"?food":view==="diary"?"?diary":""); }
 function syncURL(){ if(syncURL.off) return; const u=viewURL(); if(u!==location.pathname+location.search){ try{ history.pushState(null,"",u); }catch(e){} } }
 function readURL(){ const q=new URLSearchParams(location.search), st=parseInt(q.get("step"),10);
- if(st>=1&&st<=TOTAL){ view="journey"; cur=st-1; } else if(q.has("check")) view="check"; else if(q.has("review")) view="review"; else if(q.has("food")) view="food"; else view="cover"; }
+ if(st>=1&&st<=TOTAL){ view="journey"; cur=st-1; } else if(q.has("check")) view="check"; else if(q.has("review")) view="review"; else if(q.has("food")) view="food"; else if(q.has("diary")) view="diary"; else view="cover"; }
 window.addEventListener("popstate",()=>{ readURL(); syncURL.off=true; render(); syncURL.off=false; window.scrollTo(0,0); });
 function toTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
 function goStage(i){ view="journey"; cur=Math.max(0,Math.min(TOTAL-1,i)); render(); toTop(); }
@@ -1841,6 +2100,7 @@ function renderCover(){
    <li><button data-i="${FIN_IDX}"><span class="n num-t">${FIN_IDX+1}</span><span class="t">${U("summary")}</span><span class="d">${lang==="ms"?"Skor anda dan soalan untuk pasukan transplan":"Your score and your questions for the transplant team"}</span></button></li>
   </ol>
   <a class="food-card" href="?food" data-food><span class="fc-k">${U("foodShort")}</span><span class="fc-t">${U("foodLink")}</span><span class="fc-d">${U("foodLinkD")}</span>${ICO.right}</a>
+  <a class="food-card dy-cardlink" href="?diary" data-diary><span class="fc-k">${U("dyCardK")}</span><span class="fc-t">${U("dyCardT")}</span><span class="fc-d">${U("dyCardD")}</span>${ICO.right}</a>
  </section>
  </div>`;
  $("#startBtn").onclick=()=>{ if(kc.pre){ goStage(0); return; } view="check"; kcDraft={}; render(); toTop(); };
@@ -2423,6 +2683,325 @@ function bindRvSubmit(){
  };
 }
 
+/* ---------- My Journey: storage ----------
+   One record in IndexedDB (falls back to localStorage). Nothing is sent anywhere. */
+const DY_KEY="diary";
+const dyBlank=()=>({v:1,visits:[],next:{date:"",what:"",prep:[]},qs:{own:[],asked:{}},place:"",lastBackup:null,backupCount:0});
+const DYDB={
+ open(){ if(this.p) return this.p; this.p=new Promise((res,rej)=>{ try{ const r=indexedDB.open("mykidney",1); r.onupgradeneeded=()=>r.result.createObjectStore("kv"); r.onsuccess=()=>res(r.result); r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); return this.p; },
+ async get(){ try{ const db=await this.open(); return await new Promise((res,rej)=>{ const q=db.transaction("kv").objectStore("kv").get(DY_KEY); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); }catch(e){ return store.get("ld_diary",undefined); } },
+ async fput(id,blob){ const db=await this.open(); await new Promise((res,rej)=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(blob,"f:"+id); t.oncomplete=res; t.onerror=()=>rej(t.error); }); },
+ async fget(id){ const db=await this.open(); return new Promise((res,rej)=>{ const q=db.transaction("kv").objectStore("kv").get("f:"+id); q.onsuccess=()=>res(q.result); q.onerror=()=>rej(q.error); }); },
+ async fdel(ids){ if(!ids.length) return; const db=await this.open(); await new Promise(res=>{ const t=db.transaction("kv","readwrite"); ids.forEach(id=>t.objectStore("kv").delete("f:"+id)); t.oncomplete=res; t.onerror=res; }); },
+ async clear(){ try{ const db=await this.open(); await new Promise(res=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").clear(); t.oncomplete=res; t.onerror=res; }); }catch(e){} },
+ async set(v){ try{ const db=await this.open(); await new Promise((res,rej)=>{ const t=db.transaction("kv","readwrite"); t.objectStore("kv").put(v,DY_KEY); t.oncomplete=res; t.onerror=()=>rej(t.error); }); }catch(e){ store.set("ld_diary",v); } }
+};
+let diary=null, dyPersisted=null, dyInstallEvt=null;
+const dyReady=DYDB.get().then(d=>{ diary=Object.assign(dyBlank(),d||{}); if(!diary.next) diary.next={date:"",what:"",prep:[]}; if(!diary.qs) diary.qs={own:[],asked:{}}; }).catch(()=>{ diary=dyBlank(); });
+function dySave(){ diary.updated=new Date().toISOString(); DYDB.set(diary); dyAskPersist(); }
+function dyAskPersist(){
+ if(!(navigator.storage&&navigator.storage.persisted)) return;
+ navigator.storage.persisted().then(p=>{ if(p){ dyPersisted=true; return; } if(diary.visits.length) return navigator.storage.persist().then(ok=>{ dyPersisted=ok; }); dyPersisted=false; }).catch(()=>{});
+}
+window.addEventListener("beforeinstallprompt",e=>{ e.preventDefault(); dyInstallEvt=e; if(view==="diary"&&!dyForm) paintDySafe(); });
+const dyStandalone=()=>(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+const dyIsIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const dyToday=()=>{ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10); };
+const dyDays=d=>Math.round((new Date(d+"T00:00:00")-new Date(dyToday()+"T00:00:00"))/864e5);
+const dyId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const dySorted=()=>diary.visits.slice().sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(a.created||"")<(b.created||"")?-1:1);
+const dyNum=v=>dySorted().indexOf(v)+1;
+const dyFmt=(d,lg,opt)=>new Date(d+"T00:00:00").toLocaleDateString((lg||lang)==="ms"?"ms-MY":"en-GB",opt||{weekday:"short",day:"numeric",month:"short",year:"numeric"});
+const dyTL=(id,lg)=>DY_T[id]?(DY_T[id][lg||lang]):id;
+
+/* ---------- My Journey: page ---------- */
+let dyForm=null, dyDelId=null, dyFam={id:null,lg:null,long:false,inc:{done:true,said:true,next:true,ok:true},edited:null}, dyFlash="";
+function renderDiary(){
+ if(!diary){ $("#view").innerHTML=`<div class="page"><article class="check dy"><p>${U("dyLoading")}</p></article></div>`; dyReady.then(()=>{ if(view==="diary") render(); }); return; }
+ if(dyForm) return renderDyForm();
+ const vs=dySorted().reverse(), has=vs.length>0;
+ $("#view").innerHTML=`<div class="page"><article class="check dy">
+  <header class="chap-h" style="grid-template-columns:1fr"><p class="dy-pill">${ICO.check} ${U("dyPill")}</p><h2>${U("dyTitle")}</h2></header>
+  <p class="lead-s">${U("dyLead")}</p>
+  ${dyFlash?`<div class="result good dy-toast" role="status">${ICO.check}<div><b>${U("dySaved")}</b> ${U("dySavedFam")} <button class="btn quiet" data-go="fam">${U("dyFam")} ${ICO.right}</button></div></div>`:""}
+  ${has?"":`<div class="dy-card empty"><h4 style="margin:0 0 6px;font-size:1.1rem">${U("dyEmptyH")}</h4><p style="margin:0">${U("dyEmptyP")}</p></div>`}
+  <div class="dy-acts"><button class="btn" id="dyLog">${U("dyLog")} ${ICO.right}</button>${has?`<button class="btn ghost" data-go="fam">${U("dyFam")}</button>`:""}</div>
+  <section aria-labelledby="dyNextH"><h3 id="dyNextH">${U("dyNextH")}</h3><div class="dy-card" id="dyNext">${dyNextCard()}</div></section>
+  ${has?`<section aria-labelledby="dyProgH"><h3 id="dyProgH">${U("dyProgH")}</h3><div class="dy-prog">${dyProgress()}</div><p class="small" style="margin-top:14px">${U("dyProgNote")}</p></section>
+  <section aria-labelledby="dyVisitsH"><h3 id="dyVisitsH">${U("dyVisitsH")}</h3><ol class="dy-tl">${vs.map(dyVisitItem).join("")}</ol></section>
+  <section aria-labelledby="dyFamH" id="dyFamS"><h3 id="dyFamH">${U("dyFamH")}</h3><p>${U("dyFamP")}</p><div class="dy-card dy-fam" id="dyFam"></div></section>`:""}
+  <section aria-labelledby="dySafeH"><h3 id="dySafeH">${U("dySafeH")}</h3><p>${U("dySafeP")}</p><div class="dy-card dy-safe" id="dySafe"></div></section>
+  <p class="small" style="margin-top:36px">${U("dyFoot")}</p>
+ </article></div>`;
+ dyFlash="";
+ $("#dyLog").onclick=()=>dyOpenForm();
+ document.querySelectorAll("[data-go=fam]").forEach(b=>b.onclick=()=>{ const s=$("#dyFamS"); if(s) s.scrollIntoView({behavior:"smooth"}); });
+ bindDyNext(); bindDyVisits();
+ if(has) paintDyFam();
+ paintDySafe(); dyFillThumbs();
+}
+function dyQList(){
+ const st=myQs.map(id=>{ const [s,i]=id.split("-").map(Number); return STAGES[s]&&STAGES[s].questions[i]?{id:"s:"+id,t:L(STAGES[s].questions[i]),src:U("dyFromStage")(s+1)}:null; }).filter(Boolean);
+ const own=diary.qs.own.map(q=>({id:"o:"+q.id,t:q.t,src:U("dyMine"),own:q.id}));
+ return st.concat(own);
+}
+function dyNextCard(){
+ const n=diary.next, qs=dyQList(), open=qs.filter(q=>!diary.qs.asked[q.id]), asked=qs.filter(q=>diary.qs.asked[q.id]);
+ let head;
+ if(n.date){
+  const d=dyDays(n.date), dt=new Date(n.date+"T00:00:00");
+  const when=d===0?`<span class="soon">${U("dyToday")}</span>`:d===1?`<span class="soon">${U("dyTomorrow")}</span>`:d>1?U("dyIn")(d):`<span class="late">${U("dyAgo")(-d)}</span>`;
+  head=`<div class="dy-next"><div class="dy-cal" aria-hidden="true"><span>${dt.toLocaleDateString(lang==="ms"?"ms-MY":"en-GB",{month:"short"})}</span><b class="num-t">${dt.getDate()}</b></div>
+   <h4>${esc(n.what||dyFmt(n.date,null,{weekday:"long",day:"numeric",month:"long"}))}</h4>
+   <p>${n.what?dyFmt(n.date,null,{weekday:"long",day:"numeric",month:"long"})+" · ":""}${when}${d<0?` <button class="btn quiet" id="dyLogNow">${U("dyLog")}</button>`:""}</p></div>`;
+ } else head=`<p style="margin:0">${U("dyNextNone")}</p>`;
+ return `${head}
+  <div class="dy-vact" style="margin-top:10px"><button id="dyEditNext">${n.date||n.what?U("dyEditNext"):U("dySetNext")}</button></div>
+  <p class="dy-sub">${U("dyPrep")}</p>
+  ${n.prep.length?`<ul class="dy-ticks">${n.prep.map((p,i)=>`<li style="display:flex"><button class="dy-tick ${p.done?"on":""}" data-prep="${i}" aria-pressed="${!!p.done}"><span class="box">${ICO.check}</span><span class="tx">${esc(p.k?L(Object.fromEntries(DY_PREP)[p.k]||{en:p.t,ms:p.t}):p.t)}</span><span></span></button><button class="dy-x" data-rmprep="${i}" aria-label="${esc(U("dyDel"))}">${ICO.cross}</button></li>`).join("")}</ul>`:`<p class="small" style="margin:0">${U("dyPrepNone")}</p>`}
+  <form class="dy-add" id="dyPrepF"><label class="sr" for="dyPrepIn">${U("dyPrepPh")}</label><input id="dyPrepIn" type="text" placeholder="${esc(U("dyPrepPh"))}" autocomplete="off"><button class="btn ghost" type="submit">${U("dyAdd")}</button></form>
+  <p class="dy-sub">${U("dyQs")}</p>
+  ${open.length?`<ul class="dy-ticks">${open.map(q=>`<li style="display:flex"><button class="dy-tick" data-q="${q.id}" aria-pressed="false"><span class="box">${ICO.check}</span><span class="tx">${esc(q.t)}</span><small>${q.src}</small></button>${q.own?`<button class="dy-x" data-rmq="${q.own}" aria-label="${esc(U("dyDel"))}">${ICO.cross}</button>`:""}</li>`).join("")}</ul>`:`<p class="small" style="margin:0">${U("dyQsNone")}</p>`}
+  <form class="dy-add" id="dyQF"><label class="sr" for="dyQIn">${U("dyQsPh")}</label><input id="dyQIn" type="text" placeholder="${esc(U("dyQsPh"))}" autocomplete="off"><button class="btn ghost" type="submit">${U("dyAdd")}</button></form>
+  <p class="dy-more"><a href="?step=1" data-stage1>${U("dyQsMore")}</a></p>
+  ${asked.length?`<details style="margin-top:8px"><summary class="small" style="cursor:pointer">${U("dyAsked")(asked.length)}</summary><ul class="dy-ticks">${asked.map(q=>`<li><button class="dy-tick on" data-q="${q.id}" aria-pressed="true"><span class="box">${ICO.check}</span><span class="tx">${esc(q.t)}</span><small>${q.src}</small></button></li>`).join("")}</ul></details>`:""}`;
+}
+function bindDyNext(){
+ const box=$("#dyNext"); if(!box) return;
+ const repaint=()=>{ box.innerHTML=dyNextCard(); bindDyNext(); };
+ box.querySelectorAll("[data-prep]").forEach(b=>b.onclick=()=>{ const p=diary.next.prep[+b.dataset.prep]; p.done=!p.done; dySave(); repaint(); });
+ box.querySelectorAll("[data-rmprep]").forEach(b=>b.onclick=()=>{ diary.next.prep.splice(+b.dataset.rmprep,1); dySave(); repaint(); });
+ box.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{ const k=b.dataset.q; if(diary.qs.asked[k]) delete diary.qs.asked[k]; else diary.qs.asked[k]=dyToday(); dySave(); repaint(); });
+ box.querySelectorAll("[data-rmq]").forEach(b=>b.onclick=()=>{ diary.qs.own=diary.qs.own.filter(q=>q.id!==b.dataset.rmq); delete diary.qs.asked["o:"+b.dataset.rmq]; dySave(); repaint(); });
+ $("#dyPrepF").onsubmit=e=>{ e.preventDefault(); const v=$("#dyPrepIn").value.trim(); if(!v) return; diary.next.prep.push({t:v,done:false}); dySave(); repaint(); $("#dyPrepIn").focus(); };
+ $("#dyQF").onsubmit=e=>{ e.preventDefault(); const v=$("#dyQIn").value.trim(); if(!v) return; diary.qs.own.push({id:dyId(),t:v}); dySave(); repaint(); $("#dyQIn").focus(); };
+ $("#dyEditNext").onclick=()=>dyOpenForm(null,"next");
+ const ln=$("#dyLogNow"); if(ln) ln.onclick=()=>dyOpenForm();
+ const s1=box.querySelector("[data-stage1]"); if(s1) s1.onclick=e=>{ e.preventDefault(); goStage(0); };
+}
+function dyProgress(){
+ const cnt={}, last={};
+ diary.visits.forEach(v=>(v.done||[]).forEach(t=>{ cnt[t]=(cnt[t]||0)+1; if(!last[t]||v.date>last[t]) last[t]=v.date; }));
+ return DY_TESTS.map(g=>`<div class="dy-grp"><h4>${L(g.g)}</h4><div class="dy-tests">${g.t.map(([id,l])=>cnt[id]
+  ?`<span class="dy-t done" title="${esc(dyFmt(last[id]))}">${ICO.check}${L(l)} <i>${U("dyTimes")(cnt[id])}</i></span>`
+  :`<span class="dy-t">${L(l)}</span>`).join("")}</div></div>`).join("");
+}
+function dyVisitItem(v){
+ const s=v.said&&DY_S[v.said];
+ return `<li class="dy-v" id="v-${v.id}"><h4>${U("dyVisitN")(dyNum(v))} <span>· ${dyFmt(v.date)}${v.place?" · "+esc(v.place):""}</span></h4>
+  ${(v.done||[]).length||v.other?`<div class="dy-tests">${(v.done||[]).map(t=>`<span class="dy-t done">${ICO.check}${esc(dyTL(t))}</span>`).join("")}${v.other?`<span class="dy-t done">${esc(v.other)}</span>`:""}</div>`:""}
+  ${s||v.note?`<p><b>${U("dySaid")}:</b> ${s?L(s):""}${s&&v.note?". ":""}${v.note?"“"+esc(v.note)+"”":""}</p>`:""}
+  ${v.nextDate||v.nextWhat?`<p><b>${U("dyNext")}:</b> ${v.nextDate?dyFmt(v.nextDate):""}${v.nextDate&&v.nextWhat?" · ":""}${esc(v.nextWhat||"")}</p>`:""}
+  ${(v.files||[]).length?dyFileList(v.files,false):""}
+  ${v.worry?`<p class="dy-priv"><b>${U("dyPrivate")}:</b> ${esc(v.worry)}</p>`:""}
+  <div class="dy-vact">${dyDelId===v.id?`<span>${U("dyDelQ")}</span><button class="del" data-delyes="${v.id}">${U("dyYes")}</button><button data-delno>${U("dyNo")}</button>`
+   :`<button data-edit="${v.id}">${U("dyEdit")}</button><button class="del" data-del="${v.id}">${U("dyDel")}</button>`}</div></li>`;
+}
+function bindDyVisits(){
+ document.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>dyOpenForm(diary.visits.find(v=>v.id===b.dataset.edit)));
+ document.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{ dyDelId=b.dataset.del; dyRepaintVisits(); });
+ document.querySelectorAll("[data-delno]").forEach(b=>b.onclick=()=>{ dyDelId=null; dyRepaintVisits(); });
+ document.querySelectorAll("[data-delyes]").forEach(b=>b.onclick=()=>{ const gone=diary.visits.find(v=>v.id===b.dataset.delyes); if(gone) DYDB.fdel((gone.files||[]).map(x=>x.id)).catch(()=>{}); diary.visits=diary.visits.filter(v=>v.id!==b.dataset.delyes); dyDelId=null; if(dyFam.id===b.dataset.delyes) dyFam.id=null; dySave(); const y=scrollY; render(); scrollTo(0,y); });
+}
+function dyRepaintVisits(){ const ol=document.querySelector(".dy-tl"); if(!ol) return; ol.innerHTML=dySorted().reverse().map(dyVisitItem).join(""); bindDyVisits(); dyFillThumbs(); }
+
+/* ---------- My Journey: the 2-minute debrief (one question per screen) ---------- */
+function dyOpenForm(v,mode){
+ const n=diary.next;
+ if(mode==="next") dyForm={mode:"next",step:4,d:{nextDate:n.date,nextWhat:n.what,prep:n.prep.map(p=>Object.assign({},p))}};
+ else if(v) dyForm={mode:"edit",step:1,id:v.id,d:JSON.parse(JSON.stringify(v))};
+ else {
+  const pastNext=n.date&&dyDays(n.date)<=0;
+  dyForm={mode:"new",step:1,d:{date:pastNext?n.date:dyToday(),place:diary.place||"",done:[],other:"",said:"",note:"",nextDate:"",nextWhat:"",prep:[],worry:""}};
+ }
+ if(!dyForm.d.prep) dyForm.d.prep=[];
+ if(!dyForm.d.files) dyForm.d.files=[];
+ dyForm.blobs={}; dyForm.rmF=[];
+ render(); toTop();
+}
+function renderDyForm(){
+ const f=dyForm, d=f.d, ms=lang==="ms", only=f.mode==="next", N=5, st=f.step;
+ const chip=(on,attr,label)=>`<button type="button" class="${on?"on":""}" ${attr} aria-pressed="${on}">${ICO.check}${label}</button>`;
+ let body="";
+ if(st===1) body=`<h3>${U("dyS1")}</h3><p class="hint">${U("dyS1h")}</p>
+  <label class="fl" for="fDate">${U("dyDate")}</label><input id="fDate" type="date" value="${esc(d.date||"")}" max="${dyToday()}">
+  <label class="fl" for="fPlace">${U("dyPlace")}</label><input id="fPlace" type="text" value="${esc(d.place||"")}" placeholder="${esc(U("dyPlacePh"))}" autocomplete="off">`;
+ if(st===2) body=`<h3>${U("dyS2")}</h3><p class="hint">${U("dyS2h")}</p>
+  ${DY_TESTS.map(g=>`<div class="dy-g"><h4>${L(g.g)}</h4><div class="dy-chk">${g.t.map(([id,l])=>chip(d.done.includes(id),`data-t="${id}"`,L(l))).join("")}</div></div>`).join("")}
+  <label class="fl" for="fOther">${U("dyOther")}</label><input id="fOther" type="text" value="${esc(d.other||"")}" placeholder="${esc(U("dyOtherPh"))}" autocomplete="off">
+  <label class="fl">${U("dyFiles")}</label><p class="hint" style="margin:0">${U("dyFilesH")}</p>
+  ${dyFileList(d.files,true)}
+  <div class="dy-filein"><label class="btn ghost" for="fFile" style="cursor:pointer">${U("dyAddFile")}</label><input id="fFile" type="file" accept="image/*,application/pdf" multiple class="sr"></div><p class="dy-err" id="fFileErr" aria-live="polite"></p>`;
+ if(st===3) body=`<h3>${U("dyS3")}</h3><p class="hint">${U("dyS3h")}</p>
+  <div class="dy-opts" role="radiogroup">${DY_SAID.map(([k,l])=>`<button type="button" role="radio" aria-checked="${d.said===k}" class="${d.said===k?"on":""}" data-s="${k}"><span class="dot"></span>${L(l)}</button>`).join("")}</div>
+  <div id="fUnsure">${d.said==="unsure"?dyUnsureBox():""}</div>
+  <label class="fl" for="fNote">${U("dyNote")}</label><input id="fNote" type="text" value="${esc(d.note||"")}" placeholder="${esc(U("dyNotePh"))}" autocomplete="off">`;
+ if(st===4) body=`<h3>${U("dyS4")}</h3><p class="hint">${U("dyS4h")}</p>
+  <label class="fl" for="fNDate">${U("dyNDate")}</label><input id="fNDate" type="date" value="${esc(d.nextDate||"")}" min="${only?"":esc(d.date||"")}">
+  <label class="fl" for="fNWhat">${U("dyNWhat")}</label><input id="fNWhat" type="text" value="${esc(d.nextWhat||"")}" placeholder="${esc(U("dyNWhatPh"))}" autocomplete="off">
+  <label class="fl">${U("dyNPrep")}</label><div class="dy-chk">${DY_PREP.map(([k,l])=>chip(d.prep.some(p=>p.k===k),`data-p="${k}"`,L(l))).join("")}</div>
+  ${d.prep.filter(p=>!p.k).length?`<ul class="dy-ticks">${d.prep.map((p,i)=>p.k?"":`<li style="display:flex"><span class="dy-tick" style="cursor:default"><span class="box" style="background:var(--ink);color:var(--paper)">${ICO.check}</span><span class="tx">${esc(p.t)}</span><span></span></span><button type="button" class="dy-x" data-rp="${i}" aria-label="${esc(U("dyDel"))}">${ICO.cross}</button></li>`).join("")}</ul>`:""}
+  <div class="dy-add"><label class="sr" for="fPrepIn">${U("dyPrepPh")}</label><input id="fPrepIn" type="text" placeholder="${esc(U("dyPrepPh"))}" autocomplete="off"><button type="button" class="btn ghost" id="fPrepAdd">${U("dyAdd")}</button></div>`;
+ if(st===5) body=`<h3>${U("dyS5")}</h3><p class="hint">${U("dyS5h")}</p>
+  <div class="dy-lock">${ICO.check}<span>${U("dyLock")}</span></div>
+  <label class="sr" for="fWorry">${U("dyS5")}</label><textarea id="fWorry" placeholder="${esc(U("dyWorryPh"))}">${esc(d.worry||"")}</textarea>`;
+ const first=only||st===1, last=only||st===N;
+ $("#view").innerHTML=`<div class="page"><article class="check dy">
+  <header class="chap-h" style="grid-template-columns:1fr"><p class="dy-pill">${ICO.check} ${U("dyPill")}</p><h2>${only?U("dyNextH"):U("dyLog")}</h2></header>
+  <form class="dy-f" id="dyF" novalidate>
+   ${only?"":`<div class="dy-steps" aria-hidden="true">${Array.from({length:N},(_,i)=>`<i class="${i<st?"on":""}"></i>`).join("")}</div><p class="stepn">${U("dyStep")(st,N)}</p>`}
+   ${body}
+   <div class="dy-nav"><button type="button" class="btn ghost" id="fBack">${first?U("dyCancel"):ICO.left+" "+U("dyBack")}</button><button type="submit" class="btn" id="fNext">${last?(only?U("dySaveNext"):U("dySave")):U("dyCont")+" "+ICO.right}</button></div>
+  </form></article></div>`;
+ const keep=()=>{ // read the current screen's inputs into the draft
+  const g=id=>{ const e=$("#"+id); return e?e.value.trim():undefined; };
+  if(st===1){ d.date=g("fDate")||dyToday(); d.place=g("fPlace"); }
+  if(st===2) d.other=g("fOther");
+  if(st===3) d.note=g("fNote");
+  if(st===4){ d.nextDate=g("fNDate"); d.nextWhat=g("fNWhat"); }
+  if(st===5) d.worry=$("#fWorry").value.trim();
+ };
+ document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ const t=b.dataset.t, i=d.done.indexOf(t); if(i>=0) d.done.splice(i,1); else d.done.push(t); const on=i<0; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+ const ff=$("#fFile"); if(ff) ff.onchange=async e=>{ keep(); const err=$("#fFileErr"); for(const file of [...e.target.files]){ if(file.size>15e6){ err.textContent=U("dyFileBig"); continue; } const blob=await dyShrink(file), id=dyId(); f.blobs[id]=blob; d.files.push({id,name:file.name||"file",type:blob.type||file.type,size:blob.size,added:new Date().toISOString()}); } renderDyForm(); };
+ document.querySelectorAll("[data-rmf]").forEach(b=>b.onclick=()=>{ keep(); const id=b.dataset.rmf; d.files=d.files.filter(x=>x.id!==id); if(f.blobs[id]) delete f.blobs[id]; else f.rmF.push(id); renderDyForm(); });
+ dyFillThumbs(f.blobs);
+ document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>{ d.said=d.said===b.dataset.s?"":b.dataset.s; document.querySelectorAll("[data-s]").forEach(x=>{ const on=x.dataset.s===d.said; x.classList.toggle("on",on); x.setAttribute("aria-checked",on); }); $("#fUnsure").innerHTML=d.said==="unsure"?dyUnsureBox():""; bindUnsure(); });
+ const bindUnsure=()=>{ const a=$("#fUnsureAdd"); if(a) a.onclick=()=>{ const v=$("#fUnsureIn").value.trim(); if(!v) return; diary.qs.own.push({id:dyId(),t:v}); dySave(); $("#fUnsure").innerHTML=`<p class="dy-ok">${ICO.check} ${esc(v)}</p>`; }; };
+ bindUnsure();
+ document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{ const k=b.dataset.p, i=d.prep.findIndex(p=>p.k===k); if(i>=0) d.prep.splice(i,1); else d.prep.push({k,done:false}); const on=i<0; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+ document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{ keep(); d.prep.splice(+b.dataset.rp,1); renderDyForm(); });
+ const pa=$("#fPrepAdd"); if(pa){ const add=()=>{ const v=$("#fPrepIn").value.trim(); if(!v) return; keep(); d.prep.push({t:v,done:false}); renderDyForm(); $("#fPrepIn").focus(); }; pa.onclick=add; $("#fPrepIn").onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); add(); } }; }
+ $("#fBack").onclick=()=>{ if(first){ dyForm=null; render(); toTop(); return; } keep(); f.step--; renderDyForm(); toTop(); };
+ $("#dyF").onsubmit=e=>{ e.preventDefault(); keep(); if(!last){ f.step++; renderDyForm(); toTop(); const h=document.querySelector(".dy-f h3"); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } return; } dyCommit(); };
+ const h=document.querySelector(".dy-f input,.dy-f textarea"); if(h&&st!==2&&st!==3&&matchMedia("(pointer:fine)").matches) h.focus();
+}
+function dyUnsureBox(){ return `<div class="dy-card" style="margin:12px 0 0;padding:14px 16px"><p style="margin:0 0 6px">${U("dyUnsureTip")}</p><div class="dy-add" style="margin:0"><label class="sr" for="fUnsureIn">${U("dyQsPh")}</label><input id="fUnsureIn" type="text" placeholder="${esc(U("dyQsPh"))}" autocomplete="off"><button type="button" class="btn ghost" id="fUnsureAdd">${U("dyUnsureAdd")}</button></div></div>`; }
+function dyCommit(){
+ const f=dyForm, d=f.d;
+ const setNext=()=>{ diary.next={date:d.nextDate||"",what:d.nextWhat||"",prep:d.prep.map(p=>({k:p.k,t:p.t,done:!!p.done}))}; };
+ if(f.mode==="next"){ setNext(); dySave(); dyForm=null; render(); toTop(); return; }
+ const rec={id:f.id||dyId(),date:d.date,place:d.place,done:d.done.slice(),other:d.other||"",said:d.said||"",note:d.note||"",nextDate:d.nextDate||"",nextWhat:d.nextWhat||"",prep:d.prep.map(p=>({k:p.k,t:p.t})),worry:d.worry||"",files:(d.files||[]).slice(),created:d.created||new Date().toISOString()};
+ Object.entries(f.blobs).forEach(([id,b])=>DYDB.fput(id,b).catch(()=>{})); DYDB.fdel(f.rmF).catch(()=>{});
+ if(f.mode==="edit"){ const i=diary.visits.findIndex(v=>v.id===rec.id); diary.visits[i]=rec; }
+ else diary.visits.push(rec);
+ if(d.place) diary.place=d.place;
+ // The newest visit decides the "next visit" card.
+ const newest=dySorted().slice(-1)[0];
+ if(newest&&newest.id===rec.id) setNext();
+ dySave(); dyForm=null; dyFam.id=rec.id; dyFam.edited=null; dyFlash=f.mode==="new"?"saved":""; render(); toTop();
+}
+
+/* ---------- My Journey: papers (photos / PDFs kept in IndexedDB on this device) ---------- */
+const dyURLs={};
+function dyFileList(files,edit){
+ if(!files||!files.length) return "";
+ return `<ul class="dy-files">${files.map(x=>{ const pdf=/pdf/.test(x.type);
+  return `<li class="dy-file"><a href="#" data-fid="${x.id}" target="_blank" rel="noopener" title="${esc(U("dyOpen"))}: ${esc(x.name)}"><span class="th">${pdf?"PDF":""}</span><span class="nm">${esc(x.name)}</span></a>${edit?`<button type="button" class="dy-x" data-rmf="${x.id}" aria-label="${esc(U("dyRm"))} ${esc(x.name)}">${ICO.cross}</button>`:""}</li>`; }).join("")}</ul>`;
+}
+async function dyFillThumbs(pending){
+ for(const a of document.querySelectorAll("[data-fid]")){
+  const id=a.dataset.fid;
+  if(!dyURLs[id]){ let b=pending&&pending[id]; if(!b){ try{ b=await DYDB.fget(id); }catch(e){} } if(!b) continue; dyURLs[id]=URL.createObjectURL(b); dyURLs[id+"t"]=b.type; }
+  a.href=dyURLs[id];
+  if(/^image/.test(dyURLs[id+"t"])){ const th=a.querySelector(".th"); if(th&&!th.firstChild) th.innerHTML=`<img src="${dyURLs[id]}" alt="">`; }
+ }
+}
+async function dyShrink(file){ // big phone photos: resize to 2000px JPEG so the diary stays small
+ if(!/^image\/(jpeg|png|webp)/.test(file.type)||file.size<1.5e6) return file;
+ try{ const bmp=await createImageBitmap(file), k=Math.min(1,2000/Math.max(bmp.width,bmp.height)); const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+  const out=await new Promise(r=>c.toBlob(r,"image/jpeg",.85)); return out&&out.size<file.size?out:file; }catch(e){ return file; }
+}
+
+/* ---------- My Journey: family update ---------- */
+function dyMessage(v,lg,long,inc){
+ const ms=lg==="ms", T=(e,m)=>ms?m:e, lines=[], num=dyNum(v);
+ const day=d=>dyFmt(d,lg,{weekday:"long",day:"numeric",month:"long"});
+ lines.push(T(`Update from my hospital visit${v.place?" at "+v.place:""} (${day(v.date)}):`,`Berita lawatan saya${v.place?" ke "+v.place:""} (${day(v.date)}):`));
+ if(long) lines.push(T(`This was visit ${num} of my donor evaluation.`,`Ini lawatan ke-${num} untuk penilaian penderma saya.`));
+ const done=(v.done||[]).map(t=>dyTL(t,lg)).concat(v.other?[v.other]:[]);
+ if(inc.done&&done.length) lines.push("• "+T("Done: ","Dibuat: ")+done.join(", ").toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/\bct\b/gi,"CT").replace(/\becg\b/gi,"ECG").replace(/\bx-ray\b/gi,"X-ray").replace(/\bic\b/gi,"IC"));
+ if(inc.said&&(v.said&&v.said!=="none"||v.note)){
+  const s=v.said&&v.said!=="none"&&v.said!=="unsure"?DY_S[v.said][lg]:"";
+  const said=s+(long&&v.note?(s?" (":"")+v.note+(s?")":""):"");
+  if(said) lines.push("• "+T("Doctor said: ","Kata doktor: ")+said);
+ }
+ if(inc.next&&(v.nextDate||v.nextWhat)){
+  lines.push("• "+T("Next visit: ","Lawatan seterusnya: ")+(v.nextDate?day(v.nextDate):"")+(v.nextDate&&v.nextWhat?", ":"")+(v.nextWhat||""));
+  if(long&&(v.prep||[]).length) lines.push("• "+T("Before then: ","Sebelum itu: ")+v.prep.map(p=>p.k?Object.fromEntries(DY_PREP)[p.k][lg]:p.t).join(", ").toLowerCase().replace(/\bic\b/gi,"IC"));
+ }
+ if(inc.ok) lines.push("", T("I'm doing okay.","Saya okay."));
+ return lines.join("\n");
+}
+function paintDyFam(){
+ const box=$("#dyFam"); if(!box) return;
+ const vs=dySorted().reverse();
+ if(!vs.length){ box.innerHTML=`<p style="margin:0">${U("dyFamNone")}</p>`; return; }
+ if(!dyFam.id||!vs.some(v=>v.id===dyFam.id)) dyFam.id=vs[0].id;
+ if(!dyFam.lg) dyFam.lg=lang;
+ const v=vs.find(x=>x.id===dyFam.id), msg=dyFam.edited!=null?dyFam.edited:dyMessage(v,dyFam.lg,dyFam.long,dyFam.inc);
+ const seg=(name,opts,cur)=>`<div class="chips" role="group">${opts.map(([k,l])=>`<button type="button" data-${name}="${k}" class="${String(cur)===String(k)?"on":""}" aria-pressed="${String(cur)===String(k)}">${l}</button>`).join("")}</div>`;
+ const inc=[["done",U("dyIncDone")],["said",U("dyIncSaid")],["next",U("dyIncNext")],["ok",U("dyIncOk")]];
+ box.innerHTML=`<div class="row"><div><label for="famV">${U("dyFamVisit")}</label><select id="famV">${vs.map(x=>`<option value="${x.id}" ${x.id===dyFam.id?"selected":""}>${U("dyVisitN")(dyNum(x))} · ${dyFmt(x.date)}</option>`).join("")}</select></div>
+   <div><label>${U("dyFamLang")}</label>${seg("lg",[["en","English"],["ms","Bahasa Malaysia"]],dyFam.lg)}</div></div>
+  <div class="row"><div><label>${U("dyFamLen")}</label>${seg("len",[["0",U("dyShort")],["1",U("dyLong")]],dyFam.long?1:0)}</div><div></div></div>
+  <div><label>${U("dyInc")}</label><div class="dy-chk">${inc.map(([k,l])=>`<button type="button" data-inc="${k}" class="${dyFam.inc[k]?"on":""}" aria-pressed="${!!dyFam.inc[k]}">${ICO.check}${l}</button>`).join("")}</div></div>
+  <div><label for="famMsg">${U("dyMsg")}</label><textarea id="famMsg">${esc(msg)}</textarea>${dyFam.edited!=null?`<button type="button" class="btn quiet" id="famReset">${U("dyResetMsg")}</button>`:""}</div>
+  <div class="acts"><a class="btn dy-wa" id="famWa" href="#" target="_blank" rel="noopener">${U("dyWa")}</a>${navigator.share?`<button type="button" class="btn ghost" id="famShare">${U("dyShare")}</button>`:""}<button type="button" class="btn ghost" id="famCopy">${U("dyCopy")}</button><span class="dy-ok" id="famOk" aria-live="polite"></span></div>`;
+ const ta=$("#famMsg"), wa=$("#famWa"), setWa=()=>{ wa.href="https://wa.me/?text="+encodeURIComponent(ta.value); };
+ setWa();
+ ta.oninput=()=>{ dyFam.edited=ta.value; setWa(); if(!$("#famReset")){ const b=document.createElement("button"); b.type="button"; b.className="btn quiet"; b.id="famReset"; b.textContent=U("dyResetMsg"); ta.after(b); b.onclick=()=>{ dyFam.edited=null; paintDyFam(); }; } };
+ const r=$("#famReset"); if(r) r.onclick=()=>{ dyFam.edited=null; paintDyFam(); };
+ const re=fn=>{ fn(); dyFam.edited=null; paintDyFam(); };
+ $("#famV").onchange=e=>re(()=>dyFam.id=e.target.value);
+ box.querySelectorAll("[data-lg]").forEach(b=>b.onclick=()=>re(()=>dyFam.lg=b.dataset.lg));
+ box.querySelectorAll("[data-len]").forEach(b=>b.onclick=()=>re(()=>dyFam.long=b.dataset.len==="1"));
+ box.querySelectorAll("[data-inc]").forEach(b=>b.onclick=()=>re(()=>dyFam.inc[b.dataset.inc]=!dyFam.inc[b.dataset.inc]));
+ const ok=t=>{ $("#famOk").textContent=t; setTimeout(()=>{ const o=$("#famOk"); if(o) o.textContent=""; },2500); };
+ $("#famCopy").onclick=()=>{ const t=ta.value; (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>ok(U("dyCopied"))).catch(()=>{ ta.select(); try{ document.execCommand("copy"); ok(U("dyCopied")); }catch(e){} }); };
+ const sh=$("#famShare"); if(sh) sh.onclick=()=>navigator.share({text:ta.value}).catch(()=>{});
+}
+
+/* ---------- My Journey: backup, restore, install ---------- */
+function paintDySafe(){
+ const box=$("#dySafe"); if(!box||!diary) return;
+ const lb=diary.lastBackup, since=diary.visits.length-(diary.backupCount||0);
+ const inst=dyStandalone()?`<p class="dy-ok" style="margin:0">${ICO.check} ${U("dyInstalled")}</p>`
+  :`<div><b>${U("dyInstall")}</b><p style="margin:4px 0 8px">${U("dyInstallP")}</p>${dyInstallEvt?`<button type="button" class="btn ghost" id="dyInst">${U("dyInstall")}</button>`:`<p class="small" style="margin:0">${dyIsIOS()?U("dyIosTip"):U("dyAndTip")}</p>`}</div>`;
+ box.innerHTML=`<div><p style="margin:0 0 4px">${lb?U("dyLastB")(dyFmt(lb.slice(0,10))):U("dyNoB")} ${since>0?`<span class="dy-warn">${U("dyNeedB")(since)}</span>`:""}</p>
+   <p class="small" style="margin:0 0 10px">${U("dyBTip")}</p>
+   <div class="row"><button type="button" class="btn" id="dyBk">${U("dyBackup")}</button><label class="btn ghost" for="dyRsIn" style="cursor:pointer">${U("dyRestore")}</label><input type="file" id="dyRsIn" accept="application/json,.json" class="sr"></div>
+   <p class="small" id="dyRsMsg" aria-live="polite" style="margin:8px 0 0"></p></div>
+  <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0">
+  ${inst}
+  ${dyPersisted===true?`<p class="small" style="margin:0">${ICO.check} ${U("dyPersist")}</p>`:dyPersisted===false&&diary.visits.length?`<p class="small" style="margin:0">${U("dyNoPersist")}</p>`:""}
+  <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0">
+  <div class="row" id="dyWipeRow"><button type="button" class="btn quiet" id="dyWipe" style="color:var(--kidney)">${U("dyWipe")}</button></div>`;
+ $("#dyBk").onclick=dyBackup;
+ $("#dyRsIn").onchange=e=>{ const file=e.target.files[0]; if(file) dyRestore(file); e.target.value=""; };
+ const ib=$("#dyInst"); if(ib) ib.onclick=()=>{ dyInstallEvt.prompt(); dyInstallEvt.userChoice.finally(()=>{ dyInstallEvt=null; paintDySafe(); }); };
+ $("#dyWipe").onclick=()=>{ $("#dyWipeRow").innerHTML=`<span>${U("dyWipeQ")}</span><button type="button" class="btn" id="dyWipeYes" style="background:var(--kidney);border-color:var(--kidney)">${U("dyYes")}</button><button type="button" class="btn ghost" id="dyWipeNo">${U("dyNo")}</button>`;
+  $("#dyWipeNo").onclick=paintDySafe; $("#dyWipeYes").onclick=async()=>{ await DYDB.clear(); diary=dyBlank(); dySave(); dyFam.id=null; render(); toTop(); }; };
+}
+async function dyBackup(){
+ diary.lastBackup=new Date().toISOString(); diary.backupCount=diary.visits.length; dySave();
+ const files={};
+ for(const v of diary.visits) for(const x of (v.files||[])){ try{ const b=await DYDB.fget(x.id); if(b) files[x.id]=await new Promise(r=>{ const fr=new FileReader(); fr.onload=()=>r(fr.result); fr.readAsDataURL(b); }); }catch(e){} }
+ const blob=new Blob([JSON.stringify({app:"mykidney-journey",version:1,saved:diary.lastBackup,diary,files})],{type:"application/json"});
+ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`mykidney-journey-${dyToday()}.json`; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },500);
+ paintDySafe();
+}
+function dyRestore(file){
+ const msg=t=>{ const m=$("#dyRsMsg"); if(m) m.textContent=t; };
+ file.text().then(txt=>{
+  let j; try{ j=JSON.parse(txt); }catch(e){ return msg(U("dyRestBad")); }
+  if(!j||j.app!=="mykidney-journey"||!j.diary||!Array.isArray(j.diary.visits)) return msg(U("dyRestBad"));
+  const row=$("#dyRsMsg"); row.innerHTML=`${esc(U("dyRestQ"))} <button type="button" class="btn quiet" id="dyRsYes">${U("dyReplace")}</button> <button type="button" class="btn quiet" id="dyRsNo">${U("dyCancel")}</button>`;
+  $("#dyRsNo").onclick=()=>msg("");
+  $("#dyRsYes").onclick=async()=>{ await DYDB.clear(); for(const [id,u] of Object.entries(j.files||{})){ try{ await DYDB.fput(id,await (await fetch(u)).blob()); }catch(e){} } diary=Object.assign(dyBlank(),j.diary); diary.backupCount=diary.visits.length; dySave(); dyFam.id=null; render(); const m=$("#dyRsMsg"); if(m){ m.textContent=U("dyRestOk")(diary.visits.length); m.scrollIntoView({block:"center"}); } };
+ }).catch(()=>msg(U("dyRestBad")));
+}
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-diary]"); if(!a||e.metaKey||e.ctrlKey) return; e.preventDefault(); dyForm=null; view="diary"; render(); toTop(); });
+
 /* ---------- Overlays ---------- */
 function openOverlay(kind){
  const p=$("#ovlPanel");
@@ -2438,7 +3017,9 @@ function openOverlay(kind){
  $("#oClose").onclick=closeOverlay; $("#oClose").focus();
 }
 function closeOverlay(){ $("#ovl").classList.remove("show"); $("#ovl").dataset.kind=""; }
+$("#diaryBtn").onclick=()=>{ dyForm=null; view="diary"; render(); toTop(); };
 $("#glossBtn").onclick=()=>openOverlay("gloss");
+$("#foot").onclick=e=>{ const b=e.target.closest("[data-ov]"); if(b) openOverlay(b.dataset.ov); };
 $("#refsBtn").onclick=()=>openOverlay("refs");
 $("#ovl").onclick=e=>{ if(e.target.id==="ovl") closeOverlay(); };
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeOverlay(); });
@@ -2453,6 +3034,8 @@ document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
 function syncMast(){ const m=$('.mast'); if(m) document.documentElement.style.setProperty('--mast-h',m.offsetHeight+'px'); }
 window.addEventListener('resize',syncMast);
 readURL(); render(); syncMast(); loadRvStatus();
+if("serviceWorker" in navigator && (location.protocol==="https:"||location.hostname==="localhost")) window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+dyReady.then(dyAskPersist);
 </script>
 </body>
 </html>
