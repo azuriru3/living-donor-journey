@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living Donor Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: a calm clinical handout. Pale blue-grey paper, deep teal ink for navigation, a kidney-red reserved for risk, serif headings and sans body. */
+:root{
+  --paper:#f3f6f7; --surface:#ffffff; --ink:#15242b; --muted:#56666d; --rule:#d9e1e4;
+  --teal:#0e6b67; --teal-soft:#e1efee; --kidney:#a3343f; --kidney-soft:#f6e4e5;
+  --good:#1f7a4d; --good-soft:#e2f2e8; --amber:#94620f; --amber-soft:#f8eed9;
+  --display:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --body:"Public Sans",-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11181b; --surface:#192226; --ink:#e6ecee; --muted:#9aa9ae; --rule:#2c393e;
+    --teal:#5cc0b8; --teal-soft:#16302f; --kidney:#e8838b; --kidney-soft:#3a2125;
+    --good:#6fcf9a; --good-soft:#18301f; --amber:#e2b35f; --amber-soft:#33291a; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11181b; --surface:#192226; --ink:#e6ecee; --muted:#9aa9ae; --rule:#2c393e;
+  --teal:#5cc0b8; --teal-soft:#16302f; --kidney:#e8838b; --kidney-soft:#3a2125;
+  --good:#6fcf9a; --good-soft:#18301f; --amber:#e2b35f; --amber-soft:#33291a; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:16px/1.62 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.18;margin:0 0 .45em;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(2rem,5vw,2.9rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.4rem,3.4vw,1.75rem)}
+h3{font-size:1.12rem}
+a{color:var(--teal);text-underline-offset:2px}
+button{font:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:6px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.mast-in{max-width:920px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);cursor:pointer;padding:0;text-align:left}
+.brand svg{width:30px;height:30px;flex:none}
+.brand b{font-family:var(--display);font-size:1.05rem;font-weight:600;display:block;line-height:1.1}
+.brand span{font-size:.72rem;color:var(--muted);letter-spacing:.04em}
+.tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tbtn{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 11px;font-size:.84rem;cursor:pointer}
+.tbtn:hover{border-color:var(--teal)}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;color:var(--muted);padding:6px 11px;font-size:.84rem;font-weight:600;cursor:pointer}
+.seg button.on{background:var(--teal);color:#fff}
+
+.wrap{max-width:920px;margin:0 auto;padding:22px 18px 40px}
+.eyebrow{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:6px;display:block}
+.lead{color:var(--muted);font-size:1.06rem;max-width:62ch}
+.disclaimer{background:var(--amber-soft);border-left:4px solid var(--amber);padding:11px 14px;border-radius:8px;font-size:.88rem;margin:16px 0;max-width:72ch}
+
+/* cover */
+.cover{display:grid;grid-template-columns:1.35fr 1fr;gap:28px;align-items:center;padding:8px 0 6px}
+.cover-art{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px;display:grid;place-items:center}
+.cover-art svg{width:100%;max-width:260px;height:auto}
+.facts-row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.pill{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:4px 12px;font-size:.82rem;color:var(--muted)}
+.pill b{color:var(--ink);font-variant-numeric:tabular-nums}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:26px}
+.ov{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:12px;cursor:pointer;color:var(--ink)}
+.ov:hover{border-color:var(--teal)}
+.num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal-soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:.82rem;font-variant-numeric:tabular-nums}
+.ov small{display:block;color:var(--muted);font-size:.78rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:12px;overflow:hidden;margin-top:26px}
+.meta div{background:var(--surface);padding:10px 14px;font-size:.84rem}
+.meta dt{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em}
+.meta dd{margin:2px 0 0;font-weight:600}
+.status-pending{color:var(--amber)}
+
+/* journey */
+.steps{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity}
+.step{flex:0 0 auto;width:112px;border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:7px 9px;font-size:.76rem;line-height:1.3;cursor:pointer;text-align:left;color:var(--muted);scroll-snap-align:start;position:relative}
+.step b{display:block;font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:2px}
+.step.active{border-color:var(--teal);color:var(--ink);box-shadow:0 0 0 2px var(--teal-soft)}
+.step.done::after{content:"✓";position:absolute;top:6px;right:8px;color:var(--good);font-weight:700}
+.progress{height:4px;background:var(--rule);border-radius:2px;overflow:hidden;margin:6px 0 8px}
+.progress i{display:block;height:100%;background:var(--teal);transition:width .3s}
+.hud{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;font-size:.82rem;color:var(--muted);margin-bottom:14px;font-variant-numeric:tabular-nums}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:clamp(18px,4vw,30px)}
+.card p,.card li{max-width:68ch}
+ul.facts{padding-left:1.15em;margin:.5em 0}
+ul.facts li{margin:.45em 0}
+ul.facts ul{margin:.3em 0;padding-left:1.1em}
+.my{background:var(--teal-soft);border-radius:10px;padding:11px 14px;font-size:.93rem;margin-top:14px}
+.my b{color:var(--teal)}
+.note{background:var(--amber-soft);border-radius:10px;padding:11px 14px;font-size:.9rem;margin-top:14px}
+.small{font-size:.86rem;color:var(--muted)}
+.timeline{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:12px 0;padding-left:2px}
+.timeline .t{font-weight:700;color:var(--teal);white-space:nowrap;font-size:.92rem}
+.widget{border:1px solid var(--rule);border-radius:12px;padding:16px;margin-top:20px;background:color-mix(in srgb,var(--paper) 45%,var(--surface))}
+.scenario{border-top:1px solid var(--rule);margin-top:24px;padding-top:20px}
+.opt{display:block;width:100%;text-align:left;color:inherit;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:11px 14px;margin:8px 0;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--teal)}
+.opt.right{background:var(--good-soft);border-color:var(--good)}
+.opt.wrong{background:var(--kidney-soft);border-color:var(--kidney)}
+.opt:disabled{cursor:default}
+.fb{margin-top:10px;padding:12px 14px;border-radius:10px}
+.fb.good{background:var(--good-soft)}
+.fb.bad{background:var(--kidney-soft)}
+.qs{margin-top:22px}
+.qbtn{text-align:left;background:transparent;border:1px dashed var(--muted);color:var(--ink);border-radius:10px;padding:6px 12px;margin:5px 5px 0 0;cursor:pointer;font-size:.86rem}
+.qbtn.added{border-style:solid;border-color:var(--good);background:var(--good-soft)}
+.srcs{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:.82rem;color:var(--muted)}
+.srcs a{display:inline-block;margin:2px 8px 2px 0}
+sup.r{font-size:.7em;color:var(--teal);font-weight:700}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}
+.btn{font-weight:600;border:1px solid var(--teal);border-radius:10px;padding:11px 18px;cursor:pointer;background:var(--teal);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:disabled{opacity:.4;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chips button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 13px;cursor:pointer;font-size:.85rem}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+canvas{width:100%;max-width:400px;aspect-ratio:1;display:block;margin:8px auto;border-radius:8px}
+.cap{text-align:center;font-size:.92rem;color:var(--muted)}
+.cap strong{color:var(--kidney);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.bt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bt-result{margin-top:12px;padding:12px 14px;border-radius:10px;font-weight:500}
+.bars{display:grid;gap:10px;margin:10px 0}
+.brow{display:grid;grid-template-columns:160px 1fr 48px;gap:10px;align-items:center;font-size:.9rem;font-variant-numeric:tabular-nums}
+.btrack{height:22px;background:var(--rule);border-radius:6px;overflow:hidden;position:relative}
+.btrack::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(25% - 1px),color-mix(in srgb,var(--muted) 30%,transparent) calc(25% - 1px) 25%)}
+.btrack i{display:block;height:100%;border-radius:6px;position:relative}
+.myth{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin:12px 0}
+.myth .stmt{font-weight:600;margin-bottom:8px}
+.myth .row{display:flex;gap:8px}
+.myth .row button{font-size:.88rem;font-weight:600;border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:6px 16px;cursor:pointer}
+.myth .row button:disabled{cursor:default;opacity:.5}
+.myth .row button.pick{opacity:1;outline:2px solid var(--ink)}
+.myth .ans{margin-top:8px;font-size:.92rem}
+.final-list{counter-reset:q;padding:0;list-style:none}
+.final-list li{counter-increment:q;padding:9px 0 9px 36px;position:relative;border-bottom:1px solid var(--rule)}
+.final-list li::before{content:counter(q);position:absolute;left:0;top:9px;width:24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-size:.8rem;display:grid;place-items:center;font-weight:700}
+.score-big{font-family:var(--display);font-size:2.4rem;color:var(--teal);font-variant-numeric:tabular-nums}
+ol.refs{padding-left:1.6em;font-size:.88rem}
+ol.refs li{margin:.5em 0}
+ol.refs .org{color:var(--muted)}
+
+/* review mode */
+.rv-sum{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.rv-group{margin-top:22px}
+.rv-group h3{font-size:1rem;color:var(--teal)}
+.claim{border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:10px;padding:12px 14px;margin:8px 0;background:var(--surface)}
+.claim.s-ok{border-left-color:var(--good)}
+.claim.s-change{border-left-color:var(--kidney)}
+.claim.s-unsure{border-left-color:var(--amber)}
+.claim .ct{font-size:.95rem}
+.claim .cr{font-size:.78rem;color:var(--muted);margin-top:4px}
+.claim .cr a{margin-right:8px}
+.claim .ctl{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.claim .ctl button{font-size:.8rem;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:7px;padding:4px 10px;cursor:pointer}
+.claim .ctl button.on[data-s="ok"]{background:var(--good-soft);border-color:var(--good)}
+.claim .ctl button.on[data-s="change"]{background:var(--kidney-soft);border-color:var(--kidney)}
+.claim .ctl button.on[data-s="unsure"]{background:var(--amber-soft);border-color:var(--amber)}
+.claim textarea{width:100%;margin-top:8px;font:inherit;font-size:.88rem;border:1px solid var(--rule);border-radius:8px;padding:8px;background:var(--paper);color:var(--ink);min-height:54px;resize:vertical}
+.gnote{border-left:4px solid var(--amber)}
+
+/* overlay */
+.overlay{position:fixed;inset:0;background:rgba(10,20,24,.5);display:none;align-items:flex-start;justify-content:center;padding:30px 14px;overflow:auto;z-index:20}
+.overlay.show{display:flex}
+.panel{background:var(--surface);border-radius:16px;max-width:720px;width:100%;padding:22px 24px;border:1px solid var(--rule)}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px}
+dl.gl dt{font-weight:700;margin-top:12px}
+dl.gl dd{margin:2px 0 0;color:var(--muted)}
+
+footer{border-top:1px solid var(--rule);margin-top:20px}
+footer .in{max-width:920px;margin:0 auto;padding:16px 18px 40px;font-size:.78rem;color:var(--muted);display:grid;gap:4px}
+
+@media (max-width:680px){
+  .cover{grid-template-columns:1fr}
+  .cover-art{order:-1;padding:10px}
+  .cover-art svg{max-width:170px}
+  .bt-grid{grid-template-columns:1fr}
+  .brow{grid-template-columns:110px 1fr 44px}
+}
+</style>
+</head>
+<body>
+<header class="mast"><div class="mast-in">
+  <button class="brand" id="home" aria-label="Home">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M17 8c-6 0-10 5-10 12s4 12 10 12c4 0 5-3 4-6-1-2-3-3-3-6s2-4 3-6c1-3 0-6-4-6z" fill="var(--kidney)"/><path d="M24 9c5 0 9 5 9 11s-4 11-9 11c-3 0-4-2-3-5 1-2 2-3 2-6s-1-4-2-6c-1-3 0-5 3-5z" fill="none" stroke="var(--kidney)" stroke-width="2" stroke-dasharray="3 2.5"/></svg>
+    <span><b id="brandName"></b><span id="brandSub"></span></span>
+  </button>
+  <div class="tools">
+    <button class="tbtn" id="glossBtn"></button>
+    <button class="tbtn" id="refsBtn"></button>
+    <div class="seg" role="group" aria-label="Language / Bahasa"><button data-l="en">EN</button><button data-l="ms">BM</button></div>
+  </div>
+</div></header>
+<main class="wrap" id="view"></main>
+<footer><div class="in" id="foot"></div></footer>
+<div class="overlay" id="ovl" role="dialog" aria-modal="true"><div class="panel" id="ovlPanel"></div></div>
+
+<script>
+/* ---------- Edition ---------- */
+const EDITION = {version:"1.0", checked:"2026-11-29"};
+
+/* ---------- UI strings ---------- */
+const UI = {
+ en:{
+  brand:"Living Donor Journey", brandSub:"Kidney donation · Malaysia",
+  glossary:"Glossary", refs:"References",
+  coverEyebrow:"Patient education simulator · Malaysia",
+  coverTitle:"Understanding living kidney donation, one stage at a time",
+  coverLead:"An interactive guide for people considering donating a kidney. It walks through the medical, legal, financial and emotional side of donation as it works in Malaysia, with a short scenario at each stage and a list of questions to take to your transplant team.",
+  pillStages:"<b>10</b> stages", pillTime:"about <b>20</b> min", pillLang:"English & Bahasa Malaysia", pillRefs:(n)=>`<b>${n}</b> referenced sources`,
+  start:"Start the journey", review:"Clinician review mode",
+  coverDisc:"<b>For learning only. This is not medical advice.</b> Figures are general, from Ministry of Health Malaysia guidance and large international studies. Your own risk depends on your age, health and family history, and only your transplant team can assess it.",
+  metaVersion:"Content version", metaChecked:"Sources last checked", metaReview:"Clinical review", metaReviewVal:"Pending",
+  metaAudience:"Audience", metaAudienceVal:"Prospective donors and families",
+  inside:"What's inside",
+  stage:"Stage", finish:"Finish", myths:"Myth or fact", summary:"Summary",
+  stepOf:(a,b)=>`Step ${a} of ${b}`, score:(c,t,q)=>`Scenarios right: ${c}/${t} · Questions saved: ${q}`,
+  scenario:"Scenario", addQ:"Save questions for your transplant team", stageSources:"Sources for this stage",
+  back:"← Back", next:"Next →", toMyths:"Myth or fact round →", toFinish:"See my summary →",
+  notQuite:"Not quite. ", correctHi:"The correct answer is highlighted in green.",
+  mythTitle:"Myth or fact? A quick round", mythIntro:"Decide whether each statement is a myth or a fact. These are things people often hear about living donation.",
+  myth:"Myth", fact:"Fact", itsMyth:"It's a myth.", itsFact:"It's a fact.",
+  sumTitle:"Your donor journey: summary", youGot:(c,t)=>`You got <span class="score-big">${c}/${t}</span> scenarios right.`,
+  mythScore:(c,t)=>`Myth or fact round: ${c}/${t} correct.`,
+  unanswered:"Some stages are still unanswered. Use the bar above to go back.",
+  yourQs:"Questions to bring to your transplant team", noQs:"You haven't saved any questions yet. Go back through the stages and tap the \"+\" buttons.",
+  copy:"Copy my questions", copied:"Copied.", copyFail:"Couldn't copy automatically. Select the text and copy it by hand.",
+  copyHead:"Questions for my transplant team:", nextSteps:"Where to go next", restart:"Start over", close:"Close",
+  refsTitle:"References", refsIntro:"Every factual statement in this simulator is drawn from the sources below. Numbers in each stage link here.",
+  foot1:"Independent patient-education project, prepared by a prospective living donor. Not affiliated with or endorsed by the Ministry of Health Malaysia, Hospital Kuala Lumpur or the National Transplant Centre.",
+  foot2:(v,d)=>`Content version ${v} · Sources last checked ${d} · Clinical review pending`,
+  rvTitle:"Clinician review", rvIntro:"For clinicians reviewing this material. Each key claim is listed with its source. Mark each as accurate, needs change, or unsure, and add a note. Your marks stay on this device. Use \"Copy review\" to send them back.",
+  rvOk:"Accurate", rvChange:"Needs change", rvUnsure:"Unsure", rvNote:"Note (optional)",
+  rvCount:(o,c,u,t)=>`${o} accurate · ${c} need change · ${u} unsure · ${t-o-c-u} not reviewed`,
+  rvCopy:"Copy review", rvClear:"Clear all marks", rvBack:"← Back to cover", rvGeneral:"General comments", rvGeneralPh:"Overall feedback, missing topics, local practice at your centre…",
+  rvReviewer:"Reviewer name and role (optional)",
+  rvNoSrc:"No specific source: general clinical advice. Please verify.",
+  rvLangNote:""
+ },
+ ms:{
+  brand:"Perjalanan Penderma Hidup", brandSub:"Pendermaan buah pinggang · Malaysia",
+  glossary:"Glosari", refs:"Rujukan",
+  coverEyebrow:"Simulator pendidikan pesakit · Malaysia",
+  coverTitle:"Memahami pendermaan buah pinggang semasa hidup, satu peringkat demi satu peringkat",
+  coverLead:"Panduan interaktif untuk mereka yang sedang mempertimbangkan untuk menderma buah pinggang. Ia menerangkan aspek perubatan, undang-undang, kewangan dan emosi pendermaan seperti yang diamalkan di Malaysia, dengan senario ringkas di setiap peringkat dan senarai soalan untuk dibawa kepada pasukan transplan anda.",
+  pillStages:"<b>10</b> peringkat", pillTime:"kira-kira <b>20</b> minit", pillLang:"Bahasa Inggeris & Bahasa Malaysia", pillRefs:(n)=>`<b>${n}</b> sumber rujukan`,
+  start:"Mulakan perjalanan", review:"Mod semakan klinikal",
+  coverDisc:"<b>Untuk pembelajaran sahaja. Ini bukan nasihat perubatan.</b> Angka di sini ialah angka umum, daripada panduan Kementerian Kesihatan Malaysia dan kajian antarabangsa yang besar. Risiko anda sendiri bergantung pada umur, kesihatan dan sejarah keluarga anda, dan hanya pasukan transplan anda yang boleh menilainya.",
+  metaVersion:"Versi kandungan", metaChecked:"Sumber terakhir disemak", metaReview:"Semakan klinikal", metaReviewVal:"Belum disemak",
+  metaAudience:"Sasaran", metaAudienceVal:"Bakal penderma dan keluarga",
+  inside:"Kandungan",
+  stage:"Peringkat", finish:"Tamat", myths:"Mitos atau fakta", summary:"Ringkasan",
+  stepOf:(a,b)=>`Langkah ${a} daripada ${b}`, score:(c,t,q)=>`Senario betul: ${c}/${t} · Soalan disimpan: ${q}`,
+  scenario:"Senario", addQ:"Simpan soalan untuk pasukan transplan anda", stageSources:"Sumber bagi peringkat ini",
+  back:"← Kembali", next:"Seterusnya →", toMyths:"Pusingan mitos atau fakta →", toFinish:"Lihat ringkasan saya →",
+  notQuite:"Kurang tepat. ", correctHi:"Jawapan yang betul ditandakan dengan warna hijau.",
+  mythTitle:"Mitos atau fakta? Pusingan pantas", mythIntro:"Tentukan sama ada setiap kenyataan ialah mitos atau fakta. Ini perkara yang sering didengar orang tentang pendermaan semasa hidup.",
+  myth:"Mitos", fact:"Fakta", itsMyth:"Ini mitos.", itsFact:"Ini fakta.",
+  sumTitle:"Perjalanan penderma anda: ringkasan", youGot:(c,t)=>`Anda menjawab <span class="score-big">${c}/${t}</span> senario dengan betul.`,
+  mythScore:(c,t)=>`Pusingan mitos atau fakta: ${c}/${t} betul.`,
+  unanswered:"Masih ada peringkat yang belum dijawab. Gunakan bar di atas untuk kembali.",
+  yourQs:"Soalan untuk dibawa kepada pasukan transplan anda", noQs:"Anda belum menyimpan sebarang soalan. Kembali ke peringkat-peringkat tadi dan tekan butang \"+\".",
+  copy:"Salin soalan saya", copied:"Disalin.", copyFail:"Tidak dapat menyalin secara automatik. Pilih teks dan salin secara manual.",
+  copyHead:"Soalan untuk pasukan transplan saya:", nextSteps:"Langkah seterusnya", restart:"Mula semula", close:"Tutup",
+  refsTitle:"Rujukan", refsIntro:"Setiap kenyataan fakta dalam simulator ini diambil daripada sumber di bawah. Nombor di setiap peringkat dipautkan ke sini.",
+  foot1:"Projek pendidikan pesakit secara bebas, disediakan oleh seorang bakal penderma hidup. Tidak bergabung dengan atau disokong oleh Kementerian Kesihatan Malaysia, Hospital Kuala Lumpur atau Pusat Transplan Nasional.",
+  foot2:(v,d)=>`Versi kandungan ${v} · Sumber terakhir disemak ${d} · Semakan klinikal belum dibuat`,
+  rvTitle:"Semakan klinikal", rvIntro:"Untuk doktor yang menyemak bahan ini. Setiap kenyataan utama disenaraikan bersama sumbernya. Tandakan setiap satu sebagai tepat, perlu diubah atau kurang pasti, dan tambah catatan. Tanda anda kekal pada peranti ini. Gunakan \"Salin semakan\" untuk menghantarnya semula.",
+  rvOk:"Tepat", rvChange:"Perlu diubah", rvUnsure:"Kurang pasti", rvNote:"Catatan (pilihan)",
+  rvCount:(o,c,u,t)=>`${o} tepat · ${c} perlu diubah · ${u} kurang pasti · ${t-o-c-u} belum disemak`,
+  rvCopy:"Salin semakan", rvClear:"Padam semua tanda", rvBack:"← Kembali ke muka depan", rvGeneral:"Ulasan umum", rvGeneralPh:"Maklum balas keseluruhan, topik yang tertinggal, amalan setempat di pusat anda…",
+  rvReviewer:"Nama dan jawatan penyemak (pilihan)",
+  rvNoSrc:"Tiada sumber khusus: nasihat klinikal umum. Sila sahkan.",
+  rvLangNote:"Kenyataan untuk semakan dipaparkan dalam Bahasa Inggeris supaya selari dengan sumber rujukan."
+ }
+};
+
+/* ---------- References ---------- */
+const REFS = [
+ {t:"Living Organ Donation: What You Need To Know (public information booklet)", o:"Transplantation Unit, Ministry of Health Malaysia", y:"2011", u:"https://www.moh.gov.my/moh/resources/auto%20download%20images/589d7aaa77a39.pdf"},
+ {t:"Unrelated Living Organ Donation: Policy and Procedures", o:"Transplantation Unit, Medical Development Division, Ministry of Health Malaysia", y:"2011", u:"https://www.moh.gov.my/images/04-penerbitan/polisi/14.pdf"},
+ {t:"Modul 4: Pendermaan organ dari perspektif agama", o:"Ministry of Health Malaysia (with JAKIM)", y:"n.d.", u:"https://moh.gov.my/images/04-penerbitan/penerbitan-klinikal/Pemindahan-Tisu-Organ-dan-Sel/Modul_4_-_Agama_benarkan._._.__.pdf"},
+ {t:"Press statement: ABO Incompatible Kidney Transplantation at Hospital Kuala Lumpur", o:"Minister of Health Malaysia", y:"2012", u:"https://www.moh.gov.my/moh/press_releases/170.html"},
+ {t:"Gan CC et al. ABO-incompatible living-donor kidney transplantation in a developing country: a multicenter experience in Malaysia. Transplant Proc 53(3):856–864", o:"Universiti Malaya", y:"2021", u:"https://eprints.um.edu.my/33939"},
+ {t:"What are the risks of surgery? (living donation)", o:"National Kidney Foundation (US)", y:"n.d.", u:"https://kidney.org/node/27354"},
+ {t:"Long-Term Risks of Living Donation", o:"National Kidney Foundation (US)", y:"2024", u:"https://www.kidney.org/kidney-topics/long-term-risks-living-donation"},
+ {t:"Laparoscopic live donor simple nephrectomy (IPG57): the procedure", o:"NICE (UK)", y:"n.d.", u:"https://www.nice.org.uk/guidance/ipg57/chapter/the-procedure"},
+ {t:"Laparoscopic donor nephrectomy (HTG30): the procedure", o:"NICE (UK)", y:"n.d.", u:"https://www.nice.org.uk/guidance/HTG30/chapter/2-the-procedure"},
+ {t:"Shrestha BM. Risks to Living Kidney Donors: Current Perspectives (incl. Mjøen et al., Norway). JNMA", o:"Sheffield Kidney Institute", y:"2018", u:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8959368/"},
+ {t:"Cazauvieilh V et al. Psychological Impact of Living Kidney Donation: A Systematic Review. Transplant International", o:"EAU–YAU Kidney Transplant Working Group", y:"2023", u:"https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10703979/"},
+ {t:"Expanding kidney donation (reporting Malaysian Dialysis and Transplant Registry 2016)", o:"The Star", y:"2018", u:"https://www.pressreader.com/malaysia/the-star-malaysia/20181111/282321091026961"},
+ {t:"Thousands await new lease on life (NTRC waiting-list figures)", o:"The Star", y:"2025", u:"https://www.thestar.com.my/news/nation/2025/02/08/thousands-await-new-lease-on-life"},
+ {t:"Strengthens national transplant system, raises awareness on organ donation (NTRC rebranded as NTC)", o:"Bernama", y:"2026", u:"https://bernama.com/en/news.php?id=2546835"},
+ {t:"National Kidney Foundation starts transplantation subsidy to help needy Malaysian patients", o:"Yahoo News Malaysia", y:"n.d.", u:"https://malaysia.news.yahoo.com/national-kidney-foundation-starts-transplantation-051634786.html"},
+ {t:"Pemindahan buah pinggang kurangkan kos rawatan hemodialisis (dialysis ≈ RM40,000/year)", o:"Berita Harian", y:"2019", u:"https://www.bharian.com.my/amp/berita/nasional/2019/03/540974/bhplus"},
+ {t:"Matas AJ, Rule AD. Long-term Medical Outcomes of Living Kidney Donors. Mayo Clin Proc", o:"PMC", y:"2022", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9747133"},
+ {t:"Rabbani MU et al. Health inequities in likelihood and time to renal recovery after living kidney donation", o:"PMC", y:"2024", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10947888"}
+];
+/* reference numbers (1-based) per stage */
+const STAGE_REFS = [[17,13,16,12],[2,1],[4,5],[1,2],[1,2,3,11],[2,15],[6,9,2],[8,2],[18,7,10],[2,7]];
+
+/* ---------- Claims for clinician review (English, linked to refs) ---------- */
+const CLAIMS = [
+ [0,"For patients fit for surgery, a kidney transplant generally gives longer survival and better quality of life than dialysis, and a living-donor kidney is the optimal option.",[17]],
+ [0,"Over 10,000 people were on Malaysia's kidney transplant waiting list (NTRC, Nov 2024).",[13]],
+ [0,"Dialysis costs around RM40,000 per patient per year in Malaysia.",[16]],
+ [0,"Malaysian registry (2016): 10-year survival 71% for transplant recipients vs 27% for dialysis patients (unadjusted).",[12]],
+ [1,"Related donors (no UTAC needed): identical twins, first- and second-degree relatives, and the legal spouse.",[2]],
+ [1,"All other living donors need prior UTAC approval, considered only when there is no deceased donor and no compatible related donor.",[2]],
+ [1,"Any living transplant involving a non-Malaysian citizen needs UTAC approval, related or not.",[2]],
+ [1,"Commercial donation is prohibited, including gifts such as money, house, car, land or promotion; reasonable reimbursement is permitted.",[2,1]],
+ [1,"Exclusions: under 18, mental disorder, prisoners (narrow exceptions), and conditions such as diabetes, cancer, HIV or hepatitis.",[1,2]],
+ [2,"An estimated 30–35% of donor–recipient pairs are ABO-incompatible.",[4]],
+ [2,"HKL began ABO-incompatible kidney transplantation in 2012.",[4]],
+ [2,"As of 2021, Malaysia had not established a paired kidney exchange programme.",[5]],
+ [3,"Work-up includes ABO/HLA/crossmatch, blood and urine tests (incl. 24-h urine), imaging, ECG, chest X-ray, infection and diabetes screening, cancer screening and psychosocial assessment.",[1,2]],
+ [3,"In UTAC cases, an Independent Donor Advocate Team (medical specialist, psychiatrist, medical social work officer) assesses the donor separately.",[2]],
+ [3,"Donors may seek a second opinion from any clinician or institution.",[2]],
+ [4,"Donors may withdraw at any time without stating a reason, and the reason is kept confidential.",[1,2]],
+ [4,"National Fatwa Council (1970): organ donation and transplantation are permissible in Islam.",[3]],
+ [4,"Donor regret is very rare; donor–recipient relationships stay the same or improve; a minority have psychological difficulties.",[11]],
+ [5,"Malaysian citizen donors at MOH hospitals get a free first-class ward, and hospital charges for the donation surgery are waived.",[2]],
+ [5,"Civil servant donors are entitled to up to 42 days of unrecorded leave; there is no equivalent private-sector provision in MOH policy.",[2]],
+ [5,"NKF Malaysia offers a transplant subsidy for needy patients at government hospitals, including income-loss replacement.",[15]],
+ [6,"Most donor nephrectomies are laparoscopic, taking about 3–5 hours.",[6]],
+ [6,"Perioperative mortality is about 3 per 10,000 donors (MOH leaflet: 3.1 per 10,000).",[6,2]],
+ [6,"Hospital stay after laparoscopic nephrectomy is about 1–4 days (NICE: mean 1.3–3.2 days), longer for open surgery.",[9]],
+ [7,"Return to work averages 2–4 weeks after laparoscopic surgery and 4–7 weeks after open surgery.",[8]],
+ [7,"MOH advises avoiding heavy lifting for 4–6 weeks; MOH forms allow a recovery period of 4–12 weeks.",[2]],
+ [8,"Donors lose about 50% of GFR at nephrectomy, with partial compensation by the remaining kidney afterwards.",[18]],
+ [8,"Donation does not shorten life expectancy.",[7]],
+ [8,"Under 1% of donors develop kidney failure; Norwegian cohort: 0.47% of donors vs 0.06% of matched healthy non-donors (median ~19 years).",[7,10]],
+ [8,"Female donors have somewhat higher risk of gestational hypertension, pre-eclampsia and gestational diabetes.",[7]],
+ [8,"The MOH leaflet (2011) states donation does not increase future kidney disease risk; this simulator follows newer evidence of a small increase.",[2,10]],
+ [9,"Donors need lifelong follow-up, including at least annual blood pressure, urine protein and kidney function checks.",[2,7]],
+ [9,"Donors are advised to avoid regular NSAID use.",[]],
+ [9,"Donors with later kidney failure may receive waiting-list priority in some countries; Malaysian practice to be confirmed.",[]]
+];
+
+/* ---------- Stage content ---------- */
+const STAGES = [
+/* 1 */ {
+ short:{en:"Kidneys & kidney failure",ms:"Buah pinggang & kegagalannya"},
+ title:{en:"Stage 1 · What kidneys do, and what happens when they fail",ms:"Peringkat 1 · Fungsi buah pinggang, dan apa berlaku apabila ia gagal"},
+ body:{
+ en:`<p>Most people are born with two kidneys, each about the size of a fist, just below the ribs at the back. They filter waste and extra water from your blood to make urine, and they also help control blood pressure, keep bones healthy and signal the body to make red blood cells.</p>
+ <ul class="facts">
+  <li><b>Kidney failure</b> (end-stage kidney disease) means the kidneys can no longer keep the body alive on their own. Common causes in Malaysia include diabetes and high blood pressure.</li>
+  <li>People with kidney failure need either <b>dialysis</b> (a machine or fluid that cleans the blood, usually several times a week for life) or a <b>kidney transplant</b>.</li>
+  <li>For patients who are fit enough, a transplant usually gives a longer and better life than dialysis. A kidney from a <b>living donor</b> usually works sooner and lasts longer than one from a deceased donor.</li>
+ </ul>
+ <div class="my"><b>Why it matters in Malaysia:</b> over 10,000 people were on the kidney transplant waiting list (NTRC, Nov 2024), and deceased donation is low. Dialysis costs around RM40,000 per patient per year.</div>`,
+ ms:`<p>Kebanyakan orang dilahirkan dengan dua buah pinggang, setiap satu sebesar penumbuk, terletak di bawah tulang rusuk di bahagian belakang. Buah pinggang menapis bahan buangan dan air berlebihan daripada darah untuk menghasilkan air kencing. Ia juga membantu mengawal tekanan darah, menjaga kesihatan tulang dan memberi isyarat kepada badan untuk menghasilkan sel darah merah.</p>
+ <ul class="facts">
+  <li><b>Kegagalan buah pinggang</b> (penyakit buah pinggang tahap akhir) bermaksud buah pinggang tidak lagi mampu mengekalkan hidup badan dengan sendirinya. Punca biasa di Malaysia termasuk kencing manis dan tekanan darah tinggi.</li>
+  <li>Pesakit kegagalan buah pinggang memerlukan sama ada <b>dialisis</b> (mesin atau cecair yang membersihkan darah, biasanya beberapa kali seminggu seumur hidup) atau <b>pemindahan buah pinggang</b>.</li>
+  <li>Bagi pesakit yang cukup sihat, pemindahan biasanya memberikan hidup yang lebih panjang dan lebih berkualiti berbanding dialisis. Buah pinggang daripada <b>penderma hidup</b> biasanya berfungsi lebih cepat dan bertahan lebih lama berbanding buah pinggang daripada penderma yang telah meninggal dunia.</li>
+ </ul>
+ <div class="my"><b>Kenapa ini penting di Malaysia:</b> lebih 10,000 orang berada dalam senarai menunggu pemindahan buah pinggang (NTRC, Nov 2024), dan kadar pendermaan selepas kematian adalah rendah. Kos dialisis adalah sekitar RM40,000 setahun bagi setiap pesakit.</div>`},
+ widget:"survival",
+ q:{prompt:{en:"For a person with kidney failure who is fit enough for surgery, which option usually gives the longest and best life?",ms:"Bagi pesakit kegagalan buah pinggang yang cukup sihat untuk pembedahan, pilihan manakah yang biasanya memberikan hidup paling panjang dan berkualiti?"},
+  opts:[
+   {t:{en:"Staying on dialysis for life",ms:"Kekal menjalani dialisis seumur hidup"},ok:false,fb:{en:"Dialysis keeps people alive, but on average transplant recipients live longer and feel better.",ms:"Dialisis memastikan pesakit terus hidup, tetapi secara purata penerima pemindahan hidup lebih lama dan berasa lebih sihat."}},
+   {t:{en:"A transplant from a living donor",ms:"Pemindahan daripada penderma hidup"},ok:true,fb:{en:"Correct. A living-donor kidney is usually the best option, and that's why living donors matter so much.",ms:"Betul. Buah pinggang daripada penderma hidup biasanya pilihan terbaik, dan sebab itulah penderma hidup amat penting."}},
+   {t:{en:"A transplant from a deceased donor",ms:"Pemindahan daripada penderma yang telah meninggal dunia"},ok:false,fb:{en:"This is better than dialysis for many patients, but kidneys from living donors usually last longer, and in Malaysia the wait for a deceased-donor kidney can be many years.",ms:"Ini lebih baik daripada dialisis bagi ramai pesakit, tetapi buah pinggang daripada penderma hidup biasanya bertahan lebih lama, dan di Malaysia penantian untuk buah pinggang daripada penderma yang telah meninggal dunia boleh mengambil masa bertahun-tahun."}}
+  ]},
+ questions:[
+  {en:"How long has the recipient been on dialysis, and how is their health now?",ms:"Berapa lama penerima sudah menjalani dialisis, dan bagaimana keadaan kesihatannya sekarang?"},
+  {en:"How well do transplants from living donors work at this hospital?",ms:"Sejauh mana kejayaan pemindahan daripada penderma hidup di hospital ini?"}
+ ]
+},
+/* 2 */ {
+ short:{en:"Who can donate",ms:"Siapa boleh menderma"},
+ title:{en:"Stage 2 · Who is allowed to donate in Malaysia?",ms:"Peringkat 2 · Siapa yang dibenarkan menderma di Malaysia?"},
+ body:{
+ en:`<ul class="facts">
+  <li><b>"Related" donors can donate without extra committee approval.</b> Under MOH policy, these are:
+   <ul>
+    <li>identical twins</li>
+    <li><b>first-degree relatives:</b> mother, father, son, daughter, full brother, full sister</li>
+    <li><b>second-degree relatives:</b> grandparents, grandchildren, aunts, uncles, nieces, nephews, half-siblings</li>
+    <li>your <b>legal spouse</b></li>
+   </ul></li>
+  <li><b>Everyone else</b> (friends, cousins, in-laws and so on) needs prior approval from the Ministry of Health's independent <b>Unrelated Transplant Approval Committee (UTAC)</b>. This is considered only when there is no deceased donor and no suitable related donor. You can't apply yourself: the doctor in charge applies.</li>
+  <li><b>Non-Malaysian citizens</b> always need UTAC approval, even when the donor is related.</li>
+  <li><b>Buying or selling organs is illegal.</b> That includes "gifts" such as money, a house, a car, land or a job promotion. Only reasonable help with donation-related costs is allowed.</li>
+  <li><b>Who can't donate:</b> anyone under 18; people with a mental disorder; prisoners (except in narrow cases involving a close relative); and people with conditions such as diabetes, cancer, HIV or hepatitis.</li>
+  <li>The legal framework includes the <b>Human Tissues Act 1974</b> and the National Organ, Tissue and Cell Transplantation Policy.</li>
+ </ul>
+ <div class="note">These rules come from MOH's "Unrelated Living Organ Donation: Policy and Procedures" (2011). Confirm with your transplant team that they still apply.</div>`,
+ ms:`<ul class="facts">
+  <li><b>Penderma "berkaitan" boleh menderma tanpa kelulusan jawatankuasa tambahan.</b> Menurut polisi KKM, mereka ialah:
+   <ul>
+    <li>kembar seiras</li>
+    <li><b>saudara tahap pertama:</b> ibu, bapa, anak lelaki, anak perempuan, adik-beradik kandung</li>
+    <li><b>saudara tahap kedua:</b> datuk dan nenek, cucu, bapa saudara, ibu saudara, anak saudara, adik-beradik tiri (sebapa atau seibu)</li>
+    <li><b>suami atau isteri yang sah</b></li>
+   </ul></li>
+  <li><b>Orang lain</b> (kawan, sepupu, ipar dan sebagainya) memerlukan kelulusan awal daripada jawatankuasa bebas Kementerian Kesihatan, iaitu <b>Unrelated Transplant Approval Committee (UTAC)</b>. Ini hanya dipertimbangkan jika tiada penderma yang telah meninggal dunia dan tiada penderma berkaitan yang sesuai. Anda tidak boleh memohon sendiri: doktor yang bertanggungjawab akan membuat permohonan.</li>
+  <li><b>Bukan warganegara Malaysia</b> sentiasa memerlukan kelulusan UTAC, walaupun penderma ialah saudara.</li>
+  <li><b>Jual beli organ adalah salah di sisi undang-undang.</b> Ini termasuk "hadiah" seperti wang, rumah, kereta, tanah atau kenaikan pangkat. Hanya bantuan yang munasabah bagi kos berkaitan pendermaan dibenarkan.</li>
+  <li><b>Siapa yang tidak boleh menderma:</b> sesiapa yang berumur bawah 18 tahun; orang yang mengalami gangguan mental; banduan (kecuali dalam keadaan terhad yang melibatkan saudara rapat); dan orang yang menghidap penyakit seperti kencing manis, kanser, HIV atau hepatitis.</li>
+  <li>Rangka kerja undang-undang termasuk <b>Akta Tisu Manusia 1974</b> dan Dasar Transplantasi Organ, Tisu dan Sel Kebangsaan.</li>
+ </ul>
+ <div class="note">Peraturan ini diambil daripada dokumen KKM "Unrelated Living Organ Donation: Policy and Procedures" (2011). Sahkan dengan pasukan transplan anda bahawa ia masih terpakai.</div>`},
+ q:{prompt:{en:"Your close friend (not a relative) wants to donate a kidney to you. What happens?",ms:"Kawan rapat anda (bukan saudara) mahu menderma buah pinggang kepada anda. Apa yang berlaku?"},
+  opts:[
+   {t:{en:"They can't donate. Only blood relatives are ever allowed.",ms:"Dia tidak boleh menderma. Hanya saudara sedarah dibenarkan."},ok:false,fb:{en:"Unrelated donation is possible, but it goes through an extra safeguard.",ms:"Pendermaan oleh bukan saudara adalah mungkin, tetapi ia melalui satu langkah perlindungan tambahan."}},
+   {t:{en:"Your doctor applies to UTAC, and your friend goes through independent assessments before the committee decides.",ms:"Doktor anda memohon kepada UTAC, dan kawan anda menjalani penilaian bebas sebelum jawatankuasa membuat keputusan."},ok:true,fb:{en:"Correct. UTAC checks that an unrelated donation is voluntary, informed and not commercial.",ms:"Betul. UTAC memastikan pendermaan oleh bukan saudara dibuat secara sukarela, termaklum dan bukan untuk tujuan komersial."}},
+   {t:{en:"They sign a consent form at the hospital and surgery is booked.",ms:"Dia menandatangani borang persetujuan di hospital dan pembedahan terus ditetapkan."},ok:false,fb:{en:"Unrelated donation always needs UTAC approval first.",ms:"Pendermaan oleh bukan saudara sentiasa memerlukan kelulusan UTAC terlebih dahulu."}}
+  ]},
+ questions:[
+  {en:"Am I eligible to donate given how I'm related to the recipient?",ms:"Adakah saya layak menderma berdasarkan hubungan saya dengan penerima?"},
+  {en:"Does my case need UTAC approval, and how long does that usually take?",ms:"Adakah kes saya memerlukan kelulusan UTAC, dan berapa lama biasanya proses itu?"},
+  {en:"Do I have any health conditions that would rule me out?",ms:"Adakah saya mempunyai sebarang masalah kesihatan yang menyebabkan saya tidak layak?"}
+ ]
+},
+/* 3 */ {
+ short:{en:"Matching",ms:"Kesepadanan"},
+ title:{en:"Stage 3 · Matching: blood group and crossmatch",ms:"Peringkat 3 · Kesepadanan: kumpulan darah dan padanan silang"},
+ body:{
+ en:`<ul class="facts">
+  <li><b>Blood group (ABO)</b> is checked first. Normally, a donor's blood group has to be compatible with the recipient's. Try the checker below.</li>
+  <li><b>Tissue typing (HLA)</b> looks at the markers on your cells. A closer match helps, but a perfect match isn't required.</li>
+  <li><b>Crossmatch:</b> your blood cells are mixed with the recipient's blood to check whether the recipient already has antibodies that would attack your kidney. A positive crossmatch is usually a barrier.</li>
+  <li><b>Not compatible?</b> MOH has estimated that 30–35% of donor–recipient pairs have incompatible blood groups. Since 2012, Hospital Kuala Lumpur and some other centres have done <b>ABO-incompatible transplants</b>, where the recipient gets extra treatment to lower their antibodies. As of a 2021 report, Malaysia did not have a <b>paired kidney exchange</b> programme (where two incompatible pairs swap donors).</li>
+ </ul>`,
+ ms:`<ul class="facts">
+  <li><b>Kumpulan darah (ABO)</b> diperiksa dahulu. Biasanya, kumpulan darah penderma perlu serasi dengan kumpulan darah penerima. Cuba alat semakan di bawah.</li>
+  <li><b>Penjenisan tisu (HLA)</b> melihat penanda pada sel anda. Padanan yang lebih dekat membantu, tetapi padanan sempurna tidak diwajibkan.</li>
+  <li><b>Padanan silang (crossmatch):</b> sel darah anda dicampurkan dengan darah penerima untuk memeriksa sama ada penerima sudah mempunyai antibodi yang akan menyerang buah pinggang anda. Keputusan padanan silang positif biasanya menjadi halangan.</li>
+  <li><b>Tidak serasi?</b> KKM menganggarkan 30–35% pasangan penderma dan penerima mempunyai kumpulan darah yang tidak serasi. Sejak 2012, Hospital Kuala Lumpur dan beberapa pusat lain telah menjalankan <b>pemindahan ABO tidak serasi</b>, iaitu penerima diberi rawatan tambahan untuk mengurangkan antibodinya. Menurut laporan tahun 2021, Malaysia belum mempunyai program <b>pertukaran buah pinggang berpasangan</b> (dua pasangan yang tidak serasi bertukar penderma).</li>
+ </ul>`},
+ widget:"blood",
+ q:{prompt:{en:"Your blood group is A. The recipient's is O. What's the realistic picture?",ms:"Kumpulan darah anda ialah A. Kumpulan darah penerima ialah O. Apakah gambaran yang realistik?"},
+  opts:[
+   {t:{en:"It's a perfect match because O can receive from anyone.",ms:"Ia padanan sempurna kerana O boleh menerima daripada sesiapa sahaja."},ok:false,fb:{en:"It's the other way round. Group O can <i>give</i> to anyone, but can normally only <i>receive</i> from group O.",ms:"Ia sebaliknya. Kumpulan O boleh <i>memberi</i> kepada semua, tetapi biasanya hanya boleh <i>menerima</i> daripada kumpulan O."}},
+   {t:{en:"It's not a direct match, but a specialised centre may consider an ABO-incompatible transplant with extra treatment for the recipient.",ms:"Ia bukan padanan langsung, tetapi pusat pakar mungkin mempertimbangkan pemindahan ABO tidak serasi dengan rawatan tambahan untuk penerima."},ok:true,fb:{en:"Correct. Ask your team whether this is possible for you, and what the extra risks and costs are for the recipient.",ms:"Betul. Tanya pasukan anda sama ada ini mungkin bagi kes anda, dan apakah risiko serta kos tambahan untuk penerima."}},
+   {t:{en:"It's completely impossible. Find another donor.",ms:"Ia langsung tidak mungkin. Cari penderma lain."},ok:false,fb:{en:"Not necessarily. ABO-incompatible transplants are done in Malaysia, though not every pair is suitable.",ms:"Tidak semestinya. Pemindahan ABO tidak serasi dijalankan di Malaysia, walaupun tidak semua pasangan sesuai."}}
+  ]},
+ questions:[
+  {en:"Are my blood group and crossmatch compatible with the recipient?",ms:"Adakah kumpulan darah dan padanan silang saya serasi dengan penerima?"},
+  {en:"If we're not compatible, is an ABO-incompatible transplant an option for us?",ms:"Jika kami tidak serasi, adakah pemindahan ABO tidak serasi satu pilihan untuk kami?"}
+ ]
+},
+/* 4 */ {
+ short:{en:"Evaluation",ms:"Penilaian"},
+ title:{en:"Stage 4 · The evaluation (work-up)",ms:"Peringkat 4 · Penilaian (work-up)"},
+ body:{
+ en:`<p>A team checks whether <b>you</b> will stay healthy with one kidney. It usually takes a few months and several hospital visits.</p>
+ <div class="timeline">
+  <span class="t">Kidneys</span><span>Blood and urine tests, a kidney function test, and a CT scan of both kidneys and their blood vessels</span>
+  <span class="t">Body</span><span>Blood pressure, diabetes screening, weight, heart and lung checks, chest X-ray, and age-appropriate cancer screening</span>
+  <span class="t">Infections</span><span>Tests for infections such as hepatitis B and C and HIV, which could pass to the recipient</span>
+  <span class="t">Mind</span><span>Psychiatric/psychology and social work interviews about your motivation, support, work and finances</span>
+  <span class="t">Advocate</span><span>Donor advocates whose only job is to protect <i>your</i> interests, separate from the recipient's care. In UTAC cases this is an Independent Donor Advocate Team: a medical specialist, a psychiatrist and a medical social work officer, who each assess you separately.</span>
+ </div>
+ <p class="small">MOH's list also includes an ECG and 24-hour urine collections. You have the right to ask any other doctor or hospital for a second opinion.</p>
+ <div class="my"><b>Key idea:</b> the evaluation protects the donor. Being turned down means the system is working, not that you failed. Your results are confidential.</div>`,
+ ms:`<p>Satu pasukan akan menilai sama ada <b>anda</b> akan kekal sihat dengan satu buah pinggang. Proses ini biasanya mengambil masa beberapa bulan dan beberapa lawatan ke hospital.</p>
+ <div class="timeline">
+  <span class="t">Buah pinggang</span><span>Ujian darah dan air kencing, ujian fungsi buah pinggang, dan imbasan CT kedua-dua buah pinggang serta salur darahnya</span>
+  <span class="t">Badan</span><span>Tekanan darah, saringan kencing manis, berat badan, pemeriksaan jantung dan paru-paru, X-ray dada, dan saringan kanser mengikut umur</span>
+  <span class="t">Jangkitan</span><span>Ujian jangkitan seperti hepatitis B dan C serta HIV, yang boleh berjangkit kepada penerima</span>
+  <span class="t">Minda</span><span>Temu bual dengan pakar psikiatri/psikologi dan pegawai kerja sosial tentang motivasi, sokongan, pekerjaan dan kewangan anda</span>
+  <span class="t">Advokat</span><span>Advokat penderma yang tugasnya hanya melindungi kepentingan <i>anda</i>, berasingan daripada penjagaan penerima. Bagi kes UTAC, terdapat Pasukan Advokat Penderma Bebas (IDAT) yang terdiri daripada pakar perubatan, pakar psikiatri dan pegawai kerja sosial perubatan, yang masing-masing menilai anda secara berasingan.</span>
+ </div>
+ <p class="small">Senarai KKM juga termasuk ECG dan pengumpulan air kencing 24 jam. Anda berhak mendapatkan pendapat kedua daripada doktor atau hospital lain.</p>
+ <div class="my"><b>Idea utama:</b> penilaian ini melindungi penderma. Jika anda ditolak, itu bermakna sistem berfungsi, bukan anda yang gagal. Keputusan ujian anda adalah sulit.</div>`},
+ q:{prompt:{en:"During your tests, a few of your blood pressure readings come back slightly high. What's the most likely next step?",ms:"Semasa ujian, beberapa bacaan tekanan darah anda sedikit tinggi. Apakah langkah seterusnya yang paling mungkin?"},
+  opts:[
+   {t:{en:"Nothing. Blood pressure doesn't matter for donation.",ms:"Tiada apa-apa. Tekanan darah tidak penting untuk pendermaan."},ok:false,fb:{en:"It matters a lot. High blood pressure is one of the main long-term concerns for someone with one kidney.",ms:"Ia sangat penting. Tekanan darah tinggi ialah salah satu kebimbangan utama jangka panjang bagi orang yang mempunyai satu buah pinggang."}},
+   {t:{en:"The team does more checks (for example, 24-hour blood pressure monitoring) and may decide donation isn't safe for you.",ms:"Pasukan membuat pemeriksaan lanjut (contohnya, pemantauan tekanan darah 24 jam) dan mungkin memutuskan pendermaan tidak selamat untuk anda."},ok:true,fb:{en:"Correct. If the risk to you is too high, they will say no, to protect you.",ms:"Betul. Jika risiko kepada anda terlalu tinggi, mereka akan menolak demi melindungi anda."}},
+   {t:{en:"Surgery goes ahead because the recipient urgently needs the kidney.",ms:"Pembedahan diteruskan kerana penerima sangat memerlukan buah pinggang."},ok:false,fb:{en:"The donor team assesses you independently. The recipient's urgency never lowers the safety bar for you.",ms:"Pasukan penderma menilai anda secara bebas. Keperluan mendesak penerima tidak sekali-kali menurunkan standard keselamatan untuk anda."}}
+  ]},
+ questions:[
+  {en:"Which tests will I need, and how long will the evaluation take?",ms:"Ujian apa yang saya perlukan, dan berapa lama penilaian akan mengambil masa?"},
+  {en:"Will my test results be kept private from the recipient?",ms:"Adakah keputusan ujian saya dirahsiakan daripada penerima?"},
+  {en:"What would rule me out as a donor?",ms:"Apakah perkara yang akan menyebabkan saya tidak layak menjadi penderma?"}
+ ]
+},
+/* 5 */ {
+ short:{en:"Mind, family & faith",ms:"Minda, keluarga & agama"},
+ title:{en:"Stage 5 · Deciding: your mind, your family and your faith",ms:"Peringkat 5 · Membuat keputusan: minda, keluarga dan agama anda"},
+ body:{
+ en:`<ul class="facts">
+  <li>Donation is <b>completely voluntary</b>. You can change your mind at any point, and your reason is kept confidential.</li>
+  <li><b>Family pressure is real.</b> That's why you have separate interviews and a donor advocate. Teams can help you step back without damaging relationships, for example by simply saying you were "not suitable."</li>
+  <li><b>Emotions afterwards:</b> most donors report that their quality of life stays the same or improves, regret is very rare, and relationships with the recipient often grow closer. A minority do have a hard time, especially if they felt unsure or pressured beforehand, had complications, or if the recipient's kidney fails. Support is available, so ask about it.</li>
+  <li><b>Religion:</b> Malaysia's National Fatwa Council ruled in 1970 that organ donation and transplantation are permissible in Islam, as saving a life is one of the aims of the Shariah. MOH and JAKIM have published guidance on this. Most other major religions also allow organ donation. If you're unsure, speak to your religious adviser.</li>
+ </ul>
+ <div class="my"><b>Try this:</b> write down, privately, why you want to donate and what would make you hesitate. Bring both lists to your donor advocate or psychologist.</div>`,
+ ms:`<ul class="facts">
+  <li>Pendermaan adalah <b>sepenuhnya sukarela</b>. Anda boleh mengubah fikiran pada bila-bila masa, dan sebab anda akan dirahsiakan.</li>
+  <li><b>Tekanan keluarga memang wujud.</b> Sebab itulah anda ditemu bual secara berasingan dan diberi advokat penderma. Pasukan boleh membantu anda menarik diri tanpa merosakkan hubungan, contohnya dengan hanya menyatakan bahawa anda "tidak sesuai."</li>
+  <li><b>Emosi selepas menderma:</b> kebanyakan penderma melaporkan kualiti hidup mereka kekal sama atau bertambah baik, penyesalan sangat jarang berlaku, dan hubungan dengan penerima sering menjadi lebih rapat. Segelintir penderma mengalami kesukaran, terutamanya jika mereka ragu-ragu atau tertekan sebelum menderma, mengalami komplikasi, atau jika buah pinggang penerima gagal. Sokongan tersedia, jadi tanyalah tentangnya.</li>
+  <li><b>Agama:</b> Majlis Fatwa Kebangsaan Malaysia memutuskan pada tahun 1970 bahawa pendermaan dan pemindahan organ adalah harus dalam Islam, kerana menyelamatkan nyawa ialah salah satu tujuan syariah. KKM dan JAKIM telah menerbitkan panduan mengenai perkara ini. Kebanyakan agama utama lain juga membenarkan pendermaan organ. Jika anda kurang pasti, berbincanglah dengan penasihat agama anda.</li>
+ </ul>
+ <div class="my"><b>Cuba ini:</b> tuliskan secara peribadi sebab anda mahu menderma dan perkara yang membuatkan anda ragu-ragu. Bawa kedua-dua senarai itu kepada advokat penderma atau ahli psikologi anda.</div>`},
+ q:{prompt:{en:"Relatives keep telling you it's your duty to donate, but you feel unsure. What's the best move?",ms:"Saudara-mara asyik mengatakan menderma ialah tanggungjawab anda, tetapi anda berasa ragu-ragu. Apakah tindakan terbaik?"},
+  opts:[
+   {t:{en:"Go ahead anyway to avoid conflict in the family.",ms:"Teruskan sahaja untuk mengelakkan konflik dalam keluarga."},ok:false,fb:{en:"Feeling pressured or unsure before donating is linked to worse outcomes for donors afterwards. Your doubts deserve attention.",ms:"Rasa tertekan atau ragu-ragu sebelum menderma dikaitkan dengan kesan yang lebih buruk bagi penderma selepas itu. Keraguan anda perlu diberi perhatian."}},
+   {t:{en:"Talk privately with your donor advocate or psychologist. You can pause or withdraw, and your reason stays confidential.",ms:"Berbincang secara peribadi dengan advokat penderma atau ahli psikologi anda. Anda boleh berhenti seketika atau menarik diri, dan sebab anda akan dirahsiakan."},ok:true,fb:{en:"Correct. Helping you with exactly this is part of their job.",ms:"Betul. Membantu anda dalam situasi seperti inilah sebahagian daripada tugas mereka."}},
+   {t:{en:"Tell the recipient directly that you're backing out, and explain why.",ms:"Beritahu penerima secara terus bahawa anda menarik diri, dan terangkan sebabnya."},ok:false,fb:{en:"You don't owe anyone an explanation. The team can handle the communication in a way that protects you.",ms:"Anda tidak perlu memberi penjelasan kepada sesiapa. Pasukan boleh menguruskan komunikasi dengan cara yang melindungi anda."}}
+  ]},
+ questions:[
+  {en:"Who is my donor advocate, and how do I contact them privately?",ms:"Siapakah advokat penderma saya, dan bagaimana saya boleh menghubunginya secara peribadi?"},
+  {en:"If I decide not to donate, what will the recipient be told?",ms:"Jika saya memutuskan untuk tidak menderma, apa yang akan diberitahu kepada penerima?"},
+  {en:"Is psychological support available before and after donation?",ms:"Adakah sokongan psikologi disediakan sebelum dan selepas pendermaan?"}
+ ]
+},
+/* 6 */ {
+ short:{en:"Money & work",ms:"Wang & kerja"},
+ title:{en:"Stage 6 · Money, work and practical planning",ms:"Peringkat 6 · Wang, kerja dan perancangan praktikal"},
+ body:{
+ en:`<ul class="facts">
+  <li><b>No payment for organs.</b> Accepting money or gifts in exchange for a kidney is illegal. Reasonable reimbursement of genuine costs (such as travel or lost income) may be allowed through proper channels.</li>
+  <li><b>Hospital costs:</b> under MOH policy, a Malaysian citizen who donates at a Ministry of Health hospital gets a <b>free first-class ward</b>, and <b>all hospital charges for the donation surgery are waived</b>. Private hospitals work differently, so ask early who pays for your evaluation, surgery and follow-up.</li>
+  <li><b>Help with costs:</b> the National Kidney Foundation of Malaysia has launched a transplant subsidy for needy patients at government hospitals, including income-loss replacement during work-up and recovery. Ask whether it can cover donor costs.</li>
+  <li><b>Leave:</b> civil servants who donate are entitled to up to <b>42 days of unrecorded leave</b> (cuti tanpa rekod) around the surgery. The MOH policy has no equivalent for the private sector, so speak to your HR early.</li>
+  <li><b>Insurance:</b> as part of your assessment, the social worker looks at how donating might affect your ability to get life and medical insurance in future. Check with your own insurers too.</li>
+  <li><b>Home:</b> plan for someone to help you during the first one to two weeks, and for lighter duties if your work is physical.</li>
+ </ul>`,
+ ms:`<ul class="facts">
+  <li><b>Tiada bayaran untuk organ.</b> Menerima wang atau hadiah sebagai pertukaran untuk buah pinggang adalah salah di sisi undang-undang. Bayaran balik yang munasabah bagi kos sebenar (seperti perjalanan atau kehilangan pendapatan) mungkin dibenarkan melalui saluran yang betul.</li>
+  <li><b>Kos hospital:</b> menurut polisi KKM, warganegara Malaysia yang menderma di hospital Kementerian Kesihatan layak mendapat <b>wad kelas pertama secara percuma</b>, dan <b>semua caj hospital bagi pembedahan pendermaan dikecualikan</b>. Hospital swasta berbeza, jadi tanya awal-awal siapa yang menanggung kos penilaian, pembedahan dan rawatan susulan anda.</li>
+  <li><b>Bantuan kos:</b> Yayasan Buah Pinggang Kebangsaan Malaysia (NKF) telah melancarkan subsidi pemindahan untuk pesakit yang memerlukan di hospital kerajaan, termasuk gantian kehilangan pendapatan semasa penilaian dan pemulihan. Tanya sama ada ia boleh menanggung kos penderma.</li>
+  <li><b>Cuti:</b> penjawat awam yang menderma layak mendapat <b>cuti tanpa rekod sehingga 42 hari</b> dalam tempoh pembedahan. Polisi KKM tiada peruntukan yang sama untuk sektor swasta, jadi berbincanglah dengan bahagian sumber manusia anda lebih awal.</li>
+  <li><b>Insurans:</b> sebagai sebahagian daripada penilaian, pegawai kerja sosial akan menilai kesan pendermaan terhadap keupayaan anda untuk mendapatkan insurans hayat dan perubatan pada masa hadapan. Semak juga dengan syarikat insurans anda sendiri.</li>
+  <li><b>Di rumah:</b> rancang supaya ada orang yang membantu anda dalam tempoh satu hingga dua minggu pertama, dan minta tugas yang lebih ringan jika kerja anda memerlukan tenaga fizikal.</li>
+ </ul>`},
+ q:{prompt:{en:"The recipient's family offers you RM50,000 \"as a thank-you\" for your kidney. What's right?",ms:"Keluarga penerima menawarkan RM50,000 kepada anda \"sebagai tanda terima kasih\" untuk buah pinggang anda. Apakah tindakan yang betul?"},
+  opts:[
+   {t:{en:"Accept it. It's a gift, not a sale.",ms:"Terima. Ia hadiah, bukan jualan."},ok:false,fb:{en:"Money given in exchange for an organ is treated as payment, whatever it's called. It's illegal and could stop the transplant.",ms:"Wang yang diberi sebagai pertukaran untuk organ dianggap sebagai bayaran, walau apa pun namanya. Ia salah di sisi undang-undang dan boleh menyebabkan pemindahan dibatalkan."}},
+   {t:{en:"Decline it. Only reasonable reimbursement of genuine costs, through proper channels, may be allowed.",ms:"Tolak. Hanya bayaran balik yang munasabah bagi kos sebenar, melalui saluran yang betul, mungkin dibenarkan."},ok:true,fb:{en:"Correct. If you have real out-of-pocket costs, ask the social worker how they can be handled properly.",ms:"Betul. Jika anda mempunyai kos sebenar yang dibayar sendiri, tanya pegawai kerja sosial bagaimana ia boleh diuruskan dengan betul."}},
+   {t:{en:"Accept it, but only after the surgery.",ms:"Terima, tetapi hanya selepas pembedahan."},ok:false,fb:{en:"The timing doesn't change anything. It's still payment for an organ.",ms:"Masa pembayaran tidak mengubah apa-apa. Ia tetap bayaran untuk organ."}}
+  ]},
+ questions:[
+  {en:"Am I eligible for the waived hospital charges and first-class ward, and does that cover my evaluation and follow-up too?",ms:"Adakah saya layak mendapat pengecualian caj hospital dan wad kelas pertama, dan adakah ia turut meliputi penilaian dan rawatan susulan saya?"},
+  {en:"Is there any support for my lost income or travel costs?",ms:"Adakah sebarang bantuan untuk kehilangan pendapatan atau kos perjalanan saya?"},
+  {en:"Will donating affect my insurance?",ms:"Adakah pendermaan akan menjejaskan insurans saya?"}
+ ]
+},
+/* 7 */ {
+ short:{en:"Surgery",ms:"Pembedahan"},
+ title:{en:"Stage 7 · The surgery (nephrectomy)",ms:"Peringkat 7 · Pembedahan (nefrektomi)"},
+ body:{
+ en:`<ul class="facts">
+  <li>Most donor surgery today is <b>laparoscopic</b> ("keyhole"): a few small cuts, plus one slightly larger one to take the kidney out. Occasionally the surgeon has to switch to open surgery during the operation.</li>
+  <li>The operation usually takes about <b>3–5 hours</b> under general anaesthesia. The recipient's surgery usually happens on the same day, in a nearby theatre.</li>
+  <li>After laparoscopic surgery, donors often stay in hospital for about <b>1–4 days</b>. Open surgery usually means a longer stay. Practice varies by hospital.</li>
+  <li>Possible complications include bleeding, infection, injury to nearby organs, hernia and blood clots. Serious complications are uncommon.</li>
+  <li>The risk of dying from the surgery is about <b>3 in 10,000</b>.</li>
+ </ul>`,
+ ms:`<ul class="facts">
+  <li>Kebanyakan pembedahan penderma hari ini dibuat secara <b>laparoskopik</b> ("lubang kunci"): beberapa hirisan kecil, ditambah satu hirisan yang sedikit lebih besar untuk mengeluarkan buah pinggang. Kadangkala pakar bedah terpaksa menukar kepada pembedahan terbuka semasa operasi.</li>
+  <li>Pembedahan biasanya mengambil masa kira-kira <b>3–5 jam</b> di bawah bius am. Pembedahan penerima biasanya dijalankan pada hari yang sama, di bilik bedah berdekatan.</li>
+  <li>Selepas pembedahan laparoskopik, penderma biasanya tinggal di hospital selama kira-kira <b>1–4 hari</b>. Pembedahan terbuka biasanya memerlukan tempoh yang lebih lama. Amalan berbeza mengikut hospital.</li>
+  <li>Komplikasi yang mungkin berlaku termasuk pendarahan, jangkitan, kecederaan pada organ berdekatan, hernia dan darah beku. Komplikasi serius jarang berlaku.</li>
+  <li>Risiko kematian akibat pembedahan adalah kira-kira <b>3 dalam 10,000</b>.</li>
+ </ul>`},
+ widget:"risk",
+ q:{prompt:{en:"Out of 10,000 living kidney donors, roughly how many die as a result of the surgery?",ms:"Daripada 10,000 penderma buah pinggang hidup, kira-kira berapa ramai yang meninggal dunia akibat pembedahan?"},
+  opts:[
+   {t:{en:"About 300",ms:"Kira-kira 300"},ok:false,fb:{en:"Far too high. That would be 3%.",ms:"Terlalu tinggi. Itu bersamaan 3%."}},
+   {t:{en:"About 30",ms:"Kira-kira 30"},ok:false,fb:{en:"Still about ten times too high.",ms:"Masih kira-kira sepuluh kali terlalu tinggi."}},
+   {t:{en:"About 3",ms:"Kira-kira 3"},ok:true,fb:{en:"Correct. It's roughly 3 in 10,000 (0.03%). It's small, but not zero, which is why the evaluation is so strict.",ms:"Betul. Kira-kira 3 dalam 10,000 (0.03%). Ia kecil tetapi bukan sifar, dan sebab itulah penilaian sangat ketat."}},
+   {t:{en:"Zero. It's completely safe.",ms:"Sifar. Ia selamat sepenuhnya."},ok:false,fb:{en:"Every major operation carries some risk. Nobody can honestly promise zero.",ms:"Setiap pembedahan besar ada risiko. Tiada sesiapa boleh menjanjikan sifar dengan jujur."}}
+  ]},
+ questions:[
+  {en:"Will my surgery be laparoscopic, and how many donor operations has this surgeon done?",ms:"Adakah pembedahan saya secara laparoskopik, dan berapa banyak pembedahan penderma yang telah dilakukan oleh pakar bedah ini?"},
+  {en:"Which kidney will be taken, and why?",ms:"Buah pinggang yang mana akan diambil, dan kenapa?"},
+  {en:"What complications are most common here, and how are they handled?",ms:"Apakah komplikasi yang paling biasa di sini, dan bagaimana ia dikendalikan?"}
+ ]
+},
+/* 8 */ {
+ short:{en:"Recovery",ms:"Pemulihan"},
+ title:{en:"Stage 8 · Recovery: the first weeks",ms:"Peringkat 8 · Pemulihan: minggu-minggu pertama"},
+ body:{
+ en:`<div class="timeline">
+  <span class="t">Days 1–3</span><span>Walking soon after surgery, pain control, and often a urine catheter that's removed early. Soreness, bloating and tiredness are normal.</span>
+  <span class="t">Week 1–2</span><span>Home. Short walks, no driving while you're on strong painkillers, and a clinic check-up.</span>
+  <span class="t">Week 2–4</span><span>Many laparoscopic donors return to desk-type work around here. In studies, the average was about 2–4 weeks (about 4–7 weeks after open surgery).</span>
+  <span class="t">Week 4–12</span><span>MOH advises avoiding heavy lifting for 4–6 weeks after surgery, and MOH forms allow for a recovery period of 4–12 weeks. Your surgeon sets your exact limits. Tiredness can linger for a while.</span>
+ </div>
+ <div class="my"><b>Call the hospital</b> if you have a fever, worsening pain, redness or discharge from a wound, trouble passing urine, or breathlessness.</div>`,
+ ms:`<div class="timeline">
+  <span class="t">Hari 1–3</span><span>Berjalan tidak lama selepas pembedahan, kawalan kesakitan, dan biasanya kateter air kencing yang dikeluarkan awal. Rasa sakit, kembung dan keletihan adalah perkara biasa.</span>
+  <span class="t">Minggu 1–2</span><span>Pulang ke rumah. Berjalan sebentar, jangan memandu semasa mengambil ubat tahan sakit yang kuat, dan pemeriksaan di klinik.</span>
+  <span class="t">Minggu 2–4</span><span>Ramai penderma laparoskopik kembali bekerja di pejabat sekitar tempoh ini. Dalam kajian, purata ialah kira-kira 2–4 minggu (kira-kira 4–7 minggu selepas pembedahan terbuka).</span>
+  <span class="t">Minggu 4–12</span><span>KKM menasihatkan supaya tidak mengangkat barang berat selama 4–6 minggu selepas pembedahan, dan borang KKM memperuntukkan tempoh pemulihan 4–12 minggu. Pakar bedah anda akan menetapkan had yang tepat. Rasa letih mungkin berlarutan seketika.</span>
+ </div>
+ <div class="my"><b>Hubungi hospital</b> jika anda demam, kesakitan bertambah teruk, luka menjadi merah atau bernanah, sukar membuang air kecil, atau sesak nafas.</div>`},
+ q:{prompt:{en:"You have an office job. After laparoscopic donation, when do most donors go back to work?",ms:"Anda bekerja di pejabat. Selepas pendermaan secara laparoskopik, bilakah kebanyakan penderma kembali bekerja?"},
+  opts:[
+   {t:{en:"The next day",ms:"Keesokan harinya"},ok:false,fb:{en:"Too soon. Your body needs time to heal inside, even when the cuts are small.",ms:"Terlalu awal. Badan anda memerlukan masa untuk sembuh di dalam, walaupun hirisannya kecil."}},
+   {t:{en:"Around 2–4 weeks",ms:"Sekitar 2–4 minggu"},ok:true,fb:{en:"Correct. That's the typical range for laparoscopic donors doing non-physical work. Heavy lifting waits longer.",ms:"Betul. Itulah julat biasa bagi penderma laparoskopik yang melakukan kerja bukan fizikal. Mengangkat barang berat perlu ditangguhkan lebih lama."}},
+   {t:{en:"Never. Donors can't work full-time again.",ms:"Tidak sekali-kali. Penderma tidak boleh bekerja sepenuh masa lagi."},ok:false,fb:{en:"No. Donors return to normal work and normal lives.",ms:"Tidak. Penderma kembali kepada kerja dan kehidupan biasa."}}
+  ]},
+ questions:[
+  {en:"How much leave should I plan for, given my type of work?",ms:"Berapa lama cuti yang perlu saya rancang, berdasarkan jenis kerja saya?"},
+  {en:"What lifting or driving limits will I have, and for how long?",ms:"Apakah had mengangkat barang atau memandu yang akan dikenakan, dan untuk berapa lama?"}
+ ]
+},
+/* 9 */ {
+ short:{en:"Long-term health",ms:"Kesihatan jangka panjang"},
+ title:{en:"Stage 9 · Living with one kidney: the long-term picture",ms:"Peringkat 9 · Hidup dengan satu buah pinggang: gambaran jangka panjang"},
+ body:{
+ en:`<ul class="facts">
+  <li>Right after surgery you lose about <b>half</b> of your kidney filtering capacity. Your remaining kidney then grows and partly makes up for it.</li>
+  <li><b>Lifespan:</b> studies have found that donating doesn't shorten life. Donors are screened to be healthy in the first place.</li>
+  <li><b>Kidney failure:</b> less than 1% of donors develop it. That's small, but higher than for equally healthy people who didn't donate. In a large Norwegian study, about 47 in 10,000 donors developed kidney failure over roughly 19 years, compared with about 6 in 10,000 similar healthy non-donors. See the risk lab in Stage 7.</li>
+  <li><b>Blood pressure</b> can be slightly higher in later years. It's managed like anyone else's.</li>
+  <li><b>Pregnancy</b> (female donors): you can still have children, but there's a somewhat higher risk of high blood pressure, pre-eclampsia and gestational diabetes. Discuss this if you plan to have children.</li>
+  <li>Risk can differ by age, ethnicity and family history, so ask what <i>your</i> personal numbers look like.</li>
+ </ul>
+ <div class="note">MOH's 2011 donor leaflet says donation doesn't raise the future risk of kidney disease. Large studies published since 2014 have found a small increase. This page follows the newer evidence. Ask your team how they explain it.</div>`,
+ ms:`<ul class="facts">
+  <li>Sejurus selepas pembedahan, anda kehilangan kira-kira <b>separuh</b> daripada keupayaan penapisan buah pinggang. Buah pinggang yang tinggal kemudiannya membesar dan menggantikan sebahagian daripada fungsi itu.</li>
+  <li><b>Jangka hayat:</b> kajian mendapati menderma tidak memendekkan hayat. Penderma memang disaring supaya sihat sejak awal.</li>
+  <li><b>Kegagalan buah pinggang:</b> kurang daripada 1% penderma mengalaminya. Ia kecil, tetapi lebih tinggi berbanding orang yang sama sihat tetapi tidak menderma. Dalam satu kajian besar di Norway, kira-kira 47 dalam 10,000 penderma mengalami kegagalan buah pinggang dalam tempoh kira-kira 19 tahun, berbanding kira-kira 6 dalam 10,000 orang sihat yang tidak menderma. Lihat makmal risiko di Peringkat 7.</li>
+  <li><b>Tekanan darah</b> mungkin sedikit lebih tinggi pada tahun-tahun kemudian. Ia dikawal seperti orang lain.</li>
+  <li><b>Kehamilan</b> (penderma wanita): anda masih boleh mempunyai anak, tetapi risiko tekanan darah tinggi, preeklampsia dan kencing manis semasa hamil adalah sedikit lebih tinggi. Bincangkan perkara ini jika anda merancang untuk mempunyai anak.</li>
+  <li>Risiko boleh berbeza mengikut umur, etnik dan sejarah keluarga, jadi tanya berapa angka risiko <i>anda</i> sendiri.</li>
+ </ul>
+ <div class="note">Risalah penderma KKM tahun 2011 menyatakan bahawa pendermaan tidak meningkatkan risiko penyakit buah pinggang pada masa hadapan. Kajian besar yang diterbitkan sejak 2014 mendapati terdapat sedikit peningkatan. Halaman ini mengikut bukti yang lebih baharu. Tanya pasukan anda bagaimana mereka menjelaskannya.</div>`},
+ q:{prompt:{en:"Which statement about long-term kidney failure risk after donation is most accurate?",ms:"Kenyataan manakah tentang risiko jangka panjang kegagalan buah pinggang selepas menderma yang paling tepat?"},
+  opts:[
+   {t:{en:"Donors have no extra risk at all.",ms:"Penderma tidak mempunyai sebarang risiko tambahan."},ok:false,fb:{en:"Studies that compare donors with similarly healthy non-donors do find a small increase.",ms:"Kajian yang membandingkan penderma dengan bukan penderma yang sama sihat memang mendapati sedikit peningkatan."}},
+   {t:{en:"The risk is small (under 1%), but higher than for similarly healthy people who didn't donate.",ms:"Risikonya kecil (bawah 1%), tetapi lebih tinggi berbanding orang yang sama sihat tetapi tidak menderma."},ok:true,fb:{en:"Correct. That's the honest summary, and it's why lifelong follow-up matters.",ms:"Betul. Itulah ringkasan yang jujur, dan sebab itulah rawatan susulan seumur hidup penting."}},
+   {t:{en:"Most donors eventually need dialysis.",ms:"Kebanyakan penderma akhirnya memerlukan dialisis."},ok:false,fb:{en:"No. The large majority never do.",ms:"Tidak. Sebahagian besar penderma tidak pernah memerlukannya."}}
+  ]},
+ questions:[
+  {en:"Based on my age and family history, what is my personal long-term risk?",ms:"Berdasarkan umur dan sejarah keluarga saya, apakah risiko jangka panjang saya sendiri?"},
+  {en:"Does kidney disease or diabetes in my family change my risk?",ms:"Adakah penyakit buah pinggang atau kencing manis dalam keluarga saya mengubah risiko saya?"},
+  {en:"(If relevant) How would donation affect a future pregnancy?",ms:"(Jika berkaitan) Bagaimanakah pendermaan akan menjejaskan kehamilan pada masa hadapan?"}
+ ]
+},
+/* 10 */ {
+ short:{en:"Life after",ms:"Kehidupan selepas"},
+ title:{en:"Stage 10 · Looking after your one kidney",ms:"Peringkat 10 · Menjaga buah pinggang anda yang satu"},
+ body:{
+ en:`<ul class="facts">
+  <li><b>Check-ups for life:</b> at least once a year, check your blood pressure, urine protein and kidney function (blood creatinine/eGFR).</li>
+  <li><b>Know your painkillers:</b> donors are commonly told to avoid regular use of NSAIDs (such as ibuprofen, diclofenac or mefenamic acid). Ask your doctor what's safe for you.</li>
+  <li><b>Everyday habits:</b> keep a healthy weight, don't smoke, stay active, drink enough water, and get diabetes or high blood pressure treated early if they appear.</li>
+  <li><b>Tell your doctors</b> you have one kidney before any scans with contrast dye, new medicines or surgery.</li>
+  <li><b>Contact sports:</b> ask your doctor about activities with a high risk of a hard blow to the side of the body.</li>
+  <li>Donors who later develop kidney failure may get priority on transplant waiting lists in some countries. Ask how this works in Malaysia.</li>
+ </ul>`,
+ ms:`<ul class="facts">
+  <li><b>Pemeriksaan seumur hidup:</b> sekurang-kurangnya setahun sekali, periksa tekanan darah, protein dalam air kencing dan fungsi buah pinggang (kreatinin darah/eGFR).</li>
+  <li><b>Kenali ubat tahan sakit anda:</b> penderma biasanya dinasihatkan supaya tidak kerap mengambil NSAID (seperti ibuprofen, diklofenak atau asid mefenamik). Tanya doktor anda ubat mana yang selamat untuk anda.</li>
+  <li><b>Tabiat harian:</b> kekalkan berat badan yang sihat, jangan merokok, kekal aktif, minum air secukupnya, dan dapatkan rawatan awal jika kencing manis atau tekanan darah tinggi muncul.</li>
+  <li><b>Beritahu doktor anda</b> bahawa anda mempunyai satu buah pinggang sebelum sebarang imbasan yang menggunakan pewarna kontras, ubat baharu atau pembedahan.</li>
+  <li><b>Sukan lasak:</b> tanya doktor anda tentang aktiviti yang berisiko tinggi menyebabkan hentakan kuat di bahagian sisi badan.</li>
+  <li>Di sesetengah negara, penderma yang kemudiannya mengalami kegagalan buah pinggang mungkin diberi keutamaan dalam senarai menunggu pemindahan. Tanya bagaimana perkara ini diuruskan di Malaysia.</li>
+ </ul>`},
+ q:{prompt:{en:"Five years after donating, which habit protects you most?",ms:"Lima tahun selepas menderma, tabiat manakah yang paling melindungi anda?"},
+  opts:[
+   {t:{en:"Taking ibuprofen whenever you have aches",ms:"Mengambil ibuprofen setiap kali berasa sakit-sakit badan"},ok:false,fb:{en:"That's the opposite. Regular NSAIDs can strain the kidney.",ms:"Itu sebaliknya. Pengambilan NSAID yang kerap boleh membebankan buah pinggang."}},
+   {t:{en:"Yearly checks of blood pressure, urine protein and kidney function, plus a healthy lifestyle",ms:"Pemeriksaan tahunan tekanan darah, protein air kencing dan fungsi buah pinggang, serta gaya hidup sihat"},ok:true,fb:{en:"Correct. Problems caught early, especially high blood pressure, are very manageable.",ms:"Betul. Masalah yang dikesan awal, terutamanya tekanan darah tinggi, sangat mudah dikawal."}},
+   {t:{en:"Skipping check-ups once you feel fine",ms:"Tidak lagi hadir pemeriksaan apabila berasa sihat"},ok:false,fb:{en:"Early kidney problems usually cause no symptoms. That's why the check-ups matter.",ms:"Masalah buah pinggang peringkat awal biasanya tiada gejala. Sebab itulah pemeriksaan penting."}}
+  ]},
+ questions:[
+  {en:"Who will follow me up after donation, and how often?",ms:"Siapa yang akan membuat rawatan susulan selepas saya menderma, dan berapa kerap?"},
+  {en:"Which medicines should I avoid with one kidney?",ms:"Ubat apa yang perlu saya elakkan dengan satu buah pinggang?"},
+  {en:"If my remaining kidney ever fails, would I get priority for a transplant in Malaysia?",ms:"Jika buah pinggang saya yang tinggal gagal, adakah saya akan diberi keutamaan untuk pemindahan di Malaysia?"}
+ ]
+}
+];
+
+const MYTHS = [
+ {s:{en:"You need two kidneys to live a normal, healthy life.",ms:"Anda memerlukan dua buah pinggang untuk hidup normal dan sihat."},fact:false,
+  a:{en:"One healthy kidney is enough for a normal life. The remaining kidney adapts and takes on more of the work.",ms:"Satu buah pinggang yang sihat sudah memadai untuk hidup normal. Buah pinggang yang tinggal akan menyesuaikan diri dan mengambil alih lebih banyak tugas."}},
+ {s:{en:"In Islam, donating a kidney while alive is forbidden.",ms:"Dalam Islam, menderma buah pinggang semasa hidup adalah haram."},fact:false,
+  a:{en:"Malaysia's National Fatwa Council ruled in 1970 that organ donation and transplantation are permissible (harus).",ms:"Majlis Fatwa Kebangsaan Malaysia memutuskan pada tahun 1970 bahawa pendermaan dan pemindahan organ adalah harus."}},
+ {s:{en:"It's fine to be paid for a kidney if both families agree.",ms:"Tidak salah menerima bayaran untuk buah pinggang jika kedua-dua keluarga bersetuju."},fact:false,
+  a:{en:"Payment for organs is illegal whatever the agreement. Only reasonable reimbursement of real costs may be allowed.",ms:"Bayaran untuk organ adalah salah di sisi undang-undang walau apa pun persetujuannya. Hanya bayaran balik yang munasabah bagi kos sebenar mungkin dibenarkan."}},
+ {s:{en:"You can change your mind right up to the day of surgery.",ms:"Anda boleh mengubah fikiran sehingga hari pembedahan."},fact:true,
+  a:{en:"Donation is voluntary at every stage, and your reason stays confidential.",ms:"Pendermaan adalah sukarela pada setiap peringkat, dan sebab anda akan dirahsiakan."}},
+ {s:{en:"Donors need anti-rejection medicine for life.",ms:"Penderma perlu mengambil ubat anti-penolakan seumur hidup."},fact:false,
+  a:{en:"Only the recipient needs anti-rejection drugs. The donor doesn't.",ms:"Hanya penerima yang memerlukan ubat anti-penolakan. Penderma tidak memerlukannya."}},
+ {s:{en:"If your blood groups don't match, donation is always impossible.",ms:"Jika kumpulan darah tidak sepadan, pendermaan sentiasa mustahil."},fact:false,
+  a:{en:"Some Malaysian centres do ABO-incompatible transplants, though not every pair is suitable.",ms:"Sesetengah pusat di Malaysia menjalankan pemindahan ABO tidak serasi, walaupun tidak semua pasangan sesuai."}},
+ {s:{en:"A husband or wife needs special committee approval to donate to their spouse.",ms:"Suami atau isteri memerlukan kelulusan jawatankuasa khas untuk menderma kepada pasangannya."},fact:false,
+  a:{en:"Under MOH policy, a legal spouse counts as a related donor. UTAC approval is needed for donors outside the related list, and for any non-Malaysian citizen.",ms:"Menurut polisi KKM, suami atau isteri yang sah dikira sebagai penderma berkaitan. Kelulusan UTAC diperlukan bagi penderma di luar senarai berkaitan, dan bagi mana-mana bukan warganegara Malaysia."}},
+ {s:{en:"Donors at government hospitals have to pay the hospital bill for their own surgery.",ms:"Penderma di hospital kerajaan perlu membayar bil hospital untuk pembedahan mereka sendiri."},fact:false,
+  a:{en:"For Malaysian citizens, MOH policy waives the hospital charges for the donation surgery and provides a free first-class ward.",ms:"Bagi warganegara Malaysia, polisi KKM mengecualikan caj hospital bagi pembedahan pendermaan dan menyediakan wad kelas pertama secara percuma."}},
+ {s:{en:"Women who donate can still have children.",ms:"Wanita yang menderma masih boleh mempunyai anak."},fact:true,
+  a:{en:"Yes, though the risk of some pregnancy complications, such as pre-eclampsia, is somewhat higher. Plan it with your doctors.",ms:"Ya, walaupun risiko beberapa komplikasi kehamilan, seperti preeklampsia, adalah sedikit lebih tinggi. Rancang bersama doktor anda."}},
+ {s:{en:"Most donors regret their decision.",ms:"Kebanyakan penderma menyesali keputusan mereka."},fact:false,
+  a:{en:"Studies find regret is very rare, though a minority of donors do go through a hard time emotionally.",ms:"Kajian mendapati penyesalan sangat jarang berlaku, walaupun segelintir penderma mengalami masa yang sukar dari segi emosi."}}
+];
+
+const GLOSSARY = [
+ [{en:"Living donor",ms:"Penderma hidup"},{en:"A healthy person who gives one kidney (or part of the liver) while alive.",ms:"Orang sihat yang menderma satu buah pinggang (atau sebahagian hati) semasa masih hidup."}],
+ [{en:"Recipient",ms:"Penerima"},{en:"The person with kidney failure who receives the kidney.",ms:"Pesakit kegagalan buah pinggang yang menerima buah pinggang."}],
+ [{en:"Nephrectomy",ms:"Nefrektomi"},{en:"Surgery to remove a kidney.",ms:"Pembedahan untuk mengeluarkan buah pinggang."}],
+ [{en:"Laparoscopic surgery",ms:"Pembedahan laparoskopik"},{en:"Keyhole surgery using small cuts and a camera.",ms:"Pembedahan lubang kunci menggunakan hirisan kecil dan kamera."}],
+ [{en:"Dialysis",ms:"Dialisis"},{en:"Treatment that cleans the blood when the kidneys can't.",ms:"Rawatan yang membersihkan darah apabila buah pinggang tidak mampu berbuat demikian."}],
+ [{en:"eGFR / creatinine",ms:"eGFR / kreatinin"},{en:"Blood test measures of how well the kidneys filter.",ms:"Ukuran ujian darah tentang sejauh mana buah pinggang menapis."}],
+ [{en:"Crossmatch",ms:"Padanan silang"},{en:"A test that mixes donor cells with recipient blood to check for harmful antibodies.",ms:"Ujian yang mencampurkan sel penderma dengan darah penerima untuk memeriksa antibodi yang berbahaya."}],
+ [{en:"HLA (tissue type)",ms:"HLA (jenis tisu)"},{en:"Markers on your cells that the immune system uses to tell \"self\" from \"foreign.\"",ms:"Penanda pada sel yang digunakan oleh sistem imun untuk membezakan \"diri sendiri\" dan \"asing.\""}],
+ [{en:"ABO-incompatible transplant",ms:"Pemindahan ABO tidak serasi"},{en:"A transplant between people with non-matching blood groups, made possible by extra treatment for the recipient.",ms:"Pemindahan antara individu yang kumpulan darahnya tidak sepadan, dimungkinkan dengan rawatan tambahan untuk penerima."}],
+ [{en:"Proteinuria",ms:"Proteinuria"},{en:"Protein in the urine, an early sign of kidney stress.",ms:"Protein dalam air kencing, tanda awal tekanan pada buah pinggang."}],
+ [{en:"UTAC",ms:"UTAC"},{en:"Unrelated Transplant Approval Committee, the MOH committee that approves donation between people who aren't close blood relatives.",ms:"Unrelated Transplant Approval Committee, jawatankuasa KKM yang meluluskan pendermaan antara individu yang bukan saudara sedarah yang rapat."}],
+ [{en:"IDAT",ms:"IDAT"},{en:"Independent Donor Advocate Team: a medical specialist, a psychiatrist and a medical social work officer who each assess a donor in UTAC cases.",ms:"Pasukan Advokat Penderma Bebas: pakar perubatan, pakar psikiatri dan pegawai kerja sosial perubatan yang masing-masing menilai penderma dalam kes UTAC."}],
+ [{en:"Unrecorded leave",ms:"Cuti tanpa rekod"},{en:"Leave that doesn't count against your annual leave. Civil servant donors can get up to 42 days.",ms:"Cuti yang tidak ditolak daripada cuti tahunan. Penjawat awam yang menderma boleh mendapat sehingga 42 hari."}],
+ [{en:"Donor advocate",ms:"Advokat penderma"},{en:"A professional who looks after the donor's interests only, independent of the recipient's team.",ms:"Profesional yang menjaga kepentingan penderma sahaja, bebas daripada pasukan penerima."}],
+ [{en:"NTC (formerly NTRC)",ms:"NTC (dahulunya NTRC)"},{en:"National Transplant Centre, the MOH body that coordinates organ donation in Malaysia.",ms:"Pusat Transplan Nasional, badan KKM yang menyelaras pendermaan organ di Malaysia."}],
+ [{en:"Pre-eclampsia",ms:"Preeklampsia"},{en:"A pregnancy condition with high blood pressure and protein in the urine.",ms:"Keadaan semasa hamil yang melibatkan tekanan darah tinggi dan protein dalam air kencing."}],
+ [{en:"NSAIDs",ms:"NSAID"},{en:"Anti-inflammatory painkillers such as ibuprofen, which can strain the kidneys.",ms:"Ubat tahan sakit anti-radang seperti ibuprofen, yang boleh membebankan buah pinggang."}]
+];
+
+const RISKS = [
+ {k:{en:"Surgical death",ms:"Kematian akibat pembedahan"},n:3,cap:{en:"About <strong>3 in 10,000</strong> donors die from complications of surgery.",ms:"Kira-kira <strong>3 dalam 10,000</strong> penderma meninggal dunia akibat komplikasi pembedahan."}},
+ {k:{en:"Kidney failure · donors",ms:"Kegagalan buah pinggang · penderma"},n:47,cap:{en:"About <strong>47 in 10,000</strong> donors developed kidney failure over ~19 years (Norwegian study).",ms:"Kira-kira <strong>47 dalam 10,000</strong> penderma mengalami kegagalan buah pinggang dalam tempoh ~19 tahun (kajian Norway)."}},
+ {k:{en:"Kidney failure · healthy non-donors",ms:"Kegagalan buah pinggang · bukan penderma yang sihat"},n:6,cap:{en:"About <strong>6 in 10,000</strong> similarly healthy non-donors developed kidney failure over the same period.",ms:"Kira-kira <strong>6 dalam 10,000</strong> bukan penderma yang sama sihat mengalami kegagalan buah pinggang dalam tempoh yang sama."}}
+];
+
+const NEXT = {
+ en:`<ul class="facts">
+  <li>The transplant unit treating the recipient (for example, the kidney transplant teams at Hospital Kuala Lumpur or UMMC) can start a donor evaluation.</li>
+  <li>The <b>National Transplant Centre (NTC)</b>, formerly NTRC, at the Ministry of Health has information on organ donation.</li>
+  <li>The <b>National Kidney Foundation of Malaysia</b> (nkf.org.my) runs public education and transplant support.</li>
+ </ul>`,
+ ms:`<ul class="facts">
+  <li>Unit transplan yang merawat penerima (contohnya, pasukan pemindahan buah pinggang di Hospital Kuala Lumpur atau PPUM) boleh memulakan penilaian penderma.</li>
+  <li><b>Pusat Transplan Nasional (NTC)</b>, dahulunya NTRC, di Kementerian Kesihatan menyediakan maklumat tentang pendermaan organ.</li>
+  <li><b>Yayasan Buah Pinggang Kebangsaan Malaysia</b> (nkf.org.my) menjalankan pendidikan awam dan bantuan pemindahan.</li>
+ </ul>`
+};
+const SOURCES = {
+ en:"Ministry of Health Malaysia: \"Living Organ Donation: What You Need To Know\", \"Unrelated Living Organ Donation: Policy and Procedures\" (2011), organ donation fatwa module (with JAKIM), and the 2012 press statement on ABO-incompatible transplantation; Gan et al., Transplantation Proceedings 2021 (ABO-incompatible transplants in Malaysia); US National Kidney Foundation donor pages; NICE (UK) guidance on laparoscopic donor nephrectomy; Mjøen et al. (Norwegian long-term donor outcomes); Cazauvieilh et al., Transplant International 2023 (psychological impact review); Malaysian Dialysis and Transplant Registry (reported in The Star, 2018). All figures are population-level, not personal risk.",
+ ms:"Kementerian Kesihatan Malaysia: \"Pendermaan Organ Semasa Hidup: Maklumat Untuk Anda\", \"Unrelated Living Organ Donation: Policy and Procedures\" (2011), modul fatwa pendermaan organ (bersama JAKIM), dan kenyataan akhbar 2012 tentang pemindahan ABO tidak serasi; Gan et al., Transplantation Proceedings 2021 (pemindahan ABO tidak serasi di Malaysia); laman penderma US National Kidney Foundation; panduan NICE (UK) tentang nefrektomi penderma laparoskopik; Mjøen et al. (hasil jangka panjang penderma di Norway); Cazauvieilh et al., Transplant International 2023 (kajian kesan psikologi); Daftar Dialisis dan Transplan Malaysia (dilaporkan dalam The Star, 2018). Semua angka ialah angka peringkat populasi, bukan risiko peribadi."
+};
+
+/* ---------- State ---------- */
+const store = {
+ get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+ set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+};
+let lang = store.get("ld_lang", (navigator.language||"").toLowerCase().startsWith("ms")?"ms":"en");
+let view = "cover", cur = 0;
+const answered = {}, mythAns = {};
+let myQs = store.get("ld_qs2", []);
+let review = store.get("ld_review", {marks:{}, notes:{}, general:"", reviewer:""});
+let riskSel = 0, btD = "O", btR = "A";
+const L = o => (o && typeof o==="object" && (lang in o)) ? o[lang] : o;
+const U = k => UI[lang][k];
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const MYTH_IDX = STAGES.length, FIN_IDX = STAGES.length+1, TOTAL = STAGES.length+2;
+const fmtDate = d => new Date(d+"T00:00:00").toLocaleDateString(lang==="ms"?"ms-MY":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+
+/* ---------- Kidney illustration (original, generic) ---------- */
+const ART = `<svg viewBox="0 0 260 240" role="img" aria-label="Two kidneys, one being given">
+ <defs><linearGradient id="kg" x1="0" x2="1"><stop offset="0" stop-color="var(--kidney)"/><stop offset="1" stop-color="color-mix(in srgb,var(--kidney) 70%,#000)"/></linearGradient></defs>
+ <circle cx="130" cy="120" r="112" fill="var(--teal-soft)"/>
+ <path d="M98 52c-30 0-50 28-50 66s20 68 50 68c20 0 26-16 20-32-5-12-14-18-14-34s9-22 14-34c6-18 0-34-20-34z" fill="url(#kg)"/>
+ <path d="M168 58c27 0 46 27 46 62s-19 62-46 62c-18 0-23-14-18-29 4-11 12-16 12-31s-8-20-12-31c-5-17 0-33 18-33z" fill="none" stroke="var(--kidney)" stroke-width="4" stroke-dasharray="7 6"/>
+ <path d="M126 120h22" stroke="var(--teal)" stroke-width="4" stroke-linecap="round"/>
+ <path d="M142 112l8 8-8 8" stroke="var(--teal)" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>`;
+
+/* ---------- Chrome ---------- */
+function chrome(){
+ document.documentElement.lang = lang==="ms"?"ms":"en";
+ document.title = lang==="ms"?"Perjalanan Penderma Hidup":"Living Donor Journey";
+ $("#brandName").textContent=U("brand"); $("#brandSub").textContent=U("brandSub");
+ $("#glossBtn").textContent=U("glossary"); $("#refsBtn").textContent=U("refs");
+ document.querySelectorAll(".seg button").forEach(b=>{b.classList.toggle("on",b.dataset.l===lang); b.setAttribute("aria-pressed",b.dataset.l===lang);});
+ $("#foot").innerHTML=`<span>${U("foot1")}</span><span>${U("foot2")(EDITION.version,fmtDate(EDITION.checked))}</span>`;
+}
+function render(){
+ chrome();
+ if(view==="cover") return renderCover();
+ if(view==="review") return renderReview();
+ renderJourney();
+}
+function toTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
+function goStage(i){ view="journey"; cur=Math.max(0,Math.min(TOTAL-1,i)); render(); toTop(); }
+
+/* ---------- Cover ---------- */
+function renderCover(){
+ $("#view").innerHTML=`
+ <section class="cover">
+  <div>
+   <span class="eyebrow">${U("coverEyebrow")}</span>
+   <h1>${U("coverTitle")}</h1>
+   <p class="lead">${U("coverLead")}</p>
+   <div class="facts-row"><span class="pill">${U("pillStages")}</span><span class="pill">${U("pillTime")}</span><span class="pill">${U("pillLang")}</span><span class="pill">${U("pillRefs")(REFS.length)}</span></div>
+   <div class="cta"><button class="btn" id="startBtn">${U("start")}</button><button class="btn ghost" id="reviewBtn">${U("review")}</button></div>
+  </div>
+  <div class="cover-art">${ART}</div>
+ </section>
+ <div class="disclaimer">${U("coverDisc")}</div>
+ <h2 style="margin-top:26px">${U("inside")}</h2>
+ <div class="overview">${STAGES.map((s,i)=>`<button class="ov" data-i="${i}"><span class="num">${i+1}</span><span>${L(s.short)}<small>${L(s.title).split("·").slice(1).join("·").trim()}</small></span></button>`).join("")}
+  <button class="ov" data-i="${MYTH_IDX}"><span class="num">✓</span><span>${U("myths")}<small>${MYTHS.length} ${lang==="ms"?"kenyataan":"statements"}</small></span></button>
+ </div>
+ <dl class="meta">
+  <div><dt>${U("metaVersion")}</dt><dd>${EDITION.version}</dd></div>
+  <div><dt>${U("metaChecked")}</dt><dd>${fmtDate(EDITION.checked)}</dd></div>
+  <div><dt>${U("metaReview")}</dt><dd class="status-pending">${U("metaReviewVal")}</dd></div>
+  <div><dt>${U("metaAudience")}</dt><dd>${U("metaAudienceVal")}</dd></div>
+ </dl>`;
+ $("#startBtn").onclick=()=>goStage(0);
+ $("#reviewBtn").onclick=()=>{view="review";render();toTop();};
+ document.querySelectorAll(".ov").forEach(b=>b.onclick=()=>goStage(+b.dataset.i));
+}
+
+/* ---------- Journey ---------- */
+function journeyHeader(){
+ const labels=[...STAGES.map((s,i)=>[U("stage")+" "+(i+1),L(s.short)]),[U("myths"),"✓ / ✗"],[U("finish"),U("summary")]];
+ const correct=Object.entries(answered).filter(([i,p])=>STAGES[i].q.opts[p].ok).length;
+ return `<nav class="steps" aria-label="Stages">${labels.map((l,i)=>{
+   const done=i<STAGES.length?(i in answered):i===MYTH_IDX?Object.keys(mythAns).length===MYTHS.length:false;
+   return `<button class="step ${i===cur?'active':''} ${done?'done':''}" data-i="${i}" ${i===cur?'aria-current="step"':''}><b>${l[0]}</b>${l[1]}</button>`;}).join("")}</nav>
+  <div class="progress"><i style="width:${(cur+1)/TOTAL*100}%"></i></div>
+  <div class="hud"><span>${U("stepOf")(cur+1,TOTAL)}</span><span>${U("score")(correct,STAGES.length,myQs.length)}</span></div>`;
+}
+function bindHeader(){
+ document.querySelectorAll(".step").forEach(b=>b.onclick=()=>goStage(+b.dataset.i));
+ const a=$(".step.active"); if(a) a.scrollIntoView({block:"nearest",inline:"center"});
+}
+function refLinks(nums){ return nums.map(n=>`<a href="${REFS[n-1].u}" target="_blank" rel="noopener">[${n}] ${esc(REFS[n-1].o)}${REFS[n-1].y!=="n.d."?", "+REFS[n-1].y:""}</a>`).join(""); }
+function renderJourney(){
+ if(cur===MYTH_IDX) return renderMyths();
+ if(cur===FIN_IDX) return renderFinal();
+ const s=STAGES[cur];
+ $("#view").innerHTML = journeyHeader()+`
+ <article class="card">
+  <h2>${L(s.title)}</h2>
+  ${L(s.body)}
+  ${s.widget?`<div class="widget" id="widget"></div>`:""}
+  <div class="scenario">
+   <span class="eyebrow">${U("scenario")}</span>
+   <h3>${L(s.q.prompt)}</h3>
+   <div>${s.q.opts.map((o,i)=>`<button class="opt" data-i="${i}">${L(o.t)}</button>`).join("")}</div>
+   <div id="fb" aria-live="polite"></div>
+  </div>
+  <div class="qs">
+   <span class="eyebrow">${U("addQ")}</span><br>
+   ${s.questions.map((q,i)=>{const id=cur+"-"+i,on=myQs.includes(id);return `<button class="qbtn ${on?'added':''}" data-id="${id}" aria-pressed="${on}">${on?'✓ ':'+ '}${L(q)}</button>`;}).join("")}
+  </div>
+  <div class="srcs"><b>${U("stageSources")}:</b><br>${refLinks(STAGE_REFS[cur]||[])}</div>
+  <div class="nav">
+   <button class="btn ghost" id="prev">${cur===0?U("rvBack"):U("back")}</button>
+   <button class="btn" id="next">${cur===STAGES.length-1?U("toMyths"):U("next")}</button>
+  </div>
+ </article>`;
+ bindHeader();
+ document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{ if(cur in answered) return; answered[cur]=+b.dataset.i; showAnswer(); refreshHud(); });
+ document.querySelectorAll(".qbtn").forEach(b=>b.onclick=()=>{
+   const id=b.dataset.id, ix=myQs.indexOf(id);
+   if(ix>=0) myQs.splice(ix,1); else myQs.push(id);
+   store.set("ld_qs2",myQs); const on=ix<0;
+   b.classList.toggle("added",on); b.setAttribute("aria-pressed",on);
+   const [si,qi]=id.split("-").map(Number); b.textContent=(on?'✓ ':'+ ')+L(STAGES[si].questions[qi]);
+   refreshHud();
+ });
+ $("#prev").onclick=()=>{ if(cur===0){view="cover";render();toTop();} else goStage(cur-1); };
+ $("#next").onclick=()=>goStage(cur+1);
+ if(cur in answered) showAnswer();
+ if(s.widget==="risk") drawRiskWidget();
+ if(s.widget==="blood") drawBloodWidget();
+ if(s.widget==="survival") drawSurvivalWidget();
+}
+function refreshHud(){
+ const correct=Object.entries(answered).filter(([i,p])=>STAGES[i].q.opts[p].ok).length;
+ const h=$(".hud span:last-child"); if(h) h.textContent=U("score")(correct,STAGES.length,myQs.length);
+ const st=document.querySelectorAll(".step"); if(st[cur] && cur<STAGES.length && (cur in answered)) st[cur].classList.add("done");
+}
+function showAnswer(){
+ const s=STAGES[cur], p=answered[cur], o=s.q.opts[p];
+ document.querySelectorAll(".opt").forEach((b,j)=>{ b.disabled=true; if(s.q.opts[j].ok) b.classList.add("right"); else if(j===p) b.classList.add("wrong"); });
+ $("#fb").className="fb "+(o.ok?"good":"bad");
+ $("#fb").innerHTML=(o.ok?"<b>✓ </b>":"<b>"+U("notQuite")+"</b>")+L(o.fb)+(o.ok?"":"<br><span class='small'>"+U("correctHi")+"</span>");
+}
+
+/* ---------- Widgets ---------- */
+function drawRiskWidget(){
+ const w=$("#widget"), ms=lang==="ms";
+ w.innerHTML=`<h3>${ms?"Makmal risiko: lihat angkanya":"Risk lab: see the numbers"}</h3>
+  <p class="small">${ms?"Setiap petak mewakili seorang daripada 10,000 orang. Pilih risiko untuk menyerlahkannya.":"Each square is one person out of 10,000. Pick a risk to highlight it."}</p>
+  <div class="chips" id="riskTabs">${RISKS.map((r,i)=>`<button class="${i===riskSel?'on':''}" data-i="${i}" aria-pressed="${i===riskSel}">${L(r.k)}</button>`).join("")}</div>
+  <canvas id="riskCanvas" width="600" height="600" role="img" aria-label="${esc(L(RISKS[riskSel].cap).replace(/<[^>]+>/g,''))}"></canvas>
+  <p class="cap" id="riskCap"></p>`;
+ w.querySelectorAll("#riskTabs button").forEach(b=>b.onclick=()=>{riskSel=+b.dataset.i;drawRiskWidget();});
+ const c=$("#riskCanvas"), x=c.getContext("2d"), N=100, sz=c.width/N;
+ const cs=getComputedStyle(document.documentElement);
+ const base=cs.getPropertyValue("--rule").trim(), hi=cs.getPropertyValue("--kidney").trim();
+ const n=RISKS[riskSel].n, hit=new Set(); let seed=7+riskSel*13;
+ while(hit.size<n){ seed=(seed*9301+49297)%233280; hit.add(Math.floor(seed/233280*10000)); }
+ x.fillStyle=base;
+ for(let i=0;i<10000;i++){ if(!hit.has(i)) x.fillRect((i%N)*sz+.6,Math.floor(i/N)*sz+.6,sz-1.2,sz-1.2); }
+ x.fillStyle=hi; hit.forEach(i=>x.fillRect((i%N)*sz-2,Math.floor(i/N)*sz-2,sz+3,sz+3));
+ const rest=(10000-n).toLocaleString(ms?"ms-MY":"en-US");
+ $("#riskCap").innerHTML=L(RISKS[riskSel].cap)+"<br>"+(ms?`Baki ${rest} petak lagi ialah orang yang tidak mengalaminya.`:`The other ${rest} squares are people this didn't happen to.`);
+}
+const CAN_GIVE={O:["O","A","B","AB"],A:["A","AB"],B:["B","AB"],AB:["AB"]};
+function drawBloodWidget(){
+ const w=$("#widget"), types=["O","A","B","AB"], ms=lang==="ms", ok=CAN_GIVE[btD].includes(btR);
+ w.innerHTML=`<h3>${ms?"Penyemak kumpulan darah":"Blood group checker"}</h3>
+ <div class="bt-grid">
+  <div><span class="small">${ms?"Kumpulan darah penderma":"Donor's blood group"}</span><div class="chips" id="btD">${types.map(t=>`<button class="${t===btD?'on':''}" data-t="${t}" aria-pressed="${t===btD}">${t}</button>`).join("")}</div></div>
+  <div><span class="small">${ms?"Kumpulan darah penerima":"Recipient's blood group"}</span><div class="chips" id="btR">${types.map(t=>`<button class="${t===btR?'on':''}" data-t="${t}" aria-pressed="${t===btR}">${t}</button>`).join("")}</div></div>
+ </div>
+ <div class="bt-result" aria-live="polite" style="background:var(${ok?'--good-soft':'--kidney-soft'})">${ok
+   ? (ms?`✓ Serasi. Penderma ${btD} biasanya boleh memberi kepada penerima ${btR}. Langkah seterusnya: penjenisan tisu dan padanan silang.`:`✓ Compatible. A group ${btD} donor can usually give to a group ${btR} recipient. Next step: tissue typing and crossmatch.`)
+   : (ms?`✗ Tidak serasi secara langsung. Penderma ${btD} biasanya tidak boleh memberi kepada penerima ${btR}. Pilihan: pemindahan ABO tidak serasi di pusat pakar, atau penderma lain.`:`✗ Not directly compatible. A group ${btD} donor usually can't give to a group ${btR} recipient. Options: an ABO-incompatible transplant at a specialised centre, or another donor.`)}</div>
+ <p class="small" style="margin-top:8px">${ms?"Peraturan asas: O boleh memberi kepada semua; AB boleh menerima daripada semua. Rhesus (+/−) tidak penting untuk pemindahan buah pinggang.":"Basic rule: O can give to everyone, and AB can receive from everyone. Rhesus (+/−) doesn't matter for kidney transplants."}</p>`;
+ w.querySelectorAll("#btD button").forEach(b=>b.onclick=()=>{btD=b.dataset.t;drawBloodWidget();});
+ w.querySelectorAll("#btR button").forEach(b=>b.onclick=()=>{btR=b.dataset.t;drawBloodWidget();});
+}
+function drawSurvivalWidget(){
+ const ms=lang==="ms";
+ $("#widget").innerHTML=`<h3>${ms?"Kadar hidup 10 tahun di Malaysia":"10-year survival in Malaysia"}</h3>
+ <div class="bars" role="img" aria-label="${ms?"Penerima pemindahan 71%, pesakit dialisis 27%":"Transplant recipients 71%, dialysis patients 27%"}">
+  <div class="brow"><span>${ms?"Penerima pemindahan":"Transplant recipients"}</span><div class="btrack"><i style="width:71%;background:var(--good)"></i></div><b>71%</b></div>
+  <div class="brow"><span>${ms?"Pesakit dialisis":"Dialysis patients"}</span><div class="btrack"><i style="width:27%;background:var(--kidney)"></i></div><b>27%</b></div>
+ </div>
+ <p class="small">${ms?"Sumber: Daftar Dialisis dan Transplan Malaysia 2016 (dilaporkan dalam The Star, 2018) [12]. Garisan menandakan setiap 25%. Sebahagian perbezaan ini berlaku kerana pesakit yang lebih sihat lebih cenderung menerima pemindahan.":"Source: Malaysian Dialysis and Transplant Registry 2016 (reported in The Star, 2018) [12]. Gridlines mark every 25%. Part of the gap exists because healthier patients are more likely to get transplants."}</p>`;
+}
+
+/* ---------- Myths ---------- */
+function renderMyths(){
+ $("#view").innerHTML=journeyHeader()+`<article class="card">
+  <h2>${U("mythTitle")}</h2><p>${U("mythIntro")}</p>
+  ${MYTHS.map((m,i)=>{ const has=i in mythAns, right=has&&mythAns[i]===m.fact;
+   return `<div class="myth"><div class="stmt">${i+1}. ${L(m.s)}</div>
+    <div class="row"><button data-i="${i}" data-v="0" ${has?'disabled':''} class="${has&&!mythAns[i]?'pick':''}">${U("myth")}</button>
+    <button data-i="${i}" data-v="1" ${has?'disabled':''} class="${has&&mythAns[i]?'pick':''}">${U("fact")}</button></div>
+    ${has?`<div class="ans fb ${right?'good':'bad'}"><b>${right?'✓ ':'✗ '}${m.fact?U("itsFact"):U("itsMyth")}</b> ${L(m.a)}</div>`:""}</div>`;}).join("")}
+  <div class="nav"><button class="btn ghost" id="prev">${U("back")}</button><button class="btn" id="next">${U("toFinish")}</button></div>
+ </article>`;
+ bindHeader();
+ document.querySelectorAll(".myth .row button").forEach(b=>b.onclick=()=>{ mythAns[+b.dataset.i]=b.dataset.v==="1"; const y=window.scrollY; render(); window.scrollTo(0,y); });
+ $("#prev").onclick=()=>goStage(cur-1); $("#next").onclick=()=>goStage(cur+1);
+}
+
+/* ---------- Final ---------- */
+function qText(id){ const [s,q]=id.split("-").map(Number); return STAGES[s]&&STAGES[s].questions[q]?L(STAGES[s].questions[q]):null; }
+async function copyText(txt,el){
+ try{ await navigator.clipboard.writeText(txt); el.textContent=U("copied"); }
+ catch(e){ el.textContent=U("copyFail"); }
+}
+function renderFinal(){
+ const correct=Object.entries(answered).filter(([i,p])=>STAGES[i].q.opts[p].ok).length;
+ const mc=Object.entries(mythAns).filter(([i,v])=>MYTHS[i].fact===v).length;
+ const qs=myQs.map(qText).filter(Boolean);
+ $("#view").innerHTML=journeyHeader()+`<article class="card">
+  <h2>${U("sumTitle")}</h2>
+  <p>${U("youGot")(correct,STAGES.length)} ${Object.keys(answered).length<STAGES.length?`<span class="small">(${U("unanswered")})</span>`:""}</p>
+  <p class="small">${U("mythScore")(mc,MYTHS.length)}</p>
+  <h3 style="margin-top:22px">${U("yourQs")}</h3>
+  ${qs.length?`<ol class="final-list">${qs.map(q=>`<li>${q}</li>`).join("")}</ol>
+   <div class="cta"><button class="btn" id="copy">${U("copy")}</button><span class="small" id="copied" aria-live="polite"></span></div>`
+   :`<p class="small">${U("noQs")}</p>`}
+  <h3 style="margin-top:26px">${U("nextSteps")}</h3>
+  ${NEXT[lang]}
+  <div class="nav"><button class="btn ghost" id="prev">${U("back")}</button><button class="btn ghost" id="restart">${U("restart")}</button></div>
+ </article>`;
+ bindHeader();
+ $("#prev").onclick=()=>goStage(cur-1);
+ $("#restart").onclick=()=>{ for(const k in answered) delete answered[k]; for(const k in mythAns) delete mythAns[k]; view="cover"; render(); toTop(); };
+ const cp=$("#copy"); if(cp) cp.onclick=()=>copyText(U("copyHead")+"\n"+qs.map((q,i)=>`${i+1}. ${q}`).join("\n"),$("#copied"));
+}
+
+/* ---------- Clinician review ---------- */
+function saveReview(){ store.set("ld_review",review); }
+function reviewCounts(){ const v=Object.values(review.marks); return [v.filter(x=>x==="ok").length,v.filter(x=>x==="change").length,v.filter(x=>x==="unsure").length]; }
+function renderReview(){
+ const [o,c,u]=reviewCounts();
+ const groups=STAGES.map((s,si)=>({si,items:CLAIMS.map((cl,ci)=>({cl,ci})).filter(x=>x.cl[0]===si)}));
+ $("#view").innerHTML=`<article class="card">
+  <span class="eyebrow">${U("review")}</span>
+  <h2>${U("rvTitle")}</h2>
+  <p>${U("rvIntro")}</p>
+  ${U("rvLangNote")?`<p class="small">${U("rvLangNote")}</p>`:""}
+  <label class="small" for="rvName">${U("rvReviewer")}</label>
+  <input id="rvName" value="${esc(review.reviewer||"")}" style="display:block;width:100%;max-width:420px;margin:4px 0 6px;font:inherit;padding:8px;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink)">
+  <div class="rv-sum"><span class="pill" id="rvCount">${U("rvCount")(o,c,u,CLAIMS.length)}</span></div>
+  ${groups.map(g=>`<section class="rv-group"><h3>${U("stage")} ${g.si+1} · ${L(STAGES[g.si].short)}</h3>
+   ${g.items.map(({cl,ci})=>{ const m=review.marks[ci]||"";
+    return `<div class="claim ${m?'s-'+m:''}" data-c="${ci}">
+     <div class="ct"><b>${ci+1}.</b> ${esc(cl[1])}</div>
+     <div class="cr">${cl[2].length?cl[2].map(n=>`<a href="${REFS[n-1].u}" target="_blank" rel="noopener">[${n}] ${esc(REFS[n-1].o)}</a>`).join(""):`<span>${U("rvNoSrc")}</span>`}</div>
+     <div class="ctl" role="group" aria-label="Review status">
+      <button data-s="ok" class="${m==='ok'?'on':''}" aria-pressed="${m==='ok'}">${U("rvOk")}</button>
+      <button data-s="change" class="${m==='change'?'on':''}" aria-pressed="${m==='change'}">${U("rvChange")}</button>
+      <button data-s="unsure" class="${m==='unsure'?'on':''}" aria-pressed="${m==='unsure'}">${U("rvUnsure")}</button>
+     </div>
+     <textarea id="note-${ci}" aria-label="${U("rvNote")}" placeholder="${U("rvNote")}">${esc(review.notes[ci]||"")}</textarea>
+    </div>`;}).join("")}</section>`).join("")}
+  <section class="rv-group"><h3>${U("rvGeneral")}</h3>
+   <textarea id="rvGeneral" placeholder="${U("rvGeneralPh")}" style="width:100%;min-height:110px;font:inherit;font-size:.9rem;border:1px solid var(--rule);border-radius:8px;padding:10px;background:var(--paper);color:var(--ink)">${esc(review.general||"")}</textarea>
+  </section>
+  <div class="nav">
+   <button class="btn ghost" id="rvBack">${U("rvBack")}</button>
+   <div class="cta" style="margin:0"><button class="btn ghost" id="rvClear">${U("rvClear")}</button><button class="btn" id="rvCopy">${U("rvCopy")}</button></div>
+  </div>
+  <p class="small" id="rvCopied" aria-live="polite" style="text-align:right"></p>
+ </article>`;
+ $("#rvName").oninput=e=>{review.reviewer=e.target.value;saveReview();};
+ $("#rvGeneral").oninput=e=>{review.general=e.target.value;saveReview();};
+ document.querySelectorAll(".claim").forEach(el=>{
+  const ci=+el.dataset.c;
+  el.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
+   const s=b.dataset.s; review.marks[ci]=review.marks[ci]===s?undefined:s; if(!review.marks[ci]) delete review.marks[ci];
+   saveReview();
+   el.className="claim"+(review.marks[ci]?" s-"+review.marks[ci]:"");
+   el.querySelectorAll(".ctl button").forEach(x=>{const on=x.dataset.s===review.marks[ci];x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});
+   const [o,c,u]=reviewCounts(); $("#rvCount").textContent=U("rvCount")(o,c,u,CLAIMS.length);
+  });
+  el.querySelector("textarea").oninput=e=>{ review.notes[ci]=e.target.value; saveReview(); };
+ });
+ $("#rvBack").onclick=()=>{view="cover";render();toTop();};
+ $("#rvClear").onclick=()=>{ review={marks:{},notes:{},general:review.general,reviewer:review.reviewer}; saveReview(); renderReview(); };
+ $("#rvCopy").onclick=()=>{
+  const lbl={ok:"ACCURATE",change:"NEEDS CHANGE",unsure:"UNSURE"};
+  const [o,c,u]=reviewCounts();
+  let t=`Clinician review: Living Donor Journey simulator (content v${EDITION.version}, sources checked ${EDITION.checked})\n`;
+  if(review.reviewer) t+=`Reviewer: ${review.reviewer}\n`;
+  t+=`Summary: ${o} accurate, ${c} need change, ${u} unsure, ${CLAIMS.length-o-c-u} not reviewed\n\n`;
+  CLAIMS.forEach((cl,ci)=>{ const m=review.marks[ci], n=(review.notes[ci]||"").trim();
+   if(m||n){ t+=`#${ci+1} [${m?lbl[m]:"NO MARK"}] (Stage ${cl[0]+1}) ${cl[1]}\n`; if(n) t+=`   Note: ${n}\n`; } });
+  if((review.general||"").trim()) t+=`\nGeneral comments:\n${review.general.trim()}\n`;
+  copyText(t,$("#rvCopied"));
+ };
+}
+
+/* ---------- Overlays ---------- */
+function openOverlay(kind){
+ const p=$("#ovlPanel");
+ if(kind==="gloss"){
+  p.innerHTML=`<div class="panel-h"><h2>${U("glossary")}</h2><button class="btn ghost" id="oClose">${U("close")}</button></div>
+   <dl class="gl">${GLOSSARY.map(g=>`<dt>${L(g[0])}</dt><dd>${L(g[1])}</dd>`).join("")}</dl>`;
+ } else {
+  p.innerHTML=`<div class="panel-h"><h2>${U("refsTitle")}</h2><button class="btn ghost" id="oClose">${U("close")}</button></div>
+   <p class="small">${U("refsIntro")}</p>
+   <ol class="refs">${REFS.map(r=>`<li><a href="${r.u}" target="_blank" rel="noopener">${esc(r.t)}</a><br><span class="org">${esc(r.o)} · ${r.y}</span></li>`).join("")}</ol>`;
+ }
+ $("#ovl").classList.add("show"); $("#ovl").dataset.kind=kind;
+ $("#oClose").onclick=closeOverlay; $("#oClose").focus();
+}
+function closeOverlay(){ $("#ovl").classList.remove("show"); $("#ovl").dataset.kind=""; }
+$("#glossBtn").onclick=()=>openOverlay("gloss");
+$("#refsBtn").onclick=()=>openOverlay("refs");
+$("#ovl").onclick=e=>{ if(e.target.id==="ovl") closeOverlay(); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeOverlay(); });
+$("#home").onclick=()=>{ view="cover"; render(); toTop(); };
+
+/* ---------- Language ---------- */
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
+ lang=b.dataset.l; store.set("ld_lang",lang);
+ const y=window.scrollY, k=$("#ovl").dataset.kind; render(); if(k) openOverlay(k); window.scrollTo(0,y);
+});
+
+render();
+</script>
+</body>
+</html>

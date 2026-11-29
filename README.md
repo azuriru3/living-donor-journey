@@ -1,0 +1,64 @@
+# Living Donor Journey
+
+An interactive, bilingual (English / Bahasa Malaysia) education simulator for people considering **living kidney donation in Malaysia**.
+
+It walks a prospective donor through 10 stages: how kidneys work, who can donate, blood-group matching, the evaluation, emotions/family/faith, money and work, surgery, recovery, long-term health, and life after donation. Each stage ends with a real-life scenario question. Along the way, users save the questions they want to ask their transplant team.
+
+> **For learning only. This is not medical advice.** This is an independent patient-education project, prepared by a prospective living donor. It is not affiliated with or endorsed by the Ministry of Health Malaysia, Hospital Kuala Lumpur or the National Transplant Centre. **Clinical review: pending.**
+
+## Features
+
+- 10 stages, each with a scenario, feedback and saveable questions
+- Interactive tools: a blood-group compatibility checker, a 10,000-person risk grid, and a dialysis vs transplant survival chart
+- Myth-or-fact round, glossary, and an exportable question list
+- **Clinician review mode**: 34 key claims, each linked to its source, that a doctor can mark *Accurate / Needs change / Unsure* with notes, then copy as text
+- 18 numbered references (MOH Malaysia, peer-reviewed papers, NICE)
+- Works on phones, supports light and dark mode, and is keyboard accessible
+
+## Run it
+
+It's a single self-contained file. No build step and no dependencies.
+
+- **Locally:** open `index.html` in any browser.
+- **Online (GitHub Pages):** go to *Settings → Pages*, set the source to *Deploy from a branch*, choose `main` / `root`, and save. The site appears at `https://<your-username>.github.io/living-donor-journey/`.
+
+## Editing the content
+
+Everything lives in `index.html`. The content is plain JavaScript data near the top of the `<script>` block, so you can edit it without touching the app logic:
+
+| What | Where (search for) | Notes |
+|---|---|---|
+| Version and "sources checked" date | `const EDITION` | Update this whenever content changes |
+| Interface text (buttons, headings) | `const UI` | Has `en` and `ms` versions |
+| Reference list | `const REFS` | Numbered by position (1-based) |
+| Which references each stage cites | `const STAGE_REFS` | One array per stage |
+| Claims shown in clinician review | `const CLAIMS` | `[stageIndex, "claim text", [refNumbers]]` |
+| The 10 stages | `const STAGES` | `body`, `q` (scenario), `questions`; every text has `en` and `ms` |
+| Myth-or-fact statements | `const MYTHS` | |
+| Glossary | `const GLOSSARY` | |
+| Risk-grid numbers | `const RISKS` | Counts out of 10,000 |
+| "Where to go next" | `const NEXT` | |
+
+**Rules for content changes**
+
+1. Every new factual claim needs a source in `REFS` and an entry in `CLAIMS`.
+2. Change **both** `en` and `ms` text.
+3. Prefer Malaysian official sources (MOH, NTC, MMC) for policy, and peer-reviewed sources for medical figures.
+4. Bump `EDITION.version` and `EDITION.checked`.
+
+## Known gaps / ideas
+
+- [ ] Clinical review by a Malaysian transplant team
+- [ ] Native-speaker and medical review of the Bahasa Malaysia text
+- [ ] Some MOH policy sources date from 2011. Confirm they still apply
+- [ ] Recipient-side content and liver donation are not covered
+- [ ] Sources needed for the NSAID advice and waiting-list priority claims
+- [ ] Possible additions: Chinese and Tamil translations, printable question list, offline support
+
+## Contributing
+
+Fork the repo, make your changes, and open a pull request describing what changed and which sources support it.
+
+## License
+
+[MIT](LICENSE). Free to use, copy, modify and share, with attribution. The referenced sources remain the property of their respective publishers.
