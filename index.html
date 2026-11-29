@@ -2242,7 +2242,7 @@ function loadRvStatus(){ if(!rvStatusP) rvStatusP=fetch("/api/review-status").th
 function saveReview(){ store.set("ld_review",review); }
 function reviewCounts(){ const v=Object.values(review.marks); return [v.filter(x=>x==="ok").length,v.filter(x=>x==="factual"||x==="wording").length,v.filter(x=>x==="unsure").length]; }
 function roleLabel(r){ return (U("rvRoles")[r])||r; }
-function rvGroups(){ return [...STAGES.map((s,si)=>({si:String(si),n:si+1,label:L(s.short)})),{si:"f",n:"",extra:true,label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>ci).filter(ci=>String(CLAIMS[ci][0])===g.si)})); }
+function rvGroups(){ return [...STAGES.map((s,si)=>({si:String(si),n:si+1,label:L(s.short)})),{si:"f",n:STAGES.length+1,extra:true,label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>ci).filter(ci=>String(CLAIMS[ci][0])===g.si)})); }
 function rvScope(){ const all=rvGroups().map(g=>g.si); return Array.isArray(review.scope)?review.scope.filter(x=>all.includes(x)):all; }
 function rvSteps(){ const sc=rvScope(), st=[{t:"intro"}];
  rvGroups().filter(g=>sc.includes(g.si)).forEach(g=>{ g.items.forEach(ci=>st.push({t:"claim",ci,g})); st.push({t:"rate",g}); });
