@@ -17,9 +17,11 @@ It walks a prospective donor through 10 stages: how kidneys work, who can donate
 
 ## Run it
 
-It's a single self-contained file. No build step and no dependencies.
+It's one HTML file plus a `fonts/` folder. No build step and no dependencies. Part of the **My Kidney** family of apps.
 
-- **Locally:** open `index.html` in any browser.
+**Design:** styled as a patient-held clinic booklet: warm paper, blue-black ink, rubber-stamp blue as the one accent and kidney red reserved for the organ and for risk. Headings use Newsreader; body text uses Atkinson Hyperlegible Next, a typeface designed for low-vision readers. Both fonts are self-hosted under the SIL Open Font License (see `fonts/`).
+
+- **Locally:** run `python3 -m http.server` in this folder and open http://localhost:8000 (opening the file directly also works, but the fonts may not load).
 - **Online (GitHub Pages):** go to *Settings → Pages*, set the source to *Deploy from a branch*, choose `main` / `root`, and save. The site appears at `https://<your-username>.github.io/mykidney/`.
 
 ## Editing the content
