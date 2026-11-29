@@ -137,7 +137,7 @@ html{scrollbar-color:var(--rule-strong) var(--paper)}
 /* ---------- Journey: booklet with thumb-index rail ---------- */
 .book{display:grid;grid-template-columns:250px minmax(0,1fr);gap:64px;padding-top:40px;padding-bottom:72px}
 .rail{position:sticky;top:84px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:6px}
-.rail ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.rail ol{list-style:none;margin:0;padding:0}
 .rail li{border-bottom:1px solid var(--rule)}
 .rail li button{display:grid;grid-template-columns:2rem 1fr auto;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;padding:9px 10px 9px 6px;font-size:.93rem;line-height:1.25;cursor:pointer;color:var(--muted);border-radius:0}
 .rail li button:hover{color:var(--ink);background:var(--paper-2)}
@@ -331,6 +331,12 @@ footer .in span{max-width:90ch}
 @media (max-width:380px){.brand svg{display:none}}
 @media (max-width:350px){.mast-in{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.tools{width:100%;justify-content:space-between}.toc-m{top:var(--mast-h,104px)!important}}
 @media (max-width:640px){
+  .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .score .big{font-size:2.2rem}
+  .score span:last-child{font-size:.82rem;line-height:1.35;margin-top:6px}
+  #riskTabs{display:flex;flex-direction:column;width:100%}
+  #riskTabs button{text-align:left}
+  #riskTabs button+button{border-left:0;border-top:1px solid var(--ink)}
   body{font-size:16.5px}
   .mast-in{padding:10px 18px}
   .page{padding-left:18px;padding-right:18px}
