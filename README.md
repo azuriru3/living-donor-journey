@@ -80,3 +80,22 @@ Fork the repo, make your changes, and open a pull request describing what change
 A separate page, linked from the cover and Stage 10. Visitors pick their situation (healthy or donor, kidney disease not on dialysis, on dialysis, transplant recipient) and see sourced guidance. A "Healthy or not?" section checks 12 common Malaysian food beliefs. On purpose it gives no gram or millilitre limits for kidney patients. It is marked as a draft pending dietitian review, and its 15 claims are in clinician review mode as group F.
 
 The page also has a **food checker**: type what you ate, or tap a quick add, and each food gets a verdict for the chosen situation (avoid, watch or good). It also shows a Healthy Plate balance and swap ideas. The checker uses about 75 Malaysian foods and drinks tagged by type (salt, sugar, potassium, phosphorus, fluid, star fruit, tacrolimus interaction, food safety and so on), never by amount. The list stays in the browser only. "Healthy or not?" is guess-first, with a running score.
+
+## Clinician review (`?review`)
+
+Clinicians mark each key claim (accurate / factual error / wording / unsure), suggest wording, rate each stage's clarity (1–5) and submit with their details. Work is saved in the browser as they go; **Submit** sends it to a Cloudflare D1 database and returns a reference (e.g. `REV-0007`).
+
+- `functions/api/review.js` — `POST /api/review`: validates and stores a review. Honeypot field and a limit of 5 submissions per connection per day.
+- `functions/api/review-status.js` — `GET /api/review-status`: public summary. Counts **only reviews with `status='verified'`**; one person's newest review counts.
+- `db/schema.sql` — tables `reviews`, `review_items`, `stage_ratings`.
+- Claims are identified by a hash of their English text, so rewriting a claim starts a fresh tally; older marks stay attached to the old wording.
+
+**Setup:** Pages project → Settings → Bindings → add D1 database, variable name `DB`, database `mykidney-reviews`. Without the binding the site still works; Submit shows an error and offers "Copy as text".
+
+**Verifying a reviewer** (check the name / registration number on the MMC register first):
+
+```sql
+SELECT ref,name,role,hospital,reg_no,email,created_at FROM reviews WHERE status='pending';
+UPDATE reviews SET status='verified', verified_at=datetime('now') WHERE ref='REV-0007';
+UPDATE reviews SET status='rejected', admin_note='reason' WHERE ref='REV-0008';
+```
