@@ -78,3 +78,5 @@ Fork the repo, make your changes, and open a pull request describing what change
 ## Food and your kidneys (`?food`)
 
 A separate page, linked from the cover and Stage 10. Visitors pick their situation (healthy or donor, kidney disease not on dialysis, on dialysis, transplant recipient) and see sourced guidance. A "Healthy or not?" section checks 12 common Malaysian food beliefs. On purpose it gives no gram or millilitre limits for kidney patients. It is marked as a draft pending dietitian review, and its 15 claims are in clinician review mode as group F.
+
+The page also has a **food checker**: type what you ate, or tap a quick add, and each food gets a verdict for the chosen situation (avoid, watch or good). It also shows a Healthy Plate balance and swap ideas. The checker uses about 75 Malaysian foods and drinks tagged by type (salt, sugar, potassium, phosphorus, fluid, star fruit, tacrolimus interaction, food safety and so on), never by amount. The list stays in the browser only. "Healthy or not?" is guess-first, with a running score.

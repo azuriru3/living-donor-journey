@@ -451,6 +451,76 @@ footer .in span{max-width:90ch}
   .food-card .ico{grid-column:2;grid-row:1/4}
   .food h3{margin-top:40px}
 }
+.fc-box{position:relative;border:1px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:18px;margin-top:16px}
+.fc-in{display:flex;gap:8px}
+.fc-in input{flex:1;min-width:0;min-height:48px;padding:10px 14px;border:1px solid var(--ink);border-radius:var(--r);font:inherit;color:var(--ink);background:#fff}
+.fc-in input:focus{outline:3px solid var(--stamp);outline-offset:1px}
+.fc-sug{list-style:none;position:absolute;left:18px;right:18px;z-index:5;margin:4px 0 0;padding:4px 0;border:1px solid var(--ink);border-radius:var(--r);background:#fff;box-shadow:0 8px 20px rgba(28,35,49,.14)}
+.fc-sug li{padding:10px 14px;cursor:pointer}
+.fc-sug li.on,.fc-sug li[data-id]:hover{background:var(--paper-2)}
+.fc-sug .small{margin-left:6px}
+.fc-sug .fc-nomatch{color:var(--muted);cursor:default}
+.fc-quick{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:14px}
+.fc-quick .small{margin-right:2px}
+.fc-quick button{border:1px dashed var(--rule-strong);background:transparent;border-radius:999px;padding:6px 12px;min-height:36px;font-size:.88rem;cursor:pointer;color:var(--ink)}
+.fc-quick button:hover{border-style:solid;border-color:var(--ink)}
+.fc-chips{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.fc-chips:empty{display:none}
+.fc-chips li{display:inline-flex;align-items:center;gap:2px;background:var(--ink);color:var(--paper);border-radius:999px;padding:3px 3px 3px 14px;font-size:.9rem;font-weight:700}
+.fc-chips li.unk{background:var(--paper-2);color:var(--ink);border:1px dashed var(--rule-strong)}
+.fc-chips button{border:0;background:transparent;color:inherit;width:32px;height:32px;border-radius:50%;cursor:pointer;display:grid;place-items:center}
+.fc-chips button:hover{background:rgba(255,255,255,.15)}
+.fc-chips .ico{width:13px;height:13px}
+.fc-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.fc-res{margin-top:28px}
+.fc-empty{color:var(--muted);margin:0}
+.fc-for{margin:0 0 12px}
+.fc-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.fc-sc{border:1px solid;border-radius:var(--r);padding:10px 14px 12px;font-weight:700;font-size:.9rem}
+.fc-sc span{display:block;font-family:var(--display);font-size:2rem;line-height:1.15;font-weight:500}
+.fc-sc0{border-color:var(--kidney);background:var(--kidney-soft);color:var(--kidney)}
+.fc-sc1{border-color:var(--amber);background:var(--amber-soft);color:var(--amber)}
+.fc-sc2{border-color:var(--good);background:var(--good-soft);color:var(--good)}
+.fc-res h4{margin:28px 0 6px}
+.fc-pn{margin:0 0 10px}
+.fc-bar{display:grid;grid-template-columns:7.5rem 1fr 3rem;gap:12px;align-items:center;margin:10px 0}
+.fc-bl{font-size:.9rem;font-weight:700}
+.fc-track{position:relative;height:12px;background:var(--paper-2);border-radius:999px}
+.fc-fill{position:absolute;left:0;top:0;bottom:0;border-radius:999px;transition:width .5s ease}
+.fc-c{background:var(--rule-strong)}.fc-p{background:var(--stamp)}.fc-v{background:var(--good)}
+.fc-tgt{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.fc-pc{text-align:right;font-size:.9rem}
+.fc-pm{margin:8px 0 0;font-weight:700}
+.fc-items{list-style:none;padding:0;margin:0}
+.fc-it{border-top:1px solid var(--rule);border-left:4px solid var(--rule);padding:14px 0 12px 14px}
+.fc-it:last-child{border-bottom:1px solid var(--rule)}
+.fc-it.s-avoid{border-left-color:var(--kidney)}.fc-it.s-watch{border-left-color:var(--amber)}.fc-it.s-good{border-left-color:var(--good)}
+.fc-ih{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.fc-tags{display:flex;flex-wrap:wrap;gap:6px}
+.fc-tag{font-size:.72rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid}
+.t-avoid{color:var(--kidney);border-color:var(--kidney);background:var(--kidney-soft)}
+.t-watch{color:var(--amber);border-color:var(--amber);background:var(--amber-soft)}
+.t-good{color:var(--good);border-color:var(--good);background:var(--good-soft)}
+.fc-msgs{margin:6px 0 0;padding-left:1.1em}
+.fc-msgs li{margin:.2em 0}
+.fc-none,.fc-sw{margin:6px 0 0}
+.fc-none{color:var(--muted)}
+.fc-unk p{margin:0 0 4px}
+.fc-note{margin:18px 0 0}
+.fg-score{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:14px 0 0;font-weight:700}
+.f-m .chips{display:grid;grid-template-columns:repeat(3,1fr);width:100%;max-width:540px;margin:6px 0 0}
+.f-m .result{margin:4px 0 10px}
+.f-m .result .f-v{margin-left:4px;white-space:nowrap;display:inline-block}
+@media (max-width:640px){
+  .fc-box{padding:14px}
+  .fc-sug{left:14px;right:14px}
+  .fc-sum{gap:6px}
+  .fc-sc{padding:8px 10px 10px;font-size:.8rem}
+  .fc-sc span{font-size:1.6rem}
+  .fc-bar{grid-template-columns:6.2rem 1fr 2.6rem;gap:8px}
+  .f-m .chips{grid-template-columns:1fr}
+  .f-m .chips button+button{border-left:0;border-top:1px solid var(--ink)}
+}
 #handout{display:none}
 @media print{
   @page{size:A4;margin:14mm 16mm}
@@ -1110,6 +1180,9 @@ const FOOD_SRC = {
  nbt:{t:"Eating well with kidney disease (starfruit, salt substitutes)",o:"North Bristol NHS Trust (UK)",y:"n.d.",u:"https://www.nbt.nhs.uk/our-services/a-z-services/nutrition-dietetics/nutrition-dietetics-kidney-failure-renal/eating-well"},
  misai:{t:"Orthosiphon stamineus (misai kucing): review of phytochemical and pharmacological activities",o:"J Intercult Ethnopharmacol (PMC)",y:"2018",u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6142889"},
  thm:{t:"Adulterated traditional-herbal medicinal products and their safety signals in Malaysia",o:"Drug Healthc Patient Saf",y:"2021",u:"https://www.dovepress.com/front_end/adulterated-traditional-herbal-medicinal-products-and-its-safety-signa-peer-reviewed-fulltext-article-DHPS"},
+ nkfk:{t:"Potassium in Your CKD Diet",o:"National Kidney Foundation (US)",y:"n.d.",u:"https://www.kidney.org/kidney-topics/potassium-your-ckd-diet"},
+ nkfp:{t:"Phosphorus and Your CKD Diet",o:"National Kidney Foundation (US)",y:"2024",u:"https://www.kidney.org/kidney-topics/phosphorus-and-your-ckd-diet"},
+ durian:{t:"Durian induced hyperkalaemia (case report)",o:"Medical Journal of Malaysia",y:"2011",u:"https://e-mjm.org/2011/v66n1/Hyperkalaemia.pdf"},
  mohwarn:{t:"Health Ministry warns against unregistered traditional medicine with harmful substances",o:"The Star",y:"2025",u:"https://www.thestar.com.my/news/nation/2025/12/18/health-ministry-warns-against-unregistered-traditional-medicine-with-harmful-substances"}
 };
 const FR = {}; Object.keys(FOOD_SRC).forEach(k=>{ REFS.push(FOOD_SRC[k]); FR[k]=REFS.length; });
@@ -1250,6 +1323,169 @@ Object.assign(UI.ms,{
  foodBack:"Kembali ke buku panduan", foodToStage:"Kehidupan selepas menderma",
  foodLink:"Makanan dan buah pinggang anda", foodLinkD:"Apa yang patut dimakan mengikut keadaan anda, dan mitos makanan disemak"
 });
+
+/* ---------- Food checker data ----------
+   Flags say what KIND of food it is, never how much is allowed.
+   sev per situation [well, ckd, dialysis, transplant]: 0 not shown, 1 good, 2 watch, 3 avoid. */
+const FLAGS = {
+ good:{sev:[1,1,1,1],tag:{en:"Fits the plate",ms:"Sesuai dengan pinggan"},m:{en:"A good everyday choice for the Healthy Plate.",ms:"Pilihan harian yang baik untuk Pinggan Sihat."},r:["pyr"]},
+ salt:{sev:[2,2,2,2],tag:{en:"Salty",ms:"Masin"},m:[
+   {en:"High in salt. It counts towards the 1-teaspoon daily limit.",ms:"Tinggi garam. Ia dikira dalam had 1 sudu teh sehari."},
+   {en:"High in salt, which raises blood pressure and swelling.",ms:"Tinggi garam, yang menaikkan tekanan darah dan menyebabkan bengkak."},
+   {en:"High in salt, which makes you thirsty between dialysis sessions.",ms:"Tinggi garam, yang membuatkan anda dahaga antara sesi dialisis."},
+   {en:"High in salt. Blood pressure control protects your new kidney.",ms:"Tinggi garam. Kawalan tekanan darah melindungi buah pinggang baharu anda."}],r:["salt","mycoss2"]},
+ sugar:{sev:[2,2,2,2],tag:{en:"Sugary",ms:"Bergula"},m:{en:"Sugary. Having it daily raises the risk of diabetes, the leading cause of kidney failure in Malaysia.",ms:"Bergula. Mengambilnya setiap hari meningkatkan risiko kencing manis, punca utama kegagalan buah pinggang di Malaysia."},r:["mdtr"]},
+ oil:{sev:[2,2,2,2],tag:{en:"Oily",ms:"Berminyak"},m:{en:"Oily or deep-fried. Keep it occasional; the Food Pyramid puts oil at the top, to eat least.",ms:"Berminyak atau digoreng. Ambil sekali-sekala; Piramid Makanan meletakkan minyak di puncak, untuk diambil paling sedikit."},r:["pyr"]},
+ k:{sev:[0,2,3,0],tag:{en:"High potassium",ms:"Tinggi kalium"},m:[null,
+   {en:"High in potassium. Only cut down if your blood tests show you need to.",ms:"Tinggi kalium. Kurangkan hanya jika ujian darah menunjukkan anda perlu."},
+   {en:"High in potassium, which builds up between dialysis sessions. Ask your dietitian how it fits your allowance.",ms:"Tinggi kalium, yang terkumpul antara sesi dialisis. Tanya pakar dietetik bagaimana ia sesuai dengan had anda."},null],r:["nkfk"]},
+ phos:{sev:[0,2,2,0],tag:{en:"Phosphorus",ms:"Fosforus"},m:{en:"High in phosphorus, or has phosphate additives the body absorbs easily.",ms:"Tinggi fosforus, atau mengandungi bahan tambah fosfat yang mudah diserap badan."},r:["nkfp"]},
+ fluid:{sev:[0,0,2,0],tag:{en:"Counts as fluid",ms:"Dikira sebagai cecair"},m:{en:"Counts towards your daily fluid allowance.",ms:"Dikira dalam had cecair harian anda."},r:["hd"]},
+ star:{sev:[3,3,3,3],tag:{en:"Avoid",ms:"Elakkan"},m:[
+   {en:"Can injure even healthy kidneys, especially as juice, in large amounts or on an empty stomach. Best avoided, especially with one kidney.",ms:"Boleh mencederakan buah pinggang yang sihat sekalipun, terutamanya sebagai jus, dalam jumlah banyak atau ketika perut kosong. Lebih baik dielakkan, terutamanya jika anda ada satu buah pinggang."},
+   {en:"Never eat it. Its toxin can cause confusion, seizures and death when kidneys are weak.",ms:"Jangan makan langsung. Toksinnya boleh menyebabkan kekeliruan, sawan dan kematian apabila buah pinggang lemah."},
+   {en:"Never eat it. Its toxin can cause confusion, seizures and death in people on dialysis.",ms:"Jangan makan langsung. Toksinnya boleh menyebabkan kekeliruan, sawan dan kematian pada pesakit dialisis."},
+   {en:"Avoid it. It can injure kidneys, and your transplant is precious.",ms:"Elakkan. Ia boleh mencederakan buah pinggang, dan buah pinggang yang dipindahkan amat berharga."}],r:["star","starnkf"]},
+ bilimbi:{sev:[3,3,3,3],tag:{en:"Avoid",ms:"Elakkan"},m:{en:"High in oxalate. A case of acute kidney injury after drinking it has been reported in Malaysia.",ms:"Tinggi oksalat. Satu kes kecederaan buah pinggang akut selepas meminumnya telah dilaporkan di Malaysia."},r:["bilimbi"]},
+ tac:{sev:[0,0,0,3],tag:{en:"Medicine clash",ms:"Bertembung dengan ubat"},m:{en:"Raises tacrolimus levels, which can harm the new kidney. Avoid unless your transplant team says otherwise.",ms:"Menaikkan paras tacrolimus, yang boleh memudaratkan buah pinggang baharu. Elakkan kecuali pasukan transplan berkata sebaliknya."},r:["tac"]},
+ raw:{sev:[0,0,0,3],tag:{en:"Food safety",ms:"Keselamatan makanan"},m:{en:"Raw or undercooked. Food poisoning is more dangerous on anti-rejection medicines.",ms:"Mentah atau tidak cukup masak. Keracunan makanan lebih berbahaya apabila mengambil ubat anti-penolakan."},r:["fs","tx"]},
+ prot:{sev:[2,2,2,2],tag:{en:"Supplement",ms:"Suplemen"},m:[
+   {en:"Donor programmes advise against protein supplements. Normal meals give enough.",ms:"Program penderma menasihatkan supaya tidak mengambil suplemen protein. Hidangan biasa sudah mencukupi."},
+   {en:"Don't add protein supplements unless your kidney team recommends them.",ms:"Jangan tambah suplemen protein kecuali disyorkan oleh pasukan rawatan buah pinggang."},
+   {en:"You may need more protein on dialysis, but use only supplements your dietitian recommends.",ms:"Anda mungkin memerlukan lebih protein semasa dialisis, tetapi guna hanya suplemen yang disyorkan pakar dietetik."},
+   {en:"Check with your transplant team before taking any supplement.",ms:"Semak dengan pasukan transplan sebelum mengambil sebarang suplemen."}],r:["nkr","hd"]},
+ herbal:{sev:[2,2,2,3],tag:{en:"Herbal",ms:"Herba"},m:[
+   {en:"No good evidence it helps kidneys. Unregistered products may hide steroids or painkillers. Check NPRA registration and tell your doctor.",ms:"Tiada bukti kukuh ia membantu buah pinggang. Produk tidak berdaftar mungkin mengandungi steroid atau ubat tahan sakit tersembunyi. Semak pendaftaran NPRA dan beritahu doktor."},
+   {en:"Ask your kidney team first. Unregistered products may hide steroids or painkillers.",ms:"Tanya pasukan rawatan dahulu. Produk tidak berdaftar mungkin mengandungi steroid atau ubat tahan sakit tersembunyi."},
+   {en:"Ask your dialysis team first. Herbal products can be a hidden source of potassium.",ms:"Tanya pasukan dialisis dahulu. Produk herba boleh menjadi sumber kalium tersembunyi."},
+   {en:"Avoid unless your transplant team agrees. Some herbs change the level of your anti-rejection medicine.",ms:"Elakkan kecuali dipersetujui pasukan transplan. Sesetengah herba mengubah paras ubat anti-penolakan anda."}],r:["thm","tac"]}
+};
+
+/* g: plate groups (c grains, p protein, v veg & fruit). k: extra search words. sw: swap idea. */
+const FOOD_DB = [
+ // Drinks
+ {id:"water",n:{en:"Plain water",ms:"Air kosong"},k:"air mineral",g:[],f:["good","fluid"]},
+ {id:"tehtarik",n:{en:"Teh tarik",ms:"Teh tarik"},k:"tea susu",g:[],f:["sugar","fluid"],sw:{en:"Teh O kosong, or ask for kurang manis",ms:"Teh O kosong, atau minta kurang manis"}},
+ {id:"kopi",n:{en:"Kopi (sweetened)",ms:"Kopi manis"},k:"coffee kopi o kopi susu nescafe",g:[],f:["sugar","fluid"],sw:{en:"Kopi O kosong or kurang manis",ms:"Kopi O kosong atau kurang manis"}},
+ {id:"threein1",n:{en:"3-in-1 coffee or tea",ms:"Kopi atau teh 3-dalam-1"},k:"3 in 1 three in one sachet instant",g:[],f:["sugar","phos","fluid"],sw:{en:"Black coffee or tea with a little milk",ms:"Kopi atau teh O dengan sedikit susu"}},
+ {id:"milo",n:{en:"Milo or chocolate malt",ms:"Milo atau minuman coklat"},k:"chocolate drink horlicks ovaltine",g:[],f:["sugar","k","phos","fluid"],sw:{en:"A smaller cup with less powder and no condensed milk",ms:"Cawan lebih kecil, kurang serbuk dan tanpa susu pekat"}},
+ {id:"sirap",n:{en:"Sirap, bandung or syrup drinks",ms:"Air sirap atau bandung"},k:"rose syrup cordial",g:[],f:["sugar","fluid"],sw:{en:"Plain water with lime",ms:"Air kosong dengan limau"}},
+ {id:"cola",n:{en:"Cola or soft drink",ms:"Minuman bergas atau kola"},k:"coke pepsi soda fizzy carbonated",g:[],f:["sugar","phos","fluid"],sw:{en:"Plain or sparkling water",ms:"Air kosong atau air berkarbonat tanpa gula"}},
+ {id:"tebu",n:{en:"Sugarcane juice",ms:"Air tebu"},k:"sugar cane",g:[],f:["sugar","fluid"]},
+ {id:"coconut",n:{en:"Coconut water",ms:"Air kelapa"},k:"kelapa muda young coconut",g:[],f:["k","fluid"]},
+ {id:"oj",n:{en:"Orange juice",ms:"Jus oren"},k:"juice jus fruit juice",g:[],f:["k","sugar","fluid"],sw:{en:"A whole piece of a lower-potassium fruit, such as an apple",ms:"Sebiji buah rendah kalium seperti epal"}},
+ {id:"milk",n:{en:"Milk",ms:"Susu"},k:"fresh milk susu segar dairy",g:["p"],f:["k","phos","fluid"]},
+ {id:"misai",n:{en:"Misai kucing tea",ms:"Teh misai kucing"},k:"java tea herbal tea cat whiskers",g:[],f:["herbal","fluid"]},
+ {id:"protein",n:{en:"Protein shake",ms:"Minuman protein"},k:"whey protein powder shake gym",g:[],f:["prot"]},
+ {id:"jamu",n:{en:"Jamu or herbal remedy",ms:"Jamu atau ubat herba"},k:"herba traditional medicine ubat tradisional detox",g:[],f:["herbal"]},
+ // Meals
+ {id:"nasilemak",n:{en:"Nasi lemak",ms:"Nasi lemak"},k:"coconut rice sambal",g:["c","p"],f:["salt","oil"],sw:{en:"Less sambal, add cucumber or ulam, choose an egg over fried chicken",ms:"Kurangkan sambal, tambah timun atau ulam, pilih telur berbanding ayam goreng"}},
+ {id:"roticanai",n:{en:"Roti canai",ms:"Roti canai"},k:"roti kosong roti telur prata",g:["c"],f:["oil"],sw:{en:"Thosai or capati, with dhal on the side",ms:"Tosai atau capati, dengan dal di tepi"}},
+ {id:"thosai",n:{en:"Thosai or capati",ms:"Tosai atau capati"},k:"dosa chapati",g:["c"],f:[]},
+ {id:"meegoreng",n:{en:"Mee goreng",ms:"Mi goreng"},k:"mee goreng mamak fried noodles bihun goreng",g:["c"],f:["salt","oil"],sw:{en:"Ask for less kicap and add extra vegetables",ms:"Minta kurang kicap dan tambah sayur"}},
+ {id:"nasigoreng",n:{en:"Nasi goreng",ms:"Nasi goreng"},k:"fried rice nasi goreng kampung",g:["c"],f:["salt","oil"],sw:{en:"Plain rice with a vegetable dish and grilled fish",ms:"Nasi putih dengan sayur dan ikan bakar"}},
+ {id:"ckt",n:{en:"Char kuey teow",ms:"Kuey teow goreng"},k:"char koay teow fried kuey teow",g:["c"],f:["salt","oil"]},
+ {id:"instant",n:{en:"Instant noodles",ms:"Mi segera"},k:"maggi mee segera cup noodles ramen",g:["c"],f:["salt"],sw:{en:"Use half the seasoning sachet and add an egg and greens",ms:"Guna separuh paket perencah dan tambah telur serta sayur"}},
+ {id:"currymee",n:{en:"Curry mee or curry laksa",ms:"Mi kari atau laksa kari"},k:"curry noodles laksa lemak",g:["c"],f:["salt","oil","fluid"],sw:{en:"Leave most of the kuah",ms:"Tinggalkan sebahagian besar kuah"}},
+ {id:"laksa",n:{en:"Asam laksa",ms:"Laksa"},k:"penang laksa laksa johor",g:["c"],f:["salt","fluid"],sw:{en:"Leave some of the kuah",ms:"Tinggalkan sebahagian kuah"}},
+ {id:"kolok",n:{en:"Kolok mee or kampua",ms:"Mi kolok atau kampua"},k:"kolo mee kampua sarawak",g:["c"],f:["salt"]},
+ {id:"chickenrice",n:{en:"Chicken rice",ms:"Nasi ayam"},k:"hainanese",g:["c","p"],f:["salt"],sw:{en:"Ask for less sauce and add a vegetable side",ms:"Minta kurang sos dan tambah sayur"}},
+ {id:"nasicampur",n:{en:"Nasi campur (rice, vegetables, fish or chicken)",ms:"Nasi campur (nasi, sayur, ikan atau ayam)"},k:"economy rice nasi kandar mixed rice",g:["c","p","v"],f:["good"],sw:{en:"Fill half the plate with vegetables, and go easy on the kuah",ms:"Isi separuh pinggan dengan sayur, dan kurangkan kuah"}},
+ {id:"rice",n:{en:"White rice",ms:"Nasi putih"},k:"nasi plain rice",g:["c"],f:[]},
+ {id:"brownrice",n:{en:"Brown rice or oats",ms:"Beras perang atau oat"},k:"oatmeal wholegrain whole grain",g:["c"],f:["good"]},
+ {id:"bread",n:{en:"Bread",ms:"Roti"},k:"white bread wholemeal roti putih toast",g:["c"],f:["salt"]},
+ {id:"rotikaya",n:{en:"Roti bakar with kaya",ms:"Roti bakar kaya"},k:"kaya toast",g:["c"],f:["sugar"]},
+ {id:"bkt",n:{en:"Bak kut teh",ms:"Bak kut teh"},k:"herbal soup",g:["p"],f:["salt","fluid"]},
+ {id:"soup",n:{en:"Sup ayam or sup tulang",ms:"Sup ayam atau sup tulang"},k:"soup sup",g:["p"],f:["salt","fluid"]},
+ {id:"tomyam",n:{en:"Tom yam",ms:"Tom yam"},k:"tomyum",g:["p"],f:["salt","fluid"]},
+ {id:"rendang",n:{en:"Rendang",ms:"Rendang"},k:"beef rendang daging",g:["p"],f:["oil"]},
+ {id:"burger",n:{en:"Burger or fast food",ms:"Burger atau makanan segera"},k:"fast food fries mcd kfc",g:["c","p"],f:["salt","oil","phos"]},
+ // Protein
+ {id:"fish",n:{en:"Grilled or steamed fish",ms:"Ikan bakar atau kukus"},k:"ikan fish",g:["p"],f:["good"]},
+ {id:"friedchicken",n:{en:"Fried chicken",ms:"Ayam goreng"},k:"chicken ayam",g:["p"],f:["oil"],sw:{en:"Grilled or curry chicken without the skin",ms:"Ayam panggang atau kari tanpa kulit"}},
+ {id:"egg",n:{en:"Boiled egg",ms:"Telur rebus"},k:"telur egg hard boiled",g:["p"],f:["good"]},
+ {id:"halfegg",n:{en:"Half-boiled egg",ms:"Telur separuh masak"},k:"soft boiled telur setengah masak",g:["p"],f:["raw"],sw:{en:"Eggs cooked until firm",ms:"Telur yang dimasak hingga pejal"}},
+ {id:"omelette",n:{en:"Telur dadar or omelette",ms:"Telur dadar"},k:"omelet fried egg telur mata",g:["p"],f:["salt"]},
+ {id:"tofu",n:{en:"Tauhu or tempe",ms:"Tauhu atau tempe"},k:"tofu tempeh",g:["p"],f:["good"]},
+ {id:"dhal",n:{en:"Dhal, beans or lentils",ms:"Dal atau kekacang"},k:"dal kacang beans lentils",g:["p"],f:["k"]},
+ {id:"nuggets",n:{en:"Sausage, nuggets or ham",ms:"Sosej, nuget atau ham"},k:"sausages processed meat luncheon hotdog",g:["p"],f:["salt","phos"],sw:{en:"Fresh chicken, fish or egg",ms:"Ayam segar, ikan atau telur"}},
+ {id:"saltfish",n:{en:"Ikan masin",ms:"Ikan masin"},k:"salted fish ikan kering",g:["p"],f:["salt"]},
+ {id:"sushi",n:{en:"Sushi or sashimi (raw fish)",ms:"Sushi atau sashimi (ikan mentah)"},k:"raw fish",g:["p"],f:["raw"],sw:{en:"Cooked sushi, such as tamago or cooked prawn",ms:"Sushi yang dimasak, seperti tamago atau udang masak"}},
+ {id:"cockles",n:{en:"Kerang or raw shellfish",ms:"Kerang atau kerang-kerangan"},k:"cockles oysters shellfish",g:["p"],f:["raw"]},
+ {id:"cheese",n:{en:"Cheese",ms:"Keju"},k:"processed cheese slice",g:["p"],f:["salt","phos"]},
+ // Condiments
+ {id:"kicap",n:{en:"Kicap (soy sauce)",ms:"Kicap"},k:"soy sauce soya sauce",g:[],f:["salt"],sw:{en:"Use half, or lime, garlic, chilli and herbs for flavour",ms:"Guna separuh, atau limau, bawang putih, cili dan herba untuk rasa"}},
+ {id:"oyster",n:{en:"Sos tiram (oyster sauce)",ms:"Sos tiram"},k:"oyster sauce",g:[],f:["salt"]},
+ {id:"budu",n:{en:"Budu or cencaluk",ms:"Budu atau cencaluk"},k:"fermented anchovy shrimp",g:[],f:["salt"]},
+ {id:"belacan",n:{en:"Sambal belacan",ms:"Sambal belacan"},k:"shrimp paste sambal",g:[],f:["salt"]},
+ {id:"lowsalt",n:{en:"Low-sodium salt substitute",ms:"Garam rendah natrium"},k:"salt substitute lite salt garam kurang natrium",g:[],f:["k"],sw:{en:"Herbs, spices, lime and garlic",ms:"Herba, rempah, limau dan bawang putih"}},
+ // Vegetables & fruit
+ {id:"greens",n:{en:"Green vegetables",ms:"Sayur hijau"},k:"sayur kangkung sawi kailan cabbage kubis vegetables",g:["v"],f:["good"]},
+ {id:"ulam",n:{en:"Ulam or salad",ms:"Ulam atau salad"},k:"cucumber timun salad",g:["v"],f:["good"]},
+ {id:"spinach",n:{en:"Bayam (spinach)",ms:"Bayam"},k:"spinach",g:["v"],f:["good","k"]},
+ {id:"potato",n:{en:"Potato or sweet potato",ms:"Kentang atau ubi keledek"},k:"kentang keledek ubi",g:["c"],f:["k"]},
+ {id:"tomato",n:{en:"Tomato",ms:"Tomato"},k:"tomato sauce sos tomato",g:["v"],f:["k"]},
+ {id:"banana",n:{en:"Banana",ms:"Pisang"},k:"pisang",g:["v"],f:["good","k"]},
+ {id:"durian",n:{en:"Durian",ms:"Durian"},k:"",g:["v"],f:["k","sugar"],r:["durian"]},
+ {id:"mango",n:{en:"Mango or papaya",ms:"Mangga atau betik"},k:"mangga betik papaya",g:["v"],f:["good","k"]},
+ {id:"orange",n:{en:"Orange",ms:"Oren"},k:"limau manis oren",g:["v"],f:["good","k"]},
+ {id:"apple",n:{en:"Apple, pear or grapes",ms:"Epal, pear atau anggur"},k:"epal pear anggur grapes",g:["v"],f:["good"]},
+ {id:"watermelon",n:{en:"Watermelon or pineapple",ms:"Tembikai atau nanas"},k:"tembikai nanas pineapple",g:["v"],f:["good","fluid"]},
+ {id:"dates",n:{en:"Kurma (dates)",ms:"Kurma"},k:"dates",g:["v"],f:["k","sugar"]},
+ {id:"avocado",n:{en:"Avocado",ms:"Avokado"},k:"",g:["v"],f:["k"]},
+ {id:"starfruit",n:{en:"Star fruit",ms:"Belimbing besi"},k:"belimbing manis carambola starfruit",g:["v"],f:["star"]},
+ {id:"bilimbi",n:{en:"Belimbing buluh (bilimbi)",ms:"Belimbing buluh"},k:"bilimbi belimbing assam",g:["v"],f:["bilimbi"]},
+ {id:"pomelo",n:{en:"Pomelo",ms:"Limau bali"},k:"limau bali",g:["v"],f:["tac"],sw:{en:"Apple, pear or grapes",ms:"Epal, pear atau anggur"}},
+ {id:"grapefruit",n:{en:"Grapefruit",ms:"Limau gedang"},k:"limau gedang",g:["v"],f:["tac"]},
+ // Snacks
+ {id:"kuih",n:{en:"Kuih",ms:"Kuih"},k:"kuih muih cake kek",g:[],f:["sugar"]},
+ {id:"keropok",n:{en:"Keropok or chips",ms:"Keropok atau kerepek"},k:"crisps chips kerepek",g:[],f:["salt","oil"]},
+ {id:"chocolate",n:{en:"Chocolate",ms:"Coklat"},k:"coklat",g:[],f:["sugar","k"]},
+ {id:"nuts",n:{en:"Nuts",ms:"Kacang"},k:"kacang tanah peanuts almonds",g:["p"],f:["k","phos"]},
+ {id:"icecream",n:{en:"Ice cream",ms:"Aiskrim"},k:"ais krim",g:[],f:["sugar","fluid"]}
+];
+const FOOD_QUICK = ["nasilemak","roticanai","tehtarik","nasicampur","meegoreng","kicap","greens","fish"];
+const FOOD_SAMPLE = ["roticanai","tehtarik","nasilemak","friedchicken","kicap","instant","durian","coconut","greens"];
+
+Object.assign(UI.en,{
+ fcH:"What did you eat today?",
+ fcIntro:"Type the foods and drinks you had, or tap a quick add. You'll see what each one means for your situation and how balanced your plate is.",
+ fcPh:"e.g. nasi lemak, teh tarik", fcAdd:"Add", fcQuick:"Quick add", fcSample:"Try a sample day", fcClear:"Clear list",
+ fcEmpty:"Your list is empty. Add a few foods to see your results.",
+ fcFor:"Results for", fcChange:"change above",
+ fcSum:["To avoid","To watch","Good choices"],
+ fcPlate:"Plate balance", fcPlateNote:"Malaysian Healthy Plate: quarter grains, quarter protein, half vegetables and fruit. The black mark on each bar is the target. Counted by item, not portion size; foods to avoid are left out.",
+ fcG:{c:"Grains",p:"Protein",v:"Veg & fruit"},
+ fcPlateMsg:{none:"Nothing here counts towards the plate yet. Drinks, sauces and snacks don't fill it.",noveg:"No vegetables or fruit yet. Aim to make them half of each meal.",lowveg:"Fewer vegetables and fruit than grains and protein. Try to make them half the plate.",ok:"Good balance: vegetables and fruit hold their own."},
+ fcEach:"Food by food", fcSwap:"Try instead", fcNone:"No concerns for your situation.",
+ fcUnknown:"Not in our list yet", fcUnknownNote:"Ask your dietitian about these, or try another name.",
+ fcRemove:"Remove", fcNoMatch:"No match. Press Add to keep it anyway.",
+ fcNote:"This checks the kind of food, not how much. It's a general guide, not a meal plan. Your list stays on this device only.",
+ fgH:"Healthy or not? Guess first", fgIntro:"Pick your answer for each belief, then see what the evidence says.",
+ fgScore:(r,a,t)=>`${r} right out of ${a} answered · ${t} in total`, fgReset:"Start again", fgRight:"You got it.", fgWrong:"Not quite.", fgAns:"Answer"
+});
+Object.assign(UI.ms,{
+ fcH:"Apa yang anda makan hari ini?",
+ fcIntro:"Taip makanan dan minuman yang anda ambil, atau tekan tambah pantas. Anda akan lihat maksud setiap satu untuk keadaan anda dan seimbang atau tidak pinggan anda.",
+ fcPh:"cth. nasi lemak, teh tarik", fcAdd:"Tambah", fcQuick:"Tambah pantas", fcSample:"Cuba contoh sehari", fcClear:"Kosongkan senarai",
+ fcEmpty:"Senarai anda kosong. Tambah beberapa makanan untuk melihat keputusan.",
+ fcFor:"Keputusan untuk", fcChange:"tukar di atas",
+ fcSum:["Elakkan","Berhati-hati","Pilihan baik"],
+ fcPlate:"Keseimbangan pinggan", fcPlateNote:"Pinggan Sihat Malaysia: suku bijirin, suku protein, separuh sayur dan buah. Tanda hitam pada setiap bar ialah sasaran. Dikira mengikut item, bukan saiz hidangan; makanan yang perlu dielakkan tidak dikira.",
+ fcG:{c:"Bijirin",p:"Protein",v:"Sayur & buah"},
+ fcPlateMsg:{none:"Belum ada yang dikira dalam pinggan. Minuman, sos dan snek tidak mengisinya.",noveg:"Belum ada sayur atau buah. Cuba jadikannya separuh daripada setiap hidangan.",lowveg:"Sayur dan buah kurang berbanding bijirin dan protein. Cuba jadikannya separuh pinggan.",ok:"Seimbang: sayur dan buah cukup banyak."},
+ fcEach:"Setiap makanan", fcSwap:"Cuba gantikan dengan", fcNone:"Tiada kebimbangan untuk keadaan anda.",
+ fcUnknown:"Belum ada dalam senarai kami", fcUnknownNote:"Tanya pakar dietetik tentang makanan ini, atau cuba nama lain.",
+ fcRemove:"Buang", fcNoMatch:"Tiada padanan. Tekan Tambah untuk menyimpannya juga.",
+ fcNote:"Ini menyemak jenis makanan, bukan jumlahnya. Ia panduan umum, bukan pelan pemakanan. Senarai anda disimpan dalam peranti ini sahaja.",
+ fgH:"Sihat atau tidak? Teka dahulu", fgIntro:"Pilih jawapan anda untuk setiap kepercayaan, kemudian lihat apa kata bukti.",
+ fgScore:(r,a,t)=>`${r} betul daripada ${a} dijawab · ${t} kesemuanya`, fgReset:"Mula semula", fgRight:"Betul.", fgWrong:"Belum tepat.", fgAns:"Jawapan"
+});
+[
+ ["Food checker: bananas, oranges, mango, papaya, dates, potatoes, tomatoes, spinach, avocado, beans/lentils, nuts, chocolate, milk and coconut water are flagged as high in potassium (shown only for CKD and dialysis).",["nkfk"]],
+ ["Food checker: processed meats, cola, processed cheese, fast food, 3-in-1 drinks, milk and nuts are flagged for phosphorus or phosphate additives (CKD and dialysis only).",["nkfp"]],
+ ["Durian is high in potassium and has caused life-threatening hyperkalaemia in a Malaysian dialysis patient.",["durian"]]
+].forEach(([t,r])=>CLAIMS.push(["f",t,r.map(k=>FR[k])]));
 /* ---------- State ---------- */
 const store = {
  get(k,d){ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
@@ -1604,6 +1840,7 @@ function renderMyths(){
 }
 
 /* ---------- Food and your kidneys ---------- */
+let fcList = store.get("ld_fc",[]), fGuess = store.get("ld_fg",{});
 const fRef = keys => keys.map(k=>{ const n=FR[k], r=REFS[n-1]; return `<a href="${r.u}" target="_blank" rel="noopener">[${n}] ${esc(r.o)}${r.y!=="n.d."?", "+r.y:""}</a>`; }).join("");
 function foodPanel(){
  const s=FOOD_SIT[foodSit];
@@ -1611,8 +1848,64 @@ function foodPanel(){
   <ol class="f-pts">${s.pts.map(p=>`<li><h4>${L(p.h)}</h4><p>${L(p.t)}</p><p class="f-src">${fRef(p.r)}</p></li>`).join("")}</ol>
   <div class="f-ask"><h4>${U("foodAsk")}</h4><ul>${s.ask.map(q=>`<li>${L(q)}</li>`).join("")}</ul></div>`;
 }
+/* food checker */
+const fNorm = t => (t||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9 ]+/g," ").replace(/\s+/g," ").trim();
+const FDB = Object.fromEntries(FOOD_DB.map(f=>[f.id,f]));
+FOOD_DB.forEach(f=>{ f._k=fNorm([f.n.en,f.n.ms,f.k].join(" ")); f._n=[fNorm(f.n.en),fNorm(f.n.ms)]; });
+function fMatch(q){
+ q=fNorm(q); if(!q) return [];
+ return FOOD_DB.map(f=>{ let sc=0;
+   if(f._n.includes(q)) sc=4; else if(f._n.some(n=>n.startsWith(q))) sc=3; else if((" "+f._k).includes(" "+q)) sc=2; else if(q.length>2&&f._k.includes(q)) sc=1;
+   return {f,sc}; }).filter(x=>x.sc).sort((a,b)=>b.sc-a.sc).map(x=>x.f);
+}
+const fSev = f => Math.max(0,...f.f.map(k=>FLAGS[k].sev[foodSit]));
+const fMsg = k => { const m=FLAGS[k].m; return L(Array.isArray(m)?m[foodSit]:m); };
+function fcChips(){
+ return fcList.map((it,i)=>{ const f=it.id&&FDB[it.id]; const nm=f?L(f.n):esc(it.u);
+  return `<li class="${f?"":"unk"}"><span>${nm}</span><button data-rm="${i}" aria-label="${U("fcRemove")}: ${f?esc(L(f.n)):esc(it.u)}">${ICO.cross}</button></li>`; }).join("");
+}
+function fcResults(){
+ if(!fcList.length) return `<p class="fc-empty">${U("fcEmpty")}</p>`;
+ const known=[], unk=[], seen=new Set();
+ fcList.forEach(it=>{ if(it.id&&FDB[it.id]){ if(!seen.has(it.id)){seen.add(it.id);known.push(FDB[it.id]);} } else unk.push(it.u); });
+ const sv=known.map(f=>({f,s:fSev(f)})), cnt=[3,2,1].map(n=>sv.filter(x=>x.s===n).length);
+ const g={c:0,p:0,v:0}; known.filter(f=>fSev(f)<3).forEach(f=>f.g.forEach(x=>g[x]++));
+ const tot=g.c+g.p+g.v, pm=!tot?"none":!g.v?"noveg":g.v<Math.max(g.c,g.p)?"lowveg":"ok";
+ const target={c:25,p:25,v:50};
+ const bars=["c","p","v"].map(x=>{ const pc=tot?Math.round(g[x]/tot*100):0;
+  return `<div class="fc-bar"><span class="fc-bl">${U("fcG")[x]}</span><span class="fc-track"><span class="fc-fill fc-${x}" style="width:${pc}%"></span><span class="fc-tgt" style="left:${target[x]}%" title="${target[x]}%"></span></span><span class="fc-pc num-t">${pc}%</span></div>`; }).join("");
+ const order=sv.sort((a,b)=>b.s-a.s);
+ const cls=["n","good","watch","avoid"];
+ const items=order.map(({f,s})=>{ const fl=f.f.filter(k=>FLAGS[k].sev[foodSit]>=1).sort((a,b)=>FLAGS[b].sev[foodSit]-FLAGS[a].sev[foodSit]);
+  const shown=fl.filter(k=>FLAGS[k].sev[foodSit]>=2||fl.every(x=>FLAGS[x].sev[foodSit]<2));
+  const refs=[...new Set([...shown.flatMap(k=>FLAGS[k].r),...(f.r||[])])];
+  return `<li class="fc-it s-${cls[s]}"><div class="fc-ih"><b>${L(f.n)}</b><span class="fc-tags">${shown.map(k=>`<span class="fc-tag t-${cls[FLAGS[k].sev[foodSit]]}">${L(FLAGS[k].tag)}</span>`).join("")}</span></div>
+   ${shown.length?`<ul class="fc-msgs">${shown.map(k=>`<li>${fMsg(k)}</li>`).join("")}</ul>`:`<p class="fc-none">${U("fcNone")}</p>`}
+   ${f.sw&&s>=2?`<p class="fc-sw"><b>${U("fcSwap")}:</b> ${L(f.sw)}</p>`:""}
+   ${refs.length?`<p class="f-src">${fRef(refs)}</p>`:""}</li>`; }).join("");
+ return `<p class="fc-for">${U("fcFor")}: <b>${L(FOOD_SIT[foodSit].label)}</b> <span class="small">(${U("fcChange")})</span></p>
+  <div class="fc-sum">${cnt.map((n,i)=>`<div class="fc-sc fc-sc${i}"><span class="num-t">${n}</span>${U("fcSum")[i]}</div>`).join("")}</div>
+  <h4>${U("fcPlate")}</h4><p class="small fc-pn">${U("fcPlateNote")}</p><div class="fc-plate">${bars}</div><p class="fc-pm">${U("fcPlateMsg")[pm]}</p>
+  ${known.length?`<h4>${U("fcEach")}</h4><ul class="fc-items">${items}</ul>`:""}
+  ${unk.length?`<div class="fc-unk"><h4>${U("fcUnknown")}</h4><p>${unk.map(esc).join(", ")}</p><p class="small">${U("fcUnknownNote")}</p></div>`:""}`;
+}
+function fcRefresh(){ store.set("ld_fc",fcList); $("#fcList").innerHTML=fcChips(); $("#fcRes").innerHTML=fcResults(); bindFcChips(); }
+function bindFcChips(){ document.querySelectorAll("#fcList [data-rm]").forEach(b=>b.onclick=()=>{ fcList.splice(+b.dataset.rm,1); fcRefresh(); $("#fcIn").focus(); }); }
+function fcAddText(txt){
+ txt.split(/[,;\n]+/).map(t=>t.trim()).filter(Boolean).forEach(t=>{ const m=fMatch(t)[0]; fcList.push(m&&fNorm(t).length>1?{id:m.id}:{u:t.slice(0,60)}); });
+ fcRefresh();
+}
+/* guess game */
+function fgScore(){ const a=Object.keys(fGuess), r=a.filter(i=>fGuess[i]===FOOD_MYTHS[i].v).length; return U("fgScore")(r,a.length,FOOD_MYTHS.length); }
+function fgItem(m,i){
+ const has=i in fGuess, ok=has&&fGuess[i]===m.v;
+ return `<li class="f-m v${m.v}" data-fm="${i}"><p class="f-claim">${L(m.s)}</p>
+  ${has?`<div class="result ${ok?"good":"bad"}">${ok?ICO.check:ICO.cross}<div><b>${ok?U("fgRight"):U("fgWrong")}</b> ${U("fgAns")}: <span class="f-v">${U("foodV")[m.v]}</span></div></div>
+   <p class="f-meta"><span class="f-for">${U("foodFor")}: ${L(m.w)}</span></p><p>${L(m.a)}</p><p class="f-src">${fRef(m.r)}</p>`
+  :`<div class="chips" role="group" aria-label="${esc(L(m.s))}">${U("foodV").map((v,j)=>`<button data-g="${j}">${v}</button>`).join("")}</div>`}</li>`;
+}
 function renderFood(){
- const all=[...new Set([...FOOD_SIT.flatMap(s=>s.pts.flatMap(p=>p.r)),...FOOD_MYTHS.flatMap(m=>m.r)])].map(k=>FR[k]).sort((a,b)=>a-b);
+ const all=[...new Set([...FOOD_SIT.flatMap(s=>s.pts.flatMap(p=>p.r)),...FOOD_MYTHS.flatMap(m=>m.r),...Object.values(FLAGS).flatMap(f=>f.r),...FOOD_DB.flatMap(f=>f.r||[])])].map(k=>FR[k]).sort((a,b)=>a-b);
  $("#view").innerHTML=`<div class="page"><article class="check food">
   <header class="chap-h" style="grid-template-columns:1fr"><p class="f-draft">${U("foodDraft")}</p><h2>${U("foodTitle")}</h2></header>
   <p class="lead-s">${U("foodIntro")}</p>
@@ -1621,10 +1914,20 @@ function renderFood(){
    <div class="f-panel" id="fPanel" role="tabpanel" aria-labelledby="ft-${foodSit}">${foodPanel()}</div>
    <p class="small f-nonum">${U("foodNoNum")}</p>
   </section>
-  <section class="f-myths" aria-labelledby="fMythH"><h3 id="fMythH">${U("foodMythH")}</h3><p>${U("foodMythIntro")}</p>
-   <ol class="f-list">${FOOD_MYTHS.map(m=>`<li class="f-m v${m.v}"><p class="f-claim">${L(m.s)}</p>
-    <p class="f-meta"><span class="f-v">${U("foodV")[m.v]}</span><span class="f-for">${U("foodFor")}: ${L(m.w)}</span></p>
-    <p>${L(m.a)}</p><p class="f-src">${fRef(m.r)}</p></li>`).join("")}</ol>
+  <section class="f-chk" aria-labelledby="fcH"><h3 id="fcH">${U("fcH")}</h3><p>${U("fcIntro")}</p>
+   <div class="fc-box">
+    <div class="fc-in"><label class="sr" for="fcIn">${U("fcH")}</label><input id="fcIn" type="text" autocomplete="off" placeholder="${U("fcPh")}" role="combobox" aria-expanded="false" aria-controls="fcSug" aria-autocomplete="list"><button class="btn" id="fcAdd">${U("fcAdd")}</button></div>
+    <ul class="fc-sug" id="fcSug" role="listbox" hidden></ul>
+    <div class="fc-quick"><span class="small">${U("fcQuick")}:</span>${FOOD_QUICK.map(id=>`<button data-q="${id}">+ ${L(FDB[id].n).replace(/\s*\(.*\)/,"")}</button>`).join("")}</div>
+    <ul class="fc-chips" id="fcList" aria-live="polite">${fcChips()}</ul>
+    <div class="fc-act"><button class="btn quiet" id="fcSample">${U("fcSample")}</button><button class="btn quiet" id="fcClear">${U("fcClear")}</button></div>
+   </div>
+   <div class="fc-res" id="fcRes" aria-live="polite">${fcResults()}</div>
+   <p class="small fc-note">${U("fcNote")}</p>
+  </section>
+  <section class="f-myths" aria-labelledby="fMythH"><h3 id="fMythH">${U("fgH")}</h3><p>${U("fgIntro")}</p>
+   <p class="fg-score"><span id="fgScore" class="num-t" aria-live="polite">${fgScore()}</span> <button class="btn quiet" id="fgReset">${U("fgReset")}</button></p>
+   <ol class="f-list">${FOOD_MYTHS.map(fgItem).join("")}</ol>
   </section>
   <section class="f-refs refs"><h3>${U("foodSrc")}</h3><ol>${all.map(n=>`<li><a href="${REFS[n-1].u}" target="_blank" rel="noopener">[${n}] ${esc(REFS[n-1].t)}. ${esc(REFS[n-1].o)}${REFS[n-1].y!=="n.d."?", "+REFS[n-1].y:""}</a></li>`).join("")}</ol></section>
   <div class="pager"><button class="btn ghost" id="fBack">${ICO.left} ${U("foodBack")}</button><button class="btn" id="fStage"><span class="next-l"><small>${U("stage")} 10</small>${U("foodToStage")}</span> ${ICO.right}</button></div>
@@ -1632,9 +1935,36 @@ function renderFood(){
  const tabs=[...document.querySelectorAll(".f-tabs button")];
  const pick=(i,focus)=>{ foodSit=i; store.set("ld_food",i);
   tabs.forEach((b,j)=>{const on=j===i; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1;});
-  const p=$("#fPanel"); p.innerHTML=foodPanel(); p.setAttribute("aria-labelledby","ft-"+i); if(focus) tabs[i].focus(); };
+  const p=$("#fPanel"); p.innerHTML=foodPanel(); p.setAttribute("aria-labelledby","ft-"+i); $("#fcRes").innerHTML=fcResults(); if(focus) tabs[i].focus(); };
  tabs.forEach((b,i)=>{ b.onclick=()=>pick(i);
   b.onkeydown=e=>{ const k=e.key; if(k==="ArrowRight"||k==="ArrowDown"){e.preventDefault();pick((i+1)%tabs.length,true);} else if(k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();pick((i+tabs.length-1)%tabs.length,true);} }; });
+ // checker
+ const inp=$("#fcIn"), sug=$("#fcSug"); let sel=-1, cand=[];
+ const hide=()=>{ sug.hidden=true; inp.setAttribute("aria-expanded","false"); sel=-1; };
+ const show=()=>{ const q=inp.value.split(/[,;]/).pop(); cand=fMatch(q).slice(0,6);
+  if(!fNorm(q)){ hide(); return; }
+  sug.innerHTML=cand.length?cand.map((f,i)=>`<li role="option" id="fs-${i}" data-id="${f.id}" aria-selected="${i===sel}" class="${i===sel?"on":""}">${L(f.n)}${lang==="ms"&&f.n.en!==f.n.ms?` <span class="small">${esc(f.n.en)}</span>`:lang==="en"&&f.n.en!==f.n.ms?` <span class="small">${esc(f.n.ms)}</span>`:""}</li>`).join(""):`<li class="fc-nomatch">${U("fcNoMatch")}</li>`;
+  sug.hidden=false; inp.setAttribute("aria-expanded","true"); inp.setAttribute("aria-activedescendant",sel>=0?"fs-"+sel:"");
+  sug.querySelectorAll("[data-id]").forEach(li=>li.onmousedown=e=>{ e.preventDefault(); choose(li.dataset.id); }); };
+ const choose=id=>{ const parts=inp.value.split(/[,;]/); parts.pop(); parts.filter(t=>t.trim()).forEach(t=>fcAddText(t)); fcList.push({id}); inp.value=""; hide(); fcRefresh(); inp.focus(); };
+ inp.oninput=()=>{ sel=-1; show(); };
+ inp.onkeydown=e=>{
+  if(e.key==="ArrowDown"&&cand.length){ e.preventDefault(); sel=(sel+1)%cand.length; show(); }
+  else if(e.key==="ArrowUp"&&cand.length){ e.preventDefault(); sel=(sel-1+cand.length)%cand.length; show(); }
+  else if(e.key==="Enter"){ e.preventDefault(); if(sel>=0&&cand[sel]) choose(cand[sel].id); else { if(inp.value.trim()) fcAddText(inp.value); inp.value=""; hide(); } }
+  else if(e.key==="Escape") hide(); };
+ inp.onblur=()=>setTimeout(hide,120);
+ $("#fcAdd").onclick=()=>{ if(inp.value.trim()) fcAddText(inp.value); inp.value=""; hide(); inp.focus(); };
+ document.querySelectorAll(".fc-quick [data-q]").forEach(b=>b.onclick=()=>{ fcList.push({id:b.dataset.q}); fcRefresh(); });
+ $("#fcSample").onclick=()=>{ fcList=FOOD_SAMPLE.map(id=>({id})); fcRefresh(); $("#fcRes").scrollIntoView({behavior:"smooth",block:"start"}); };
+ $("#fcClear").onclick=()=>{ fcList=[]; fcRefresh(); };
+ bindFcChips();
+ // guess game
+ const bindG=()=>document.querySelectorAll(".f-m .chips button").forEach(b=>b.onclick=()=>{
+  const li=b.closest(".f-m"), i=+li.dataset.fm; fGuess[i]=+b.dataset.g; store.set("ld_fg",fGuess);
+  li.outerHTML=fgItem(FOOD_MYTHS[i],i); $("#fgScore").textContent=fgScore(); bindG(); });
+ bindG();
+ $("#fgReset").onclick=()=>{ fGuess={}; store.set("ld_fg",fGuess); document.querySelector(".f-list").innerHTML=FOOD_MYTHS.map(fgItem).join(""); $("#fgScore").textContent=fgScore(); bindG(); };
  $("#fBack").onclick=()=>{view="cover";render();toTop();};
  $("#fStage").onclick=()=>goStage(9);
 }
