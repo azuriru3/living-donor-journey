@@ -83,7 +83,7 @@ The page also has a **food checker**: type what you ate, or tap a quick add, and
 
 ## Clinician review (`?review`)
 
-Clinicians mark each key claim (accurate / factual error / wording / unsure), suggest wording, rate each stage's clarity (1–5) and submit with their details. Work is saved in the browser as they go; **Submit** sends it to a Cloudflare D1 database and returns a reference (e.g. `REV-0007`).
+Built for busy clinicians: they choose which sections to review (with time estimates), then see one claim per card. **Accurate** advances automatically; factual error / wording / unsure open a suggested-wording or note box. Keys 1–4 mark, ← → move. Each section ends with a 1–5 clarity rating. Last come general comments, an optional personal endorsement for patient education (yes / yes after corrections / not at this time), then reviewer details and **Submit**, which stores to Cloudflare D1 and returns a reference (e.g. `REV-0007`). Progress is saved in the browser; reviewers can stop, resume, or submit partial work.
 
 - `functions/api/review.js` — `POST /api/review`: validates and stores a review. Honeypot field and a limit of 5 submissions per connection per day.
 - `functions/api/review-status.js` — `GET /api/review-status`: public summary. Counts **only reviews with `status='verified'`**; one person's newest review counts.
@@ -95,7 +95,7 @@ Clinicians mark each key claim (accurate / factual error / wording / unsure), su
 **Verifying a reviewer** (check the name / registration number on the MMC register first):
 
 ```sql
-SELECT ref,name,role,hospital,reg_no,email,created_at FROM reviews WHERE status='pending';
+SELECT ref,name,role,hospital,reg_no,email,endorse,created_at FROM reviews WHERE status='pending';
 UPDATE reviews SET status='verified', verified_at=datetime('now') WHERE ref='REV-0007';
 UPDATE reviews SET status='rejected', admin_note='reason' WHERE ref='REV-0008';
 ```

@@ -1,6 +1,7 @@
 // POST /api/review: save one clinician review to the D1 database (binding: DB).
 const ROLES = ["nephrologist","transplant_surgeon","urologist","coordinator","nurse","dietitian","pharmacist","medical_officer","other"];
 const MARKS = ["ok","factual","wording","unsure"];
+const ENDORSE = ["yes","after_changes","no"];
 const cut = (v, n) => (typeof v === "string" ? v.trim().slice(0, n) : "");
 const json = (o, s = 200) => new Response(JSON.stringify(o), { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 
@@ -27,7 +28,7 @@ export async function onRequestPost({ request, env }) {
   const ratings = Object.entries(d.ratings || {}).slice(0, 40)
     .map(([k, v]) => [cut(k, 8), Number(v)]).filter(([k, v]) => k && Number.isInteger(v) && v >= 1 && v <= 5);
   const general = cut(d.general, 5000);
-  if (!items.length && !ratings.length && !general) return json({ error: "empty" }, 400);
+  if (!items.length && !ratings.length && !general && !ENDORSE.includes(d.endorse)) return json({ error: "empty" }, 400);
 
   const ip = request.headers.get("cf-connecting-ip") || "";
   const ipHash = await sha("mykidney-review|" + ip);
@@ -35,10 +36,11 @@ export async function onRequestPost({ request, env }) {
   if (recent && recent.n >= 5) return json({ error: "rate_limited" }, 429);
 
   const now = new Date().toISOString().replace("T", " ").slice(0, 19);
-  const ins = await env.DB.prepare(`INSERT INTO reviews (created_at,content_version,lang,name,role,role_other,hospital,reg_no,email,consent_contact,consent_name,general,ip_hash)
-    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(now, cut(d.version, 16), d.lang === "ms" ? "ms" : "en", name, role,
+  const ins = await env.DB.prepare(`INSERT INTO reviews (created_at,content_version,lang,name,role,role_other,hospital,reg_no,email,consent_contact,consent_name,general,ip_hash,endorse,scope)
+    VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`).bind(now, cut(d.version, 16), d.lang === "ms" ? "ms" : "en", name, role,
     role === "other" ? cut(r.roleOther, 80) : null, hospital, cut(r.regNo, 40) || null, email,
-    r.consentContact ? 1 : 0, r.consentName ? 1 : 0, general || null, ipHash).run();
+    r.consentContact ? 1 : 0, r.consentName ? 1 : 0, general || null, ipHash,
+    ENDORSE.includes(d.endorse) ? d.endorse : null, cut(Array.isArray(d.scope) ? d.scope.join(",") : "", 80) || null).run();
   const id = ins.meta.last_row_id, ref = "REV-" + String(id).padStart(4, "0");
 
   const stmts = [env.DB.prepare("UPDATE reviews SET ref=? WHERE id=?").bind(ref, id)];

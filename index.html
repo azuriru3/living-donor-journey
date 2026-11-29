@@ -318,6 +318,62 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--stamp);outline-off
 .rv-msg:empty{display:none}
 .rv-msg.ok{color:var(--good)}
 .rv-msg.err{color:var(--kidney)}
+.linkish{background:none;border:0;padding:0;font:inherit;color:var(--stamp);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rvw .chapter.review{max-width:760px;margin:0 auto;outline:none}
+.rvw-lead{max-width:var(--measure)}
+.rvw-top{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;margin-bottom:22px}
+.rvw-ov{background:none;border:0;padding:6px 0;font:inherit;font-weight:700;font-size:.9rem;color:var(--muted);cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.rvw-ov:hover{color:var(--ink)}
+.rvw-where{font-size:.92rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rvw-where b{color:var(--stamp);margin-right:4px}
+.rvw-cnt{font-size:.88rem;color:var(--muted);white-space:nowrap}
+.rvw-bar{grid-column:1/-1;height:6px;background:var(--paper-2);border-radius:3px;overflow:hidden}
+.rvw-bar i{display:block;height:100%;background:var(--stamp);transition:width .25s}
+.rvw-claim{border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--surface);padding:24px 26px}
+.rvw-cno{font-size:.85rem;color:var(--muted);font-weight:700;margin:0 0 6px}
+.rvw-text{font-family:Newsreader,serif;font-size:1.35rem;line-height:1.45;margin:0 0 12px;font-weight:500}
+.rvw-src a{margin-right:12px;color:var(--muted)}
+.rvw-claim .tally{margin:8px 0 0;color:var(--muted)}
+.rvw-claim .tally:empty{display:none}
+.rvw-claim .tally.flag{color:var(--kidney);font-weight:700}
+.rvw-marks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:20px 0 6px}
+.rvw-marks button{position:relative;min-height:56px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper);font:inherit;font-weight:700;font-size:.95rem;cursor:pointer;padding:10px 8px}
+.rvw-marks button kbd{position:absolute;top:4px;left:6px;font:600 .68rem/1 Atkinson,sans-serif;color:var(--muted)}
+.rvw-marks button:hover{background:var(--paper-2)}
+.rvw-marks button.on[data-s="ok"]{background:var(--good);border-color:var(--good);color:#fff}
+.rvw-marks button.on[data-s="factual"]{background:var(--kidney);border-color:var(--kidney);color:#fff}
+.rvw-marks button.on[data-s="wording"]{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.rvw-marks button.on[data-s="unsure"]{background:var(--amber);border-color:var(--amber);color:#fff}
+.rvw-marks button.on kbd{color:rgba(255,255,255,.8)}
+.rvw-hint{color:var(--muted);margin:0}
+@media (hover:none){.rvw-hint{display:none}}
+.rvw-sug,.rvw-note{margin-top:14px}
+.rvw-sug label,.rvw-note label{display:block;font-weight:700;font-size:.92rem;margin-bottom:6px}
+.rvw-claim textarea{width:100%;min-height:80px;resize:vertical}
+.rvw-rate{display:flex;gap:8px;margin:18px 0 6px}
+.rvw-rate button{flex:1;min-height:56px;border:1.5px solid var(--ink);border-radius:var(--r);background:var(--paper);font:700 1.15rem Atkinson,sans-serif;cursor:pointer}
+.rvw-rate button.on{background:var(--ink);color:var(--paper)}
+.rvw-ends{display:flex;justify-content:space-between;color:var(--muted);margin:0 0 6px}
+.rvw-nav{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.rvw-scope{border:0;padding:0;margin:26px 0 0}
+.rvw-scope legend{font-family:Newsreader,serif;font-size:1.25rem;font-weight:600;padding:0}
+.rvw-scope-all{font-size:.9rem;margin:6px 0 8px;color:var(--muted)}
+.rvw-sec{display:grid;grid-template-columns:24px 2rem 1fr auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--rule);cursor:pointer}
+.rvw-sec input{width:20px;height:20px;accent-color:var(--ink)}
+.rvw-sec .n{color:var(--stamp);font-weight:700}
+.rvw-sec .m{color:var(--muted);text-align:right}
+.rvw-total{font-weight:700;margin:16px 0}
+.rvw-endorse{border:0;border-top:1px solid var(--rule-strong);padding:18px 0 0;margin:26px 0 0;min-width:0}
+.rvw-endorse legend{font-family:Newsreader,serif;font-size:1.2rem;font-weight:600;padding:18px 0 0;float:left;width:100%}
+.rvw-endorse legend+*{clear:both}
+.rvw-opt{display:flex;gap:10px;align-items:center;padding:12px 14px;margin:8px 0;border:1.5px solid var(--rule-strong);border-radius:var(--r);cursor:pointer;background:var(--paper)}
+.rvw-opt.on{border-color:var(--ink);background:var(--paper-2);font-weight:700}
+.rvw-opt input{width:20px;height:20px;flex:none;accent-color:var(--ink)}
+.rvw-sum{margin-bottom:6px}
+.rvw-sum ul{list-style:none;padding:0;margin:10px 0}
+.rvw-sum li{padding:8px 0;border-bottom:1px solid var(--rule);font-size:.92rem}
+.tagm{display:inline-block;font-size:.75rem;font-weight:700;padding:2px 8px;border-radius:99px;color:#fff;margin-right:6px}
+.tagm.s-factual{background:var(--kidney)}.tagm.s-wording{background:var(--stamp)}.tagm.s-unsure{background:var(--amber)}
 .hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
 .rv-actions{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:36px;padding-top:22px;border-top:1px solid var(--ink)}
 
@@ -408,6 +464,16 @@ footer .in span{max-width:90ch}
   .claim .ctl.chips button:nth-child(2n){border-left:1px solid var(--ink)}
   .claim .ctl.chips button:nth-child(n+3){border-top:1px solid var(--ink)}
   .rv-who{grid-template-columns:1fr;padding:4px 14px 14px}
+  .rvw-claim{padding:18px 16px}
+  .rvw-text{font-size:1.18rem}
+  .rvw-marks{grid-template-columns:1fr 1fr}
+  .rvw-top{grid-template-columns:auto 1fr}
+  .rvw-where{white-space:normal;overflow:visible}
+  .rvw-cnt{grid-column:1/-1;grid-row:3}
+  .rvw-sec{grid-template-columns:24px 1.6rem 1fr}
+  .rvw-sec .m{grid-column:3;text-align:left}
+  .rvw-rate{gap:5px}
+  .rvw-hint{display:none}
   .myth .row,.myth .result{margin-left:0}
 }
 .opt.sel{border-color:var(--stamp);background:#fff;box-shadow:inset 0 0 0 1px var(--stamp)}
@@ -638,8 +704,17 @@ const UI = {
   copyHead:"Questions for my transplant team:", nextSteps:"Where to go next", restart:"Start over", close:"Close",
   refsTitle:"References", refsIntro:"Every factual statement in this simulator is drawn from the sources below. Numbers in each stage link here.",
   foot1:"Independent patient-education project, prepared by a prospective living donor. Not affiliated with or endorsed by the Ministry of Health Malaysia, Hospital Kuala Lumpur or the National Transplant Centre.",
-  foot2:(v,d,n)=>`Content version ${v} · Sources last checked ${d} · ${n?`Reviewed by ${n} verified clinician${n>1?"s":""}`:"Clinical review pending"}`,
-  rvTitle:"Clinician review", rvIntro:"For clinicians reviewing this material. Each key claim is listed with its source. Mark each one, suggest better wording where needed, and rate how clear each stage is for patients. Your work is saved on this device as you go. When you are ready, submit it to the project team. You can submit again later; your newest review replaces the earlier one in the public count.",
+  foot2:(v,d,n,e)=>`Content version ${v} · Sources last checked ${d} · ${n?`Reviewed by ${n} verified clinician${n>1?"s":""}${e?`, ${e} endorse${e>1?"":"s"} it for patient education`:""}`:"Clinical review pending"}`,
+  rvTitle:"Clinician review", rvIntro:"Thank you for helping. Each key claim appears on its own card. Tap Accurate to go straight to the next one, or flag it and suggest a fix. Your progress is saved on this device, so you can stop and come back, and you can submit whatever you have done at any point.",
+  rvOverview:"Overview", rvFinalH:"Final thoughts", rvOf:(i,n)=>`${i} of ${n}`, rvLeft:m=>`about ${m} min left`, rvProgress:"Review progress",
+  rvScopeH:"Choose what to review", rvAll:"Select all", rvNone:"Clear", rvDoneShort:"done", rvClaimsMin:(n,m)=>`${n} claim${n>1?"s":""} · ~${m} min`,
+  rvTotal:(n,m)=>n?`${n} claims selected · about ${m} minutes`:"Select at least one section", rvStart:"Start review", rvContinue:"Continue where I left off", rvSkipEnd:"Skip to comments and submit",
+  rvClaimNo:n=>`Claim ${n}`, rvHint:"Keyboard: 1–4 to mark · ← → to move", rvAddNote:"Add a note", rvSkip:"Skip",
+  rvRateStep:"Section rating", rvRateQ2:l=>`Overall, how clear is “${l}” for patients?`, rvRate1:"1 · Confusing", rvRate5:"5 · Very clear",
+  rvOptional:"optional", rvEndQ:"Would you endorse this website's content for patient education?",
+  rvEndYes:"Yes, I endorse it for patient education", rvEndAfter:"Yes, once my corrections have been made", rvEndNo:"Not at this time",
+  rvEndNote:"This is a personal endorsement for educational use only. It is not on behalf of your hospital or the Ministry of Health. It is counted publicly once your details are verified, and your name is shown only if you allow it on the next page.",
+  rvEndClear:"Clear my answer", rvSumH:"Your review:", rvEdit:"Edit", rvStEndorsed:n=>`${n} endorse${n>1?"":"s"} it for patient education`,
   rvOk:"Accurate", rvFactual:"Factual error", rvWording:"Wording / clarity", rvUnsure:"Unsure", rvMarkL:"Your assessment", rvNote:"Note (optional)", rvSug:"Suggested wording (optional)",
   rvCount:(o,c,u,t)=>`${o} accurate · ${c} need change · ${u} unsure · ${t-o-c-u} not reviewed`,
   rvCopy:"Copy as text", rvClear:"Clear all marks", rvBack:"Back to cover", rvGeneral:"General comments", rvGeneralPh:"Overall feedback, missing topics, local practice at your centre…",
@@ -684,8 +759,17 @@ const UI = {
   copyHead:"Soalan untuk pasukan transplan saya:", nextSteps:"Langkah seterusnya", restart:"Mula semula", close:"Tutup",
   refsTitle:"Rujukan", refsIntro:"Setiap kenyataan fakta dalam simulator ini diambil daripada sumber di bawah. Nombor di setiap peringkat dipautkan ke sini.",
   foot1:"Projek pendidikan pesakit secara bebas, disediakan oleh seorang bakal penderma hidup. Tidak bergabung dengan atau disokong oleh Kementerian Kesihatan Malaysia, Hospital Kuala Lumpur atau Pusat Transplan Nasional.",
-  foot2:(v,d,n)=>`Versi kandungan ${v} · Sumber terakhir disemak ${d} · ${n?`Disemak oleh ${n} klinisian yang disahkan`:"Semakan klinikal belum dibuat"}`,
-  rvTitle:"Semakan klinikal", rvIntro:"Untuk klinisian yang menyemak bahan ini. Setiap kenyataan utama disenaraikan bersama sumbernya. Tandakan setiap satu, cadangkan ayat yang lebih baik jika perlu, dan nilai sejauh mana setiap peringkat jelas untuk pesakit. Kerja anda disimpan pada peranti ini semasa anda menyemak. Apabila sedia, hantar kepada pasukan projek. Anda boleh menghantar semula kemudian; semakan terbaharu anda menggantikan yang terdahulu dalam kiraan awam.",
+  foot2:(v,d,n,e)=>`Versi kandungan ${v} · Sumber terakhir disemak ${d} · ${n?`Disemak oleh ${n} klinisian yang disahkan${e?`, ${e} menyokongnya untuk pendidikan pesakit`:""}`:"Semakan klinikal belum dibuat"}`,
+  rvTitle:"Semakan klinikal", rvIntro:"Terima kasih kerana membantu. Setiap kenyataan utama dipaparkan pada kadnya sendiri. Ketik Tepat untuk terus ke kenyataan seterusnya, atau tandakannya dan cadangkan pembetulan. Kemajuan anda disimpan pada peranti ini, jadi anda boleh berhenti dan kembali, dan anda boleh menghantar apa-apa yang telah dibuat pada bila-bila masa.",
+  rvOverview:"Gambaran keseluruhan", rvFinalH:"Ulasan akhir", rvOf:(i,n)=>`${i} daripada ${n}`, rvLeft:m=>`kira-kira ${m} minit lagi`, rvProgress:"Kemajuan semakan",
+  rvScopeH:"Pilih bahagian untuk disemak", rvAll:"Pilih semua", rvNone:"Kosongkan", rvDoneShort:"selesai", rvClaimsMin:(n,m)=>`${n} kenyataan · ~${m} minit`,
+  rvTotal:(n,m)=>n?`${n} kenyataan dipilih · kira-kira ${m} minit`:"Pilih sekurang-kurangnya satu bahagian", rvStart:"Mula menyemak", rvContinue:"Sambung dari tempat terakhir", rvSkipEnd:"Langkau ke ulasan dan hantar",
+  rvClaimNo:n=>`Kenyataan ${n}`, rvHint:"Papan kekunci: 1–4 untuk menanda · ← → untuk beralih", rvAddNote:"Tambah catatan", rvSkip:"Langkau",
+  rvRateStep:"Penilaian bahagian", rvRateQ2:l=>`Secara keseluruhan, sejauh mana “${l}” jelas untuk pesakit?`, rvRate1:"1 · Mengelirukan", rvRate5:"5 · Sangat jelas",
+  rvOptional:"pilihan", rvEndQ:"Adakah anda menyokong kandungan laman web ini untuk pendidikan pesakit?",
+  rvEndYes:"Ya, saya menyokongnya untuk pendidikan pesakit", rvEndAfter:"Ya, selepas pembetulan saya dibuat", rvEndNo:"Belum buat masa ini",
+  rvEndNote:"Ini sokongan peribadi untuk tujuan pendidikan sahaja, bukan bagi pihak hospital anda atau Kementerian Kesihatan. Ia dikira secara terbuka selepas maklumat anda disahkan, dan nama anda dipaparkan hanya jika anda membenarkannya di halaman seterusnya.",
+  rvEndClear:"Padam jawapan saya", rvSumH:"Semakan anda:", rvEdit:"Ubah", rvStEndorsed:n=>`${n} menyokongnya untuk pendidikan pesakit`,
   rvOk:"Tepat", rvFactual:"Salah fakta", rvWording:"Ayat / kejelasan", rvUnsure:"Kurang pasti", rvMarkL:"Penilaian anda", rvNote:"Catatan (pilihan)", rvSug:"Cadangan ayat (pilihan)",
   rvCount:(o,c,u,t)=>`${o} tepat · ${c} perlu diubah · ${u} kurang pasti · ${t-o-c-u} belum disemak`,
   rvCopy:"Salin sebagai teks", rvClear:"Padam semua tanda", rvBack:"Kembali ke muka depan", rvGeneral:"Ulasan umum", rvGeneralPh:"Maklum balas keseluruhan, topik yang tertinggal, amalan setempat di pusat anda…",
@@ -1702,7 +1786,7 @@ function chrome(){
  $("#brandSub").textContent=U("brandSub");
  $("#glossBtn").textContent=U("glossary"); $("#refsBtn").textContent=U("refs");
  document.querySelectorAll(".seg button").forEach(b=>{b.classList.toggle("on",b.dataset.l===lang); b.setAttribute("aria-pressed",b.dataset.l===lang);});
- $("#foot").innerHTML=`<span>${U("foot1")}</span><span>${U("foot2")(EDITION.version,fmtDate(EDITION.checked),rvStatus?rvStatus.verified:0)}</span>`;
+ $("#foot").innerHTML=`<span>${U("foot1")}</span><span>${U("foot2")(EDITION.version,fmtDate(EDITION.checked),rvStatus?rvStatus.verified:0,rvStatus?rvStatus.endorsed:0)}</span>`;
 }
 function render(){
  chrome(); syncURL();
@@ -2136,132 +2220,194 @@ function renderFinal(){
  const cp=$("#copy"); if(cp) cp.onclick=()=>copyText(U("copyHead")+"\n"+qs.map((q,i)=>`${i+1}. ${q}`).join("\n"),$("#copied"));
 }
 
-/* ---------- Clinician review ---------- */
-// Marks: ok | factual (factual error) | wording (wording/clarity) | unsure. Old "change" marks become "factual".
+/* ---------- Clinician review (one claim per card) ---------- */
+// Marks: ok | factual | wording | unsure. Old "change" marks become "factual".
 review.marks=review.marks||{}; review.notes=review.notes||{}; review.sugg=review.sugg||{}; review.ratings=review.ratings||{};
 review.who=review.who||{name:review.reviewer||"",role:"",roleOther:"",hospital:"",regNo:"",email:"",consentContact:false,consentName:false};
+review.pos=review.pos||0; review.endorse=review.endorse||"";
 for(const k in review.marks) if(review.marks[k]==="change") review.marks[k]="factual";
 const RV_ROLES=["nephrologist","transplant_surgeon","urologist","coordinator","nurse","dietitian","pharmacist","medical_officer","other"];
-// Stable claim id from the English claim text: if a claim is rewritten, it gets a new id, so older marks stay with the old wording.
+const RV_SEC_PER_CLAIM=20;
+// Stable claim id from the English claim text: a rewritten claim gets a new id, so older marks stay with the old wording.
 function claimId(t){ let h=0x811c9dc5; for(let i=0;i<t.length;i++){ h^=t.charCodeAt(i); h=Math.imul(h,0x01000193)>>>0; } return h.toString(16).padStart(8,"0"); }
 let rvStatus=null, rvStatusP=null;
 function loadRvStatus(){ if(!rvStatusP) rvStatusP=fetch("/api/review-status").then(r=>r.ok?r.json():null).then(j=>{ if(j&&typeof j.verified==="number"){ rvStatus=j; chrome(); if(view==="review") paintRvStatus(); } }).catch(()=>{}); return rvStatusP; }
 function saveReview(){ store.set("ld_review",review); }
 function reviewCounts(){ const v=Object.values(review.marks); return [v.filter(x=>x==="ok").length,v.filter(x=>x==="factual"||x==="wording").length,v.filter(x=>x==="unsure").length]; }
-function rvGroupCount(g){ return g.items.filter(({ci})=>review.marks[ci]).length+"/"+g.items.length; }
 function roleLabel(r){ return (U("rvRoles")[r])||r; }
+function rvGroups(){ return [...STAGES.map((s,si)=>({si:String(si),n:si+1,label:L(s.short)})),{si:"f",n:"F",label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>ci).filter(ci=>String(CLAIMS[ci][0])===g.si)})); }
+function rvScope(){ const all=rvGroups().map(g=>g.si); return Array.isArray(review.scope)?review.scope.filter(x=>all.includes(x)):all; }
+function rvSteps(){ const sc=rvScope(), st=[{t:"intro"}];
+ rvGroups().filter(g=>sc.includes(g.si)).forEach(g=>{ g.items.forEach(ci=>st.push({t:"claim",ci,g})); st.push({t:"rate",g}); });
+ st.push({t:"final"},{t:"about"}); return st; }
 function paintRvStatus(){
- const el=$("#rvStatus"); if(!el) return;
- const st=rvStatus;
- if(!st){ el.innerHTML=`<p class="small">${U("rvStNone")}</p>`; return; }
- const roles=Object.entries(st.roles).map(([r,n])=>`${n} ${roleLabel(r).toLowerCase()}`).join(", ");
- el.innerHTML=`<p><b>${U("rvStHead")(st.verified)}</b>${roles?` (${esc(roles)})`:""}${st.pending?` · ${U("rvStPending")(st.pending)}`:""}</p>
-  ${st.named.length?`<p class="small">${U("rvStNamed")}: ${st.named.map(n=>`${esc(n.name)}, ${esc(roleLabel(n.role))}, ${esc(n.hospital)}`).join("; ")}</p>`:""}
-  ${st.verified?"":`<p class="small">${U("rvStNone")}</p>`}`;
- CLAIMS.forEach((cl,ci)=>{ const t=$("#tally-"+ci); if(!t) return; const c=st.claims[claimId(cl[1])];
-  t.innerHTML=c?U("rvTally")(c):""; t.classList.toggle("flag",!!(c&&c.factual)); });
- Object.entries(st.ratings).forEach(([k,v])=>{ const t=$(`[data-rt="${k}"]`); if(t) t.textContent=U("rvRateAvg")(v.avg,v.n); });
+ const el=$("#rvStatus"), st=rvStatus;
+ if(el){ if(!st||!st.verified) el.innerHTML=`<p class="small">${U("rvStNone")}</p>${st&&st.pending?`<p class="small">${U("rvStPending")(st.pending)}</p>`:""}`;
+  else { const roles=Object.entries(st.roles).map(([r,n])=>`${n} ${roleLabel(r).toLowerCase()}`).join(", ");
+   el.innerHTML=`<p><b>${U("rvStHead")(st.verified)}</b> (${esc(roles)})${st.endorsed?` · ${U("rvStEndorsed")(st.endorsed)}`:""}${st.pending?` · ${U("rvStPending")(st.pending)}`:""}</p>
+   ${st.named.length?`<p class="small">${U("rvStNamed")}: ${st.named.map(n=>`${esc(n.name)}, ${esc(roleLabel(n.role))}, ${esc(n.hospital)}${n.endorses?" ✓":""}`).join("; ")}</p>`:""}`; } }
+ const t=$("#rvTally"); if(t&&st){ const c=st.claims[claimId(CLAIMS[+t.dataset.ci][1])]; t.innerHTML=c?U("rvTally")(c):""; t.classList.toggle("flag",!!(c&&c.factual)); }
+ const ra=$("#rvRateAvg"); if(ra&&st){ const v=st.ratings[ra.dataset.g]; ra.textContent=v?U("rvRateAvg")(v.avg,v.n):""; }
 }
+function rvGo(i){ const n=rvSteps().length; review.pos=Math.max(0,Math.min(n-1,i)); saveReview(); renderReview(); const v=$("#rvCard"); if(v) v.focus({preventScroll:true}); toTop(); }
 function renderReview(){
- const [o,c,u]=reviewCounts(), w=review.who;
- const groups=[...STAGES.map((s,si)=>({si,n:si+1,label:L(s.short)})),{si:"f",n:"F",label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>({cl,ci})).filter(x=>x.cl[0]===g.si)}));
- const mk=(m,s,l)=>`<button data-s="${s}" class="${m===s?'on':''}" aria-pressed="${m===s}">${l}</button>`;
- $("#view").innerHTML=`<div class="page book">
-  <nav class="rail" aria-label="${U("contents")}"><ol>${groups.map(g=>`<li><button data-g="${g.si}"><span class="rn num-t">${g.n}</span><span>${g.label}</span><span class="rv-n num-t" data-gc="${g.si}">${rvGroupCount(g)}</span></button></li>`).join("")}</ol>
-   <div class="rail-foot num-t"><span id="rvCountSide">${U("rvCount")(o,c,u,CLAIMS.length).split(" · ").join("<br>")}</span>
-   <button class="btn" id="rvToSubmit" style="margin-top:12px;width:100%;justify-content:center">${U("rvSubmitGo")}</button></div></nav>
-  <article class="chapter review">
-  <header class="chap-h" style="grid-template-columns:1fr"><h2>${U("rvTitle")}</h2></header>
-  <div class="review-intro"><p>${U("rvIntro")}</p>
-  ${U("rvLangNote")?`<p class="small">${U("rvLangNote")}</p>`:""}</div>
-  <div class="rv-status" id="rvStatus" aria-live="polite"><p class="small">${U("rvStLoading")}</p></div>
-  <fieldset class="rv-who" id="rvWho"><legend>${U("rvWhoH")}</legend>
-   <div class="field"><label for="rvName">${U("rvFName")} *</label><input type="text" id="rvName" data-w="name" value="${esc(w.name)}" autocomplete="name" maxlength="120"></div>
-   <div class="field"><label for="rvRole">${U("rvFRole")} *</label><select id="rvRole" data-w="role"><option value="">${U("rvFChoose")}</option>${RV_ROLES.map(r=>`<option value="${r}" ${w.role===r?"selected":""}>${roleLabel(r)}</option>`).join("")}</select></div>
-   <div class="field" id="rvRoleOtherF" ${w.role==="other"?"":"hidden"}><label for="rvRoleOther">${U("rvFRoleOther")}</label><input type="text" id="rvRoleOther" data-w="roleOther" value="${esc(w.roleOther)}" maxlength="80"></div>
-   <div class="field"><label for="rvHosp">${U("rvFHosp")} *</label><input type="text" id="rvHosp" data-w="hospital" value="${esc(w.hospital)}" autocomplete="organization" maxlength="160"></div>
-   <div class="field"><label for="rvReg">${U("rvFReg")}</label><input type="text" id="rvReg" data-w="regNo" value="${esc(w.regNo)}" maxlength="40"><span class="small">${U("rvFRegHint")}</span></div>
-   <div class="field"><label for="rvEmail">${U("rvFEmail")} *</label><input type="email" id="rvEmail" data-w="email" value="${esc(w.email)}" autocomplete="email" maxlength="160"></div>
-   <label class="rv-chk"><input type="checkbox" data-w="consentContact" ${w.consentContact?"checked":""}> <span>${U("rvFContact")}</span></label>
-   <label class="rv-chk"><input type="checkbox" data-w="consentName" ${w.consentName?"checked":""}> <span>${U("rvFNameOk")}</span></label>
-   <p class="small rv-pdpa">${U("rvPdpa")}</p>
-  </fieldset>
-  <p class="rv-count" id="rvCount" aria-live="polite">${U("rvCount")(o,c,u,CLAIMS.length)}</p>
-  ${groups.map(g=>{ const rt=review.ratings[g.si];
-   return `<section class="rv-group" id="rvg-${g.si}"><h3><span class="rn num-t">${g.n}</span>${g.label}</h3>
-   <div class="rv-rate"><span id="rtl-${g.si}">${U("rvRateQ")}</span><div class="chips" role="group" aria-labelledby="rtl-${g.si}" data-rg="${g.si}">${[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${rt===n?'on':''}" aria-pressed="${rt===n}" aria-label="${n} / 5">${n}</button>`).join("")}</div><span class="small">${U("rvRateEnds")}</span><span class="small rv-avg" data-rt="${g.si}"></span></div>
-   ${g.items.map(({cl,ci})=>{ const m=review.marks[ci]||"";
-    return `<div class="claim ${m?'s-'+m:''}" data-c="${ci}">
-     <div class="ct"><b>${ci+1}</b><span>${esc(cl[1])}</span></div>
-     <div class="cr">${cl[2].length?cl[2].map(n=>`<a href="${REFS[n-1].u}" target="_blank" rel="noopener">[${n}] ${esc(REFS[n-1].o)}</a>`).join(""):`<span>${U("rvNoSrc")}</span>`}</div>
-     <div class="tally small" id="tally-${ci}"></div>
-     <div class="ctl chips" role="group" aria-label="${U("rvMarkL")}">${mk(m,"ok",U("rvOk"))}${mk(m,"factual",U("rvFactual"))}${mk(m,"wording",U("rvWording"))}${mk(m,"unsure",U("rvUnsure"))}</div>
-     <textarea class="sug" id="sug-${ci}" aria-label="${U("rvSug")}" placeholder="${U("rvSug")}" ${m==="factual"||m==="wording"?"":"hidden"}>${esc(review.sugg[ci]||"")}</textarea>
-     <textarea class="nt" id="note-${ci}" aria-label="${U("rvNote")}" placeholder="${U("rvNote")}">${esc(review.notes[ci]||"")}</textarea>
-    </div>`;}).join("")}</section>`;}).join("")}
-  <section class="rv-group"><h3><label for="rvGeneral">${U("rvGeneral")}</label></h3>
-   <textarea id="rvGeneral" placeholder="${U("rvGeneralPh")}" style="min-height:120px">${esc(review.general||"")}</textarea>
-  </section>
-  <section class="rv-submit" id="rvSubmitBox"><h3>${U("rvSubmitH")}</h3><p class="small">${U("rvSubmitP")}</p>
+ const steps=rvSteps(); if(review.pos>=steps.length) review.pos=steps.length-1;
+ const step=steps[review.pos], nClaims=steps.filter(s=>s.t==="claim").length;
+ const claimIdx=steps.slice(0,review.pos+1).filter(s=>s.t==="claim").length;
+ const left=steps.slice(review.pos).filter(s=>s.t==="claim"&&!review.marks[s.ci]).length;
+ const pct=Math.round(100*review.pos/(steps.length-1));
+ const top=step.t==="intro"?"":`<div class="rvw-top">
+   <button class="rvw-ov" id="rvOv">${ICO.left} ${U("rvOverview")}</button>
+   <span class="rvw-where">${step.g?`<b>${step.g.n}</b> ${esc(step.g.label)}`:U(step.t==="final"?"rvFinalH":"rvWhoH")}</span>
+   <span class="rvw-cnt num-t">${step.t==="claim"?U("rvOf")(claimIdx,nClaims):""}${left?` · ${U("rvLeft")(Math.max(1,Math.ceil(left*RV_SEC_PER_CLAIM/60)))}`:""}</span>
+   <div class="rvw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${U("rvProgress")}"><i style="width:${pct}%"></i></div></div>`;
+ let body="", nav="";
+ const navBtns=(nextLbl,primary)=>`<div class="rvw-nav"><button class="btn ghost" id="rvPrev">${ICO.left} ${U("back")}</button><button class="btn ${primary?"":"quiet"}" id="rvNext">${nextLbl} ${ICO.right}</button></div>`;
+ if(step.t==="intro"){
+  const sc=rvScope(), tot=rvGroups().filter(g=>sc.includes(g.si)).reduce((a,g)=>a+g.items.length,0), [o,c,u]=reviewCounts(), started=o+c+u>0;
+  body=`<header class="chap-h" style="grid-template-columns:1fr"><h2>${U("rvTitle")}</h2></header>
+   <p class="lead rvw-lead">${U("rvIntro")}</p>
+   ${U("rvLangNote")?`<p class="small">${U("rvLangNote")}</p>`:""}
+   <div class="rv-status" id="rvStatus" aria-live="polite"><p class="small">${U("rvStLoading")}</p></div>
+   <fieldset class="rvw-scope"><legend>${U("rvScopeH")}</legend>
+    <div class="rvw-scope-all"><button class="linkish" id="rvAll">${U("rvAll")}</button> · <button class="linkish" id="rvNone">${U("rvNone")}</button></div>
+    ${rvGroups().map(g=>{ const done=g.items.filter(ci=>review.marks[ci]).length;
+     return `<label class="rvw-sec"><input type="checkbox" data-sc="${g.si}" ${sc.includes(g.si)?"checked":""}><span class="n num-t">${g.n}</span><span class="t">${esc(g.label)}</span><span class="m small num-t">${done?`${done}/${g.items.length} ${U("rvDoneShort")} · `:""}${U("rvClaimsMin")(g.items.length,Math.max(1,Math.round(g.items.length*RV_SEC_PER_CLAIM/60)))}</span></label>`; }).join("")}
+   </fieldset>
+   <p class="rvw-total num-t" id="rvTotal">${U("rvTotal")(tot,Math.max(1,Math.ceil(tot*RV_SEC_PER_CLAIM/60)))}</p>
+   <div class="cta"><button class="btn" id="rvStart" ${tot?"":"disabled"}>${started?U("rvContinue"):U("rvStart")} ${ICO.right}</button><button class="btn quiet" id="rvToEnd">${U("rvSkipEnd")}</button></div>
+   ${review.submitted?`<p class="rv-msg ok">${U("rvDone")(review.submitted.ref,review.submitted.at)}</p>`:""}`;
+ } else if(step.t==="claim"){
+  const ci=step.ci, cl=CLAIMS[ci], m=review.marks[ci]||"", hasNote=!!(review.notes[ci]||"").trim();
+  const mk=(s,l,k)=>`<button data-s="${s}" class="${m===s?'on':''}" aria-pressed="${m===s}"><kbd>${k}</kbd>${l}</button>`;
+  body=`<div class="rvw-claim">
+    <p class="rvw-cno num-t">${U("rvClaimNo")(ci+1)}</p>
+    <p class="rvw-text">${esc(cl[1])}</p>
+    <div class="rvw-src small">${cl[2].length?cl[2].map(n=>`<a href="${REFS[n-1].u}" target="_blank" rel="noopener">[${n}] ${esc(REFS[n-1].o)}, ${esc(REFS[n-1].y)}</a>`).join(""):`<span>${U("rvNoSrc")}</span>`}</div>
+    <div class="tally small" id="rvTally" data-ci="${ci}"></div>
+    <div class="rvw-marks" role="group" aria-label="${U("rvMarkL")}">${mk("ok",U("rvOk"),1)}${mk("factual",U("rvFactual"),2)}${mk("wording",U("rvWording"),3)}${mk("unsure",U("rvUnsure"),4)}</div>
+    <p class="small rvw-hint">${U("rvHint")}</p>
+    <div class="rvw-sug" ${m==="factual"||m==="wording"?"":"hidden"}><label for="rvSug">${U("rvSug")}</label><textarea id="rvSug">${esc(review.sugg[ci]||"")}</textarea></div>
+    <div class="rvw-note">${hasNote||m==="unsure"?"":`<button class="linkish" id="rvAddNote">+ ${U("rvAddNote")}</button>`}
+     <div ${hasNote||m==="unsure"?"":"hidden"} id="rvNoteBox"><label for="rvNote">${U("rvNote")}</label><textarea id="rvNote">${esc(review.notes[ci]||"")}</textarea></div></div>
+   </div>`;
+  nav=navBtns(m?U("next"):U("rvSkip"),!!m);
+ } else if(step.t==="rate"){
+  const g=step.g, rt=review.ratings[g.si];
+  body=`<div class="rvw-claim"><p class="rvw-cno">${U("rvRateStep")}</p><h3 class="rvw-text">${U("rvRateQ2")(esc(g.label))}</h3>
+   <div class="rvw-rate" role="group" aria-label="${U("rvRateEnds")}">${[1,2,3,4,5].map(n=>`<button data-r="${n}" class="${rt===n?'on':''}" aria-pressed="${rt===n}">${n}</button>`).join("")}</div>
+   <p class="small rvw-ends"><span>${U("rvRate1")}</span><span>${U("rvRate5")}</span></p>
+   <p class="small" id="rvRateAvg" data-g="${g.si}"></p></div>`;
+  nav=navBtns(rt?U("next"):U("rvSkip"),!!rt);
+ } else if(step.t==="final"){
+  const e=review.endorse;
+  const opt=(v,l)=>`<label class="rvw-opt ${e===v?"on":""}"><input type="radio" name="endorse" value="${v}" ${e===v?"checked":""}><span>${l}</span></label>`;
+  body=`<div class="rvw-claim"><h3>${U("rvGeneral")}</h3>
+   <textarea id="rvGeneral" placeholder="${U("rvGeneralPh")}" style="min-height:120px" aria-label="${U("rvGeneral")}">${esc(review.general||"")}</textarea>
+   <fieldset class="rvw-endorse"><legend>${U("rvEndQ")} <span class="small">(${U("rvOptional")})</span></legend>
+    ${opt("yes",U("rvEndYes"))}${opt("after_changes",U("rvEndAfter"))}${opt("no",U("rvEndNo"))}
+    <p class="small">${U("rvEndNote")}</p>
+    ${e?`<button class="linkish small" id="rvEndClear">${U("rvEndClear")}</button>`:""}</fieldset></div>`;
+  nav=navBtns(U("next"),true);
+ } else {
+  const w=review.who, [o,c,u]=reviewCounts(), all=rvSteps();
+  const flagged=CLAIMS.map((cl,ci)=>ci).filter(ci=>review.marks[ci]&&review.marks[ci]!=="ok");
+  body=`<div class="rvw-claim">
+   <div class="rvw-sum"><p class="num-t"><b>${U("rvSumH")}</b> ${U("rvCount")(o,c,u,CLAIMS.length)}</p>
+    ${flagged.length?`<ul>${flagged.map(ci=>`<li><span class="tagm s-${review.marks[ci]}">${U({factual:"rvFactual",wording:"rvWording",unsure:"rvUnsure"}[review.marks[ci]])}</span> #${ci+1} ${esc(CLAIMS[ci][1].slice(0,90))}${CLAIMS[ci][1].length>90?"…":""} ${all.findIndex(s=>s.ci===ci)>0?`<button class="linkish" data-jump="${all.findIndex(s=>s.ci===ci)}">${U("rvEdit")}</button>`:""}</li>`).join("")}</ul>`:""}
+    ${review.endorse?`<p class="small">${U("rvEndQ")}: <b>${U({yes:"rvEndYes",after_changes:"rvEndAfter",no:"rvEndNo"}[review.endorse])}</b></p>`:""}</div>
+   <fieldset class="rv-who" id="rvWho"><legend>${U("rvWhoH")}</legend>
+    <div class="field"><label for="rvName">${U("rvFName")} *</label><input type="text" id="rvName" data-w="name" value="${esc(w.name)}" autocomplete="name" maxlength="120"></div>
+    <div class="field"><label for="rvRole">${U("rvFRole")} *</label><select id="rvRole" data-w="role"><option value="">${U("rvFChoose")}</option>${RV_ROLES.map(r=>`<option value="${r}" ${w.role===r?"selected":""}>${roleLabel(r)}</option>`).join("")}</select></div>
+    <div class="field" id="rvRoleOtherF" ${w.role==="other"?"":"hidden"}><label for="rvRoleOther">${U("rvFRoleOther")}</label><input type="text" id="rvRoleOther" data-w="roleOther" value="${esc(w.roleOther)}" maxlength="80"></div>
+    <div class="field"><label for="rvHosp">${U("rvFHosp")} *</label><input type="text" id="rvHosp" data-w="hospital" value="${esc(w.hospital)}" autocomplete="organization" maxlength="160"></div>
+    <div class="field"><label for="rvReg">${U("rvFReg")}</label><input type="text" id="rvReg" data-w="regNo" value="${esc(w.regNo)}" maxlength="40"><span class="small">${U("rvFRegHint")}</span></div>
+    <div class="field"><label for="rvEmail">${U("rvFEmail")} *</label><input type="email" id="rvEmail" data-w="email" value="${esc(w.email)}" autocomplete="email" maxlength="160"></div>
+    <label class="rv-chk"><input type="checkbox" data-w="consentContact" ${w.consentContact?"checked":""}> <span>${U("rvFContact")}</span></label>
+    <label class="rv-chk"><input type="checkbox" data-w="consentName" ${w.consentName?"checked":""}> <span>${U("rvFNameOk")}</span></label>
+    <p class="small rv-pdpa">${U("rvPdpa")}</p>
+   </fieldset>
    <div class="hp" aria-hidden="true"><input type="text" id="rvHp" name="website" tabindex="-1" autocomplete="off"></div>
-   <div class="rv-actions">
-    <button class="btn ghost" id="rvBack">${ICO.left} ${U("rvBack")}</button>
-    <div class="cta"><button class="btn quiet" id="rvClear">${U("rvClear")}</button><button class="btn quiet" id="rvCopy">${U("rvCopy")}</button><button class="btn" id="rvSubmit">${U("rvSubmit")}</button></div>
-   </div>
+   <div class="rvw-nav"><button class="btn ghost" id="rvPrev">${ICO.left} ${U("back")}</button><div class="cta"><button class="btn quiet" id="rvCopy">${U("rvCopy")}</button><button class="btn" id="rvSubmit">${U("rvSubmit")}</button></div></div>
    <p class="rv-msg" id="rvMsg" role="status" aria-live="polite">${review.submitted?U("rvDone")(review.submitted.ref,review.submitted.at):""}</p>
-   <p class="small" id="rvCopied" aria-live="polite" style="text-align:right"></p>
-  </section>
- </article></div>`;
+   <p class="small" id="rvCopied" aria-live="polite" style="text-align:right"></p></div>`;
+ }
+ $("#view").innerHTML=`<div class="page rvw"><article class="chapter review" id="rvCard" tabindex="-1">${top}${body}${nav}</article></div>`;
  paintRvStatus(); loadRvStatus();
- document.querySelectorAll(".rail button[data-g]").forEach(bt=>bt.onclick=()=>document.getElementById("rvg-"+bt.dataset.g).scrollIntoView({behavior:"smooth"}));
- $("#rvToSubmit").onclick=()=>$("#rvSubmitBox").scrollIntoView({behavior:"smooth"});
+ const ov=$("#rvOv"); if(ov) ov.onclick=()=>rvGo(0);
+ const pv=$("#rvPrev"); if(pv) pv.onclick=()=>rvGo(review.pos-1);
+ const nx=$("#rvNext"); if(nx) nx.onclick=()=>rvGo(review.pos+1);
+ document.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>rvGo(+b.dataset.jump));
+ if(step.t==="intro"){
+  const sync=()=>{ const sc=[...document.querySelectorAll("[data-sc]")].filter(x=>x.checked).map(x=>x.dataset.sc); review.scope=sc; saveReview();
+   const tot=rvGroups().filter(g=>sc.includes(g.si)).reduce((a,g)=>a+g.items.length,0); $("#rvTotal").textContent=U("rvTotal")(tot,Math.max(1,Math.ceil(tot*RV_SEC_PER_CLAIM/60))); $("#rvStart").disabled=!tot; };
+  document.querySelectorAll("[data-sc]").forEach(x=>x.onchange=sync);
+  $("#rvAll").onclick=()=>{ document.querySelectorAll("[data-sc]").forEach(x=>x.checked=true); sync(); };
+  $("#rvNone").onclick=()=>{ document.querySelectorAll("[data-sc]").forEach(x=>x.checked=false); sync(); };
+  $("#rvStart").onclick=()=>{ const st=rvSteps(), i=st.findIndex(s=>s.t==="claim"&&!review.marks[s.ci]); rvGo(i>0?i:1); };
+  $("#rvToEnd").onclick=()=>rvGo(rvSteps().length-2);
+ }
+ if(step.t==="claim"){
+  const ci=step.ci;
+  document.querySelectorAll(".rvw-marks button").forEach(b=>b.onclick=()=>rvMark(ci,b.dataset.s));
+  const sg=$("#rvSug"); sg.oninput=e=>{ review.sugg[ci]=e.target.value; saveReview(); };
+  const nt=$("#rvNote"); nt.oninput=e=>{ review.notes[ci]=e.target.value; saveReview(); };
+  const an=$("#rvAddNote"); if(an) an.onclick=()=>{ $("#rvNoteBox").hidden=false; an.remove(); nt.focus(); };
+ }
+ if(step.t==="rate") document.querySelectorAll(".rvw-rate button").forEach(b=>b.onclick=()=>{ const n=+b.dataset.r, g=step.g.si;
+  if(review.ratings[g]===n){ delete review.ratings[g]; saveReview(); renderReview(); } else { review.ratings[g]=n; saveReview(); renderReview(); setTimeout(()=>{ const st=rvSteps()[review.pos]; if(view==="review"&&st&&st.t==="rate"&&st.g.si===g) rvGo(review.pos+1); },250); } });
+ if(step.t==="final"){
+  $("#rvGeneral").oninput=e=>{review.general=e.target.value;saveReview();};
+  document.querySelectorAll('input[name="endorse"]').forEach(r=>r.onchange=()=>{ review.endorse=r.value; saveReview(); renderReview(); });
+  const ec=$("#rvEndClear"); if(ec) ec.onclick=()=>{ review.endorse=""; saveReview(); renderReview(); };
+ }
+ if(step.t==="about") bindRvSubmit();
+}
+function rvMark(ci,s,fromKey){
+ const prev=review.marks[ci];
+ if(prev===s) delete review.marks[ci]; else review.marks[ci]=s;
+ saveReview();
+ if(s==="ok"&&prev!=="ok"){ renderReview(); setTimeout(()=>{ const st=rvSteps()[review.pos]; if(view==="review"&&st&&st.t==="claim"&&st.ci===ci) rvGo(review.pos+1); },250); return; }
+ renderReview(); if(fromKey) return;
+ if(review.marks[ci]==="factual"||review.marks[ci]==="wording") $("#rvSug").focus(); else if(review.marks[ci]==="unsure") $("#rvNote").focus();
+}
+document.addEventListener("keydown",e=>{
+ if(view!=="review"||e.altKey||e.ctrlKey||e.metaKey) return;
+ const tg=e.target.tagName; if(tg==="INPUT"||tg==="TEXTAREA"||tg==="SELECT") return;
+ const st=rvSteps()[review.pos]; if(!st) return;
+ if(e.key==="ArrowRight"&&st.t!=="about"&&st.t!=="intro"){ e.preventDefault(); rvGo(review.pos+1); }
+ else if(e.key==="ArrowLeft"&&st.t!=="intro"){ e.preventDefault(); rvGo(review.pos-1); }
+ else if(st.t==="claim"&&"1234".includes(e.key)&&e.key.length===1){ e.preventDefault(); rvMark(st.ci,["ok","factual","wording","unsure"][+e.key-1],true); }
+ else if(st.t==="rate"&&"12345".includes(e.key)&&e.key.length===1){ const b=$(`.rvw-rate button[data-r="${e.key}"]`); if(b){ e.preventDefault(); b.click(); } }
+});
+function rvText(){
+ const lbl={ok:"ACCURATE",factual:"FACTUAL ERROR",wording:"WORDING / CLARITY",unsure:"UNSURE"}, [o,c,u]=reviewCounts(), w=review.who;
+ let t=`Clinician review: My Kidney · Living Donor Journey (content v${EDITION.version}, sources checked ${EDITION.checked})\n`;
+ if(w.name) t+=`Reviewer: ${w.name}${w.role?", "+(w.role==="other"&&w.roleOther?w.roleOther:roleLabel(w.role)):""}${w.hospital?", "+w.hospital:""}${w.regNo?" (reg. "+w.regNo+")":""}\n`;
+ t+=`Summary: ${o} accurate, ${c} need change, ${u} unsure, ${CLAIMS.length-o-c-u} not reviewed\n`;
+ if(review.endorse) t+=`Endorsement for patient education: ${{yes:"Yes",after_changes:"Yes, once corrections are made",no:"Not at this time"}[review.endorse]}\n`;
+ t+="\n";
+ CLAIMS.forEach((cl,ci)=>{ const m=review.marks[ci], n=(review.notes[ci]||"").trim(), sg=(review.sugg[ci]||"").trim();
+  if(m||n||sg){ t+=`#${ci+1} [${m?lbl[m]:"NO MARK"}] (${cl[0]==="f"?"Food page":"Stage "+(cl[0]+1)}) ${cl[1]}\n`; if(sg) t+=`   Suggested: ${sg}\n`; if(n) t+=`   Note: ${n}\n`; } });
+ const rts=Object.entries(review.ratings); if(rts.length) t+=`\nClarity for patients (1-5): ${rts.map(([k,v])=>(k==="f"?"Food":"Stage "+(+k+1))+" "+v).join(", ")}\n`;
+ if((review.general||"").trim()) t+=`\nGeneral comments:\n${review.general.trim()}\n`;
+ return t;
+}
+function bindRvSubmit(){
  document.querySelectorAll("#rvWho [data-w]").forEach(inp=>{ const k=inp.dataset.w;
   inp.addEventListener(inp.type==="checkbox"||inp.tagName==="SELECT"?"change":"input",()=>{ review.who[k]=inp.type==="checkbox"?inp.checked:inp.value; inp.removeAttribute("aria-invalid"); saveReview();
    if(k==="role") $("#rvRoleOtherF").hidden=inp.value!=="other"; }); });
- $("#rvGeneral").oninput=e=>{review.general=e.target.value;saveReview();};
- document.querySelectorAll("[data-rg]").forEach(gr=>{ const g=gr.dataset.rg;
-  gr.querySelectorAll("button").forEach(b=>b.onclick=()=>{ const n=+b.dataset.r; review.ratings[g]=review.ratings[g]===n?undefined:n; if(!review.ratings[g]) delete review.ratings[g]; saveReview();
-   gr.querySelectorAll("button").forEach(x=>{const on=+x.dataset.r===review.ratings[g];x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);}); }); });
- document.querySelectorAll(".claim").forEach(el=>{
-  const ci=+el.dataset.c, sug=el.querySelector(".sug");
-  el.querySelectorAll(".ctl button").forEach(b=>b.onclick=()=>{
-   const s=b.dataset.s; review.marks[ci]=review.marks[ci]===s?undefined:s; if(!review.marks[ci]) delete review.marks[ci];
-   saveReview();
-   el.className="claim"+(review.marks[ci]?" s-"+review.marks[ci]:"");
-   sug.hidden=!(review.marks[ci]==="factual"||review.marks[ci]==="wording");
-   el.querySelectorAll(".ctl button").forEach(x=>{const on=x.dataset.s===review.marks[ci];x.classList.toggle("on",on);x.setAttribute("aria-pressed",on);});
-   const [o,c,u]=reviewCounts(); $("#rvCount").textContent=U("rvCount")(o,c,u,CLAIMS.length);
-   $("#rvCountSide").innerHTML=U("rvCount")(o,c,u,CLAIMS.length).split(" · ").join("<br>");
-   const si=CLAIMS[ci][0], gc=$(`[data-gc="${si}"]`); if(gc) gc.textContent=rvGroupCount(groups.find(g=>g.si===si));
-  });
-  el.querySelector(".nt").oninput=e=>{ review.notes[ci]=e.target.value; saveReview(); };
-  sug.oninput=e=>{ review.sugg[ci]=e.target.value; saveReview(); };
- });
- $("#rvBack").onclick=()=>{view="cover";render();toTop();};
- $("#rvClear").onclick=()=>{ review={...review,marks:{},notes:{},sugg:{},ratings:{}}; saveReview(); renderReview(); };
- const lbl={ok:"ACCURATE",factual:"FACTUAL ERROR",wording:"WORDING / CLARITY",unsure:"UNSURE"};
- const doCopy=(el)=>{
-  const [o,c,u]=reviewCounts(), w=review.who;
-  let t=`Clinician review: My Kidney · Living Donor Journey (content v${EDITION.version}, sources checked ${EDITION.checked})\n`;
-  if(w.name) t+=`Reviewer: ${w.name}${w.role?", "+(w.role==="other"&&w.roleOther?w.roleOther:roleLabel(w.role)):""}${w.hospital?", "+w.hospital:""}${w.regNo?" (reg. "+w.regNo+")":""}\n`;
-  t+=`Summary: ${o} accurate, ${c} need change, ${u} unsure, ${CLAIMS.length-o-c-u} not reviewed\n\n`;
-  CLAIMS.forEach((cl,ci)=>{ const m=review.marks[ci], n=(review.notes[ci]||"").trim(), sg=(review.sugg[ci]||"").trim();
-   if(m||n||sg){ t+=`#${ci+1} [${m?lbl[m]:"NO MARK"}] (${cl[0]==="f"?"Food page":"Stage "+(cl[0]+1)}) ${cl[1]}\n`; if(sg) t+=`   Suggested: ${sg}\n`; if(n) t+=`   Note: ${n}\n`; } });
-  const rts=Object.entries(review.ratings); if(rts.length) t+=`\nClarity for patients (1-5): ${rts.map(([k,v])=>(k==="f"?"Food":"Stage "+(+k+1))+" "+v).join(", ")}\n`;
-  if((review.general||"").trim()) t+=`\nGeneral comments:\n${review.general.trim()}\n`;
-  copyText(t,el);
- };
- $("#rvCopy").onclick=()=>doCopy($("#rvCopied"));
+ $("#rvCopy").onclick=()=>copyText(rvText(),$("#rvCopied"));
  $("#rvSubmit").onclick=async()=>{
   const msg=$("#rvMsg"), w=review.who, btn=$("#rvSubmit");
   const need=[["name","#rvName"],["role","#rvRole"],["hospital","#rvHosp"],["email","#rvEmail"]].filter(([k])=>!(w[k]||"").trim());
   if(w.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(w.email.trim())) need.push(["email","#rvEmail"]);
   if(need.length){ need.forEach(([,s])=>$(s).setAttribute("aria-invalid","true")); msg.className="rv-msg err"; msg.textContent=U("rvErrFields"); $(need[0][1]).focus(); return; }
   const items=CLAIMS.map((cl,ci)=>({id:claimId(cl[1]),no:ci+1,text:cl[1],mark:review.marks[ci]||null,note:review.notes[ci]||"",suggestion:review.sugg[ci]||""})).filter(i=>i.mark||i.note.trim()||i.suggestion.trim());
-  if(!items.length&&!Object.keys(review.ratings).length&&!(review.general||"").trim()){ msg.className="rv-msg err"; msg.textContent=U("rvErrEmpty"); return; }
+  if(!items.length&&!Object.keys(review.ratings).length&&!(review.general||"").trim()&&!review.endorse){ msg.className="rv-msg err"; msg.textContent=U("rvErrEmpty"); return; }
   btn.disabled=true; msg.className="rv-msg"; msg.textContent=U("rvSending");
   try{
-   const r=await fetch("/api/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({version:EDITION.version,lang,reviewer:w,items,ratings:review.ratings,general:review.general||"",website:$("#rvHp").value})});
+   const r=await fetch("/api/review",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({version:EDITION.version,lang,reviewer:w,items,ratings:review.ratings,general:review.general||"",endorse:review.endorse||null,scope:rvScope(),website:$("#rvHp").value})});
    const j=await r.json().catch(()=>({}));
    if(r.ok&&j.ok){ review.submitted={ref:j.ref,at:j.at}; saveReview(); msg.className="rv-msg ok"; msg.textContent=U("rvDone")(j.ref,j.at); }
    else { msg.className="rv-msg err"; msg.textContent=r.status===429?U("rvErrRate"):U("rvErrSend"); }
