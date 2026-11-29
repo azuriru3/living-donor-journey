@@ -331,6 +331,9 @@ footer .in span{max-width:90ch}
 @media (max-width:380px){.brand svg{display:none}}
 @media (max-width:350px){.mast-in{flex-wrap:wrap;row-gap:0;padding-bottom:4px}.tools{width:100%;justify-content:space-between}.toc-m{top:var(--mast-h,104px)!important}}
 @media (max-width:640px){
+  .check{padding:28px 0 72px}
+  .kc-q .opts,.kc-e{margin-left:0}
+  .score.kc-score{display:flex;gap:20px}
   .score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
   .score .big{font-size:2.2rem}
   .score span:last-child{font-size:.82rem;line-height:1.35;margin-top:6px}
@@ -373,10 +376,52 @@ footer .in span{max-width:90ch}
   .claim textarea{margin-left:0;width:100%}
   .myth .row,.myth .result{margin-left:0}
 }
+.opt.sel{border-color:var(--stamp);background:#fff;box-shadow:inset 0 0 0 1px var(--stamp)}
+.opt.sel::before{background:var(--stamp);border-color:var(--stamp);color:#fff}
+.check{max-width:68ch;margin:0 auto;padding:48px 0 88px}
+.check .chap-h h2{margin:0}
+.lead-s{font-size:1.06rem;line-height:1.6;margin:0 0 8px}
+.kc-list{list-style:none;margin:0;padding:0}
+.kc-q{padding:24px 0;border-bottom:1px solid var(--rule)}
+.kc-t{display:grid;grid-template-columns:2rem 1fr;gap:10px;font-weight:700;margin:0 0 14px;line-height:1.45}
+.kc-t .num-t{font-family:var(--display);font-weight:500;font-size:1.2rem;color:var(--stamp);line-height:1.2}
+.kc-q .opts{margin-left:2.6rem}
+.kc-e{margin:10px 0 0 2.6rem;font-size:.92rem;color:var(--muted)}
+.kc-cta{margin-top:28px}
+.kc-err{color:var(--kidney);font-size:.92rem;font-weight:700}
+.kc-score{align-items:center}
+.kc-arrow{color:var(--muted)}
+.kc-arrow .ico{width:28px;height:28px}
+.kc-res .kc-score{margin-bottom:12px}
+.print-cta{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px}
+.print-cta p{margin:0;max-width:44ch}
+#handout{display:none}
 @media print{
+  @page{size:A4;margin:14mm 16mm}
   .mast,.rail,.toc-m,.pager,.overlay,footer{display:none}
   body{background:#fff}
   .book{display:block}
+  body:has(#handout) #view>.page{display:none}
+  #handout{display:block;color:#000;font:10.5pt/1.45 var(--body)}
+  .ho-top{display:flex;justify-content:space-between;font-size:8.5pt;color:#444;border-bottom:1.5px solid #000;padding-bottom:5pt}
+  .ho h1{font:500 21pt/1.15 var(--display);margin:14pt 0 10pt}
+  .ho-id{display:grid;grid-template-columns:1.6fr 1fr;gap:18pt;margin-bottom:12pt}
+  .ho-id span{display:flex;gap:8pt;align-items:flex-end;font-weight:700}
+  .ho-id i{flex:1;border-bottom:1px solid #000;height:14pt}
+  .ho-id b{font-weight:400}
+  .ho-prog{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid #000;margin-bottom:14pt}
+  .ho-prog div{padding:6pt 8pt;font-size:8.5pt;color:#333;display:grid}
+  .ho-prog div+div{border-left:1px solid #000}
+  .ho-prog b{font:500 14pt var(--display);color:#000}
+  .ho-sub{font-size:9pt;color:#444;margin:0 0 4pt}
+  .ho-qs{margin:0;padding-left:16pt}
+  .ho-qs li{padding:3pt 0 0 2pt;break-inside:avoid}
+  .ho-qs i{display:block;border-bottom:1px solid #999;height:16pt;margin-left:-2pt}
+  .ho h2{font:500 13pt var(--display);margin:16pt 0 0}
+  .ho-lines i{display:block;border-bottom:1px solid #999;height:20pt}
+  .ho-foot{display:flex;gap:12pt;align-items:center;margin-top:16pt;padding-top:8pt;border-top:1px solid #000;font-size:8pt;color:#333;break-inside:avoid}
+  .ho-foot p{margin:0}
+  .ho-qr{width:22mm;height:22mm;flex:none}
 }
 </style>
 </head>
@@ -538,6 +583,54 @@ const CLAIMS = [
  [9,"Donors with later kidney failure may receive waiting-list priority in some countries; Malaysian practice to be confirmed.",[]]
 ];
 
+
+/* ---------- Knowledge check and clinic handout ---------- */
+Object.assign(UI.en,{
+ kcTitle:"Quick check before you start",
+ kcIntro:"Five questions about what you know right now. Guessing is fine. You'll see the same questions at the end, so you can see what you've learned.",
+ kcGo:"Start the journey", kcSkip:"Skip the check", kcNeed:(n)=>`Answer all five questions first (${n} left).`,
+ kcSec:"Knowledge check", kcAgain:"The same five questions you answered at the start. Answer them again to see what's changed.",
+ kcFresh:"Five quick questions on the key facts.", kcSubmit:"See my result",
+ kcBefore:"before", kcAfter:"after", kcNow:"your score",
+ kcUp:(a,b)=>`You went from ${a} to ${b} out of 5.`, kcSame:(a)=>`${a} out of 5, the same as at the start.`,
+ kcAns:"Answer", kcYou:"You answered",
+ printBtn:"Print for my clinic visit", printHint:"One A4 page with your questions and space for notes, to bring to your appointment.",
+ hoTitle:"My questions for the transplant team", hoName:"Name", hoDate:"Date",
+ hoStages:"stages completed", hoCheck:"knowledge check", hoSuggested:"Suggested questions (I haven't picked my own yet)",
+ hoNotes:"Notes from my appointment", hoFoot:"For learning only. This is not medical advice. Scan to open the guide:"
+});
+Object.assign(UI.ms,{
+ kcTitle:"Semakan ringkas sebelum bermula",
+ kcIntro:"Lima soalan tentang apa yang anda tahu sekarang. Meneka pun tidak mengapa. Anda akan melihat soalan yang sama di akhir, jadi anda boleh lihat apa yang telah anda pelajari.",
+ kcGo:"Mulakan perjalanan", kcSkip:"Langkau semakan", kcNeed:(n)=>`Jawab kelima-lima soalan dahulu (${n} lagi).`,
+ kcSec:"Semakan pengetahuan", kcAgain:"Lima soalan yang sama yang anda jawab pada permulaan. Jawab sekali lagi untuk melihat apa yang berubah.",
+ kcFresh:"Lima soalan ringkas tentang fakta utama.", kcSubmit:"Lihat keputusan saya",
+ kcBefore:"sebelum", kcAfter:"selepas", kcNow:"skor anda",
+ kcUp:(a,b)=>`Skor anda naik daripada ${a} kepada ${b} daripada 5.`, kcSame:(a)=>`${a} daripada 5, sama seperti pada permulaan.`,
+ kcAns:"Jawapan", kcYou:"Jawapan anda",
+ printBtn:"Cetak untuk temujanji klinik", printHint:"Satu halaman A4 dengan soalan anda dan ruang untuk catatan, untuk dibawa ke temujanji.",
+ hoTitle:"Soalan saya untuk pasukan transplan", hoName:"Nama", hoDate:"Tarikh",
+ hoStages:"peringkat selesai", hoCheck:"semakan pengetahuan", hoSuggested:"Soalan cadangan (saya belum memilih soalan sendiri)",
+ hoNotes:"Catatan semasa temujanji", hoFoot:"Untuk pembelajaran sahaja. Ini bukan nasihat perubatan. Imbas untuk membuka panduan:"
+});
+const KC=[
+ {q:{en:"Your close friend (not a relative) wants to donate a kidney to you in Malaysia. What is needed?",ms:"Kawan rapat anda (bukan saudara) ingin menderma buah pinggang kepada anda di Malaysia. Apakah yang diperlukan?"},
+  o:[{en:"Nothing extra. Anyone can donate.",ms:"Tiada apa-apa tambahan. Sesiapa sahaja boleh menderma."},{en:"Approval from the Unrelated Transplant Approval Committee (UTAC)",ms:"Kelulusan Unrelated Transplant Approval Committee (UTAC)"},{en:"Only a signed letter from the recipient",ms:"Hanya surat bertandatangan daripada penerima"}],a:1,
+  e:{en:"Donation by a non-relative is allowed, but only with UTAC approval.",ms:"Pendermaan oleh bukan saudara dibenarkan, tetapi hanya dengan kelulusan UTAC."}},
+ {q:{en:"Out of 10,000 living donors, about how many die as a result of the surgery?",ms:"Daripada 10,000 penderma hidup, kira-kira berapa orang meninggal dunia akibat pembedahan?"},
+  o:[{en:"About 3",ms:"Kira-kira 3"},{en:"About 300",ms:"Kira-kira 300"},{en:"None",ms:"Tiada"}],a:0,
+  e:{en:"About 3 in 10,000. Rare, but not zero.",ms:"Kira-kira 3 dalam 10,000. Jarang berlaku, tetapi bukan sifar."}},
+ {q:{en:"After keyhole (laparoscopic) donation, when do most people with desk jobs go back to work?",ms:"Selepas pendermaan secara lubang kunci (laparoskopi), bilakah kebanyakan pekerja pejabat kembali bekerja?"},
+  o:[{en:"The next day",ms:"Keesokan harinya"},{en:"Never full-time again",ms:"Tidak lagi bekerja sepenuh masa"},{en:"After about 2–4 weeks",ms:"Selepas kira-kira 2–4 minggu"}],a:2,
+  e:{en:"Most return to desk work after about 2–4 weeks. Heavy lifting takes longer.",ms:"Kebanyakannya kembali ke kerja pejabat selepas kira-kira 2–4 minggu. Kerja mengangkat berat mengambil masa lebih lama."}},
+ {q:{en:"Can you change your mind about donating?",ms:"Bolehkah anda menukar fikiran tentang menderma?"},
+  o:[{en:"Only before the tests start",ms:"Hanya sebelum ujian bermula"},{en:"Yes, at any point, and your reason is kept confidential",ms:"Ya, pada bila-bila masa, dan sebab anda dirahsiakan"},{en:"No, not once UTAC has approved",ms:"Tidak, selepas UTAC meluluskan"}],a:1,
+  e:{en:"Donation is voluntary. You can withdraw at any point.",ms:"Pendermaan adalah sukarela. Anda boleh menarik diri pada bila-bila masa."}},
+ {q:{en:"After donating, which painkillers are donors usually told to avoid using regularly?",ms:"Selepas menderma, ubat tahan sakit manakah yang biasanya perlu dielakkan secara kerap?"},
+  o:[{en:"Paracetamol",ms:"Parasetamol"},{en:"All painkillers",ms:"Semua ubat tahan sakit"},{en:"NSAIDs such as ibuprofen",ms:"NSAID seperti ibuprofen"}],a:2,
+  e:{en:"Regular NSAIDs can strain the remaining kidney. Ask your doctor what's safe for you.",ms:"Pengambilan NSAID yang kerap boleh membebankan buah pinggang yang tinggal. Tanya doktor ubat mana yang selamat untuk anda."}}
+];
+const QR_SVG=`<svg class="ho-qr" viewBox="0 0 25 25" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM9 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM18 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM13 1h1v1h-1zM18 1h1v1h-1zM24 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM18 2h1v1h-1zM20 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM9 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM13 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM21 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM12 4h1v1h-1zM14 4h1v1h-1zM16 4h1v1h-1zM18 4h1v1h-1zM20 4h1v1h-1zM21 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM16 5h1v1h-1zM18 5h1v1h-1zM24 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM19 6h1v1h-1zM20 6h1v1h-1zM21 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM10 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM14 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM11 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM1 9h1v1h-1zM2 9h1v1h-1zM3 9h1v1h-1zM4 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM14 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM20 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM24 10h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM7 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM2 12h1v1h-1zM3 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM9 12h1v1h-1zM12 12h1v1h-1zM15 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM19 12h1v1h-1zM24 12h1v1h-1zM1 13h1v1h-1zM3 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM0 14h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM21 14h1v1h-1zM22 14h1v1h-1zM24 14h1v1h-1zM2 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM14 15h1v1h-1zM15 15h1v1h-1zM16 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM0 16h1v1h-1zM1 16h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM11 16h1v1h-1zM16 16h1v1h-1zM17 16h1v1h-1zM18 16h1v1h-1zM19 16h1v1h-1zM20 16h1v1h-1zM23 16h1v1h-1zM8 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM13 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM24 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM11 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM18 18h1v1h-1zM20 18h1v1h-1zM24 18h1v1h-1zM0 19h1v1h-1zM6 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM12 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM20 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM2 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM12 20h1v1h-1zM14 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM23 20h1v1h-1zM0 21h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM4 21h1v1h-1zM6 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM17 21h1v1h-1zM20 21h1v1h-1zM22 21h1v1h-1zM23 21h1v1h-1zM0 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM12 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM21 22h1v1h-1zM23 22h1v1h-1zM24 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM0 24h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM11 24h1v1h-1zM12 24h1v1h-1zM16 24h1v1h-1zM18 24h1v1h-1zM21 24h1v1h-1zM24 24h1v1h-1z" fill="#000"/></svg>`;
 /* ---------- Stage content ---------- */
 const STAGES = [
 /* 1 */ {
@@ -947,6 +1040,7 @@ let view = "cover", cur = 0;
 const answered = {}, mythAns = {};
 let myQs = store.get("ld_qs2", []);
 let review = store.get("ld_review", {marks:{}, notes:{}, general:"", reviewer:""});
+let kc = store.get("ld_kc",{pre:null,post:null}), kcDraft = {}, kcPhase = "pre";
 let riskSel = 0, btD = "O", btR = "A";
 const L = o => (o && typeof o==="object" && (lang in o)) ? o[lang] : o;
 const U = k => UI[lang][k];
@@ -1096,11 +1190,19 @@ function chrome(){
  $("#foot").innerHTML=`<span>${U("foot1")}</span><span>${U("foot2")(EDITION.version,fmtDate(EDITION.checked))}</span>`;
 }
 function render(){
- chrome();
+ chrome(); syncURL();
  if(view==="cover") return renderCover();
  if(view==="review") return renderReview();
+ if(view==="check") return renderCheck();
  renderJourney();
 }
+/* Each view gets its own address (?step=N, ?check, ?review): back button works, links can point at a stage,
+   and Cloudflare Web Analytics counts each one as a page view. */
+function viewURL(){ return location.pathname+(view==="journey"?"?step="+(cur+1):view==="check"?"?check":view==="review"?"?review":""); }
+function syncURL(){ if(syncURL.off) return; const u=viewURL(); if(u!==location.pathname+location.search){ try{ history.pushState(null,"",u); }catch(e){} } }
+function readURL(){ const q=new URLSearchParams(location.search), st=parseInt(q.get("step"),10);
+ if(st>=1&&st<=TOTAL){ view="journey"; cur=st-1; } else if(q.has("check")) view="check"; else if(q.has("review")) view="review"; else view="cover"; }
+window.addEventListener("popstate",()=>{ readURL(); syncURL.off=true; render(); syncURL.off=false; window.scrollTo(0,0); });
 function toTop(){ window.scrollTo({top:0,behavior:"smooth"}); }
 function goStage(i){ view="journey"; cur=Math.max(0,Math.min(TOTAL-1,i)); render(); toTop(); }
 const stageHeading = s => { const p=L(s.title).split("·"); return (p.length>1?p.slice(1).join("·"):p[0]).trim(); };
@@ -1133,7 +1235,7 @@ function renderCover(){
   </ol>
  </section>
  </div>`;
- $("#startBtn").onclick=()=>goStage(0);
+ $("#startBtn").onclick=()=>{ if(kc.pre){ goStage(0); return; } view="check"; kcDraft={}; render(); toTop(); };
  $("#reviewBtn").onclick=()=>{view="review";render();toTop();};
  document.querySelectorAll(".toc button").forEach(b=>b.onclick=()=>goStage(+b.dataset.i));
  document.querySelectorAll("#plate .chips button").forEach(b=>b.onclick=()=>setPlateMode(+b.dataset.m));
@@ -1277,6 +1379,75 @@ function renderMyths(){
  $("#prev").onclick=()=>goStage(cur-1); $("#next").onclick=()=>goStage(cur+1);
 }
 
+/* ---------- Knowledge check ---------- */
+const kcScore = arr => arr ? arr.filter((v,i)=>v===KC[i].a).length : 0;
+function kcQuestions(reveal, mine){
+ return `<ol class="kc-list">${KC.map((k,i)=>`<li class="kc-q"><p class="kc-t"><span class="num-t">${i+1}</span>${L(k.q)}</p>
+  <div class="opts" role="radiogroup" aria-label="${esc(L(k.q))}">${k.o.map((o,j)=>{ let c="opt";
+   if(reveal){ if(j===k.a) c+=" right"; else if(mine&&mine[i]===j) c+=" wrong"; } else if(kcDraft[i]===j) c+=" sel";
+   return `<button class="${c}" role="radio" aria-checked="${!reveal&&kcDraft[i]===j}" data-q="${i}" data-o="${j}" ${reveal?"disabled":""}>${L(o)}</button>`;}).join("")}</div>
+  ${reveal?`<p class="kc-e">${L(k.e)}</p>`:""}</li>`).join("")}</ol>`;
+}
+function bindKc(scope){
+ scope.querySelectorAll(".kc-q .opt:not(:disabled)").forEach(b=>b.onclick=()=>{
+  const q=+b.dataset.q; kcDraft[q]=+b.dataset.o;
+  b.parentNode.querySelectorAll(".opt").forEach(x=>{const on=x===b; x.classList.toggle("sel",on); x.setAttribute("aria-checked",on);});
+  const er=scope.querySelector(".kc-err"); if(er) er.textContent="";
+ });
+}
+function kcCollect(scope){
+ const left=KC.length-Object.keys(kcDraft).length;
+ if(left){ scope.querySelector(".kc-err").textContent=U("kcNeed")(left); return null; }
+ return KC.map((_,i)=>kcDraft[i]);
+}
+function renderCheck(){
+ $("#view").innerHTML=`<div class="page"><article class="check">
+  <header class="chap-h" style="grid-template-columns:1fr"><h2>${U("kcTitle")}</h2></header>
+  <p class="lead-s">${U("kcIntro")}</p>
+  ${kcQuestions(false)}
+  <div class="cta kc-cta"><button class="btn" id="kcGo">${U("kcGo")} ${ICO.right}</button><button class="btn quiet" id="kcSkip">${U("kcSkip")}</button><span class="kc-err" role="alert"></span></div>
+ </article></div>`;
+ const a=$(".check"); bindKc(a);
+ $("#kcGo").onclick=()=>{ const r=kcCollect(a); if(!r) return; kc.pre=r; store.set("ld_kc",kc); kcDraft={}; goStage(0); };
+ $("#kcSkip").onclick=()=>{ kcDraft={}; goStage(0); };
+}
+function kcSummary(){
+ if(kc.post||(!kc.pre&&kc.solo)){
+  const after=kc.post||kc.solo, a=kcScore(kc.pre), b=kcScore(after);
+  return `<section class="kc-res" aria-labelledby="kcH"><h3 class="sec" id="kcH">${U("kcSec")}</h3>
+   <div class="score num-t kc-score">${kc.pre?`<div><span class="big">${a}/5</span><span>${U("kcBefore")}</span></div><div class="kc-arrow" aria-hidden="true">${ICO.right}</div><div><span class="big">${b}/5</span><span>${U("kcAfter")}</span></div>`:`<div><span class="big">${b}/5</span><span>${U("kcNow")}</span></div>`}</div>
+   ${kc.pre?`<p>${b>a?U("kcUp")(a,b):b===a?U("kcSame")(a):U("kcUp")(a,b)}</p>`:""}
+   ${kcQuestions(true,after)}</section>`;
+ }
+ return `<section class="kc-res" aria-labelledby="kcH"><h3 class="sec" id="kcH">${U("kcSec")}</h3>
+  <p>${kc.pre?U("kcAgain"):U("kcFresh")}</p>${kcQuestions(false)}
+  <div class="cta kc-cta"><button class="btn" id="kcSubmit">${U("kcSubmit")}</button><span class="kc-err" role="alert"></span></div></section>`;
+}
+function bindKcSummary(){
+ const s=$(".kc-res"); if(!s) return; bindKc(s);
+ const b=$("#kcSubmit"); if(b) b.onclick=()=>{ const r=kcCollect(s); if(!r) return; if(kc.pre) kc.post=r; else kc.solo=r; store.set("ld_kc",kc); kcDraft={}; const y=window.scrollY; render(); window.scrollTo(0,y); };
+}
+
+/* ---------- Clinic handout (print only) ---------- */
+function handoutHTML(qs,suggested){
+ const done=Object.keys(answered).length, mc=Object.entries(mythAns).filter(([i,v])=>MYTHS[i].fact===v).length;
+ const today=new Date().toLocaleDateString(lang==="ms"?"ms-MY":"en-GB",{day:"numeric",month:"long",year:"numeric"});
+ const after=kc.post||kc.solo;
+ const kcTxt=kc.pre&&after?`${kcScore(kc.pre)}/5 → ${kcScore(after)}/5`:after?`${kcScore(after)}/5`:kc.pre?`${kcScore(kc.pre)}/5`:"–";
+ return `<section id="handout" class="ho" aria-hidden="true">
+  <div class="ho-top"><span>My Kidney · ${U("brandSub")}</span><span>mykidney.riril.dev</span></div>
+  <h1>${U("hoTitle")}</h1>
+  <div class="ho-id"><span>${U("hoName")}<i></i></span><span>${U("hoDate")}<b>${today}</b></span></div>
+  <div class="ho-prog num-t">
+   <div><b>${done}/${STAGES.length}</b>${U("hoStages")}</div><div><b>${counts()}/${STAGES.length}</b>${U("scoreRight")}</div>
+   <div><b>${mc}/${MYTHS.length}</b>${U("mythsRight")}</div><div><b>${kcTxt}</b>${U("hoCheck")}</div></div>
+  ${suggested?`<p class="ho-sub">${U("hoSuggested")}</p>`:""}
+  <ol class="ho-qs">${qs.map(q=>`<li><span>${q}</span><i></i></li>`).join("")}</ol>
+  <h2>${U("hoNotes")}</h2><div class="ho-lines">${"<i></i>".repeat(Math.max(4,22-Math.ceil(qs.length*1.9)))}</div>
+  <div class="ho-foot">${QR_SVG}<p>${U("hoFoot")}<br><b>mykidney.riril.dev</b><br>${U("foot2")(EDITION.version,fmtDate(EDITION.checked))}</p></div>
+ </section>`;
+}
+
 /* ---------- Final ---------- */
 function qText(id){ const [s,q]=id.split("-").map(Number); return STAGES[s]&&STAGES[s].questions[q]?L(STAGES[s].questions[q]):null; }
 async function copyText(txt,el){
@@ -1298,15 +1469,20 @@ function renderFinal(){
   <section class="qs" aria-labelledby="yqH">
    <div class="qs-h"><h3 id="yqH">${U("yourQs")}</h3></div>
    ${qs.length?`<ol class="final-list">${qs.map(q=>`<li><span>${q}</span></li>`).join("")}</ol>
-    <div class="cta"><button class="btn" id="copy">${U("copy")}</button><span class="small" id="copied" aria-live="polite"></span></div>`
+    <div class="cta"><button class="btn ghost" id="copy">${U("copy")}</button><span class="small" id="copied" aria-live="polite"></span></div>`
     :`<p class="small" style="padding:14px 20px;margin:0">${U("noQs")}</p>`}
   </section>
+  <div class="print-cta"><button class="btn" id="printBtn">${U("printBtn")}</button><p class="small">${U("printHint")}</p></div>
+  ${kcSummary()}
   <h3 class="sec">${U("nextSteps")}</h3>
   ${NEXT[lang]}
   <div class="pager"><button class="btn ghost" id="prev">${ICO.left} ${U("back")}</button><button class="btn quiet" id="restart">${U("restart")}</button></div>`);
- bindShell();
+ const suggested=!qs.length, hq=suggested?[0,1,3,6,8].map(s=>L(STAGES[s].questions[0])):qs;
+ $("#view").insertAdjacentHTML("beforeend",handoutHTML(hq,suggested));
+ bindShell(); bindKcSummary();
+ $("#printBtn").onclick=()=>window.print();
  $("#prev").onclick=()=>goStage(cur-1);
- $("#restart").onclick=()=>{ for(const k in answered) delete answered[k]; for(const k in mythAns) delete mythAns[k]; view="cover"; render(); toTop(); };
+ $("#restart").onclick=()=>{ for(const k in answered) delete answered[k]; for(const k in mythAns) delete mythAns[k]; kc={pre:null,post:null}; store.set("ld_kc",kc); kcDraft={}; view="cover"; render(); toTop(); };
  const cp=$("#copy"); if(cp) cp.onclick=()=>copyText(U("copyHead")+"\n"+qs.map((q,i)=>`${i+1}. ${q}`).join("\n"),$("#copied"));
 }
 
@@ -1408,7 +1584,7 @@ document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{
 
 function syncMast(){ const m=$('.mast'); if(m) document.documentElement.style.setProperty('--mast-h',m.offsetHeight+'px'); }
 window.addEventListener('resize',syncMast);
-render(); syncMast();
+readURL(); render(); syncMast();
 </script>
 </body>
 </html>

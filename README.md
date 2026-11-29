@@ -21,6 +21,14 @@ It's one HTML file plus `fonts/` and `vendor/` folders. No build step. Part of t
 
 **Design:** styled as a patient-held clinic booklet: warm paper, blue-black ink, rubber-stamp blue as the one accent and kidney red reserved for the organ and for risk. Headings use Newsreader; body text uses Atkinson Hyperlegible Next, a typeface designed for low-vision readers. Both fonts are self-hosted under the SIL Open Font License (see `fonts/`).
 
+**Knowledge check:** five questions before stage 1 (optional, skippable) and the same five on the summary page, so users and clinicians can see what changed. Answers stay in the browser only.
+
+**Clinic handout:** the summary page prints a one-page A4 sheet with the user's saved questions (or five suggested ones), progress, a blank name line, ruled space for appointment notes and a QR code back to the site. Nothing is sent anywhere.
+
+**Addresses:** each view has its own address (`?step=1` to `?step=12`, `?check`, `?review`), so the back button works and you can link straight to a stage.
+
+**Visit counts:** the riril.dev domain uses Cloudflare Web Analytics (no cookies, no personal data), which counts page views per address. That shows how many people reach each stage.
+
 **Cover model:** the 3D kidney on the cover is drawn with [three.js](https://threejs.org) (MIT licence, self-hosted in `vendor/`). It loads after the page appears; on devices without WebGL, or with data saver on, the flat line drawing stays in its place.
 
 - **Locally:** run `python3 -m http.server` in this folder and open http://localhost:8000 (opening the file directly also works, but the fonts may not load).
