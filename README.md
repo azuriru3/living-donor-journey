@@ -20,7 +20,7 @@ It walks a prospective donor through 10 stages: how kidneys work, who can donate
 It's a single self-contained file. No build step and no dependencies.
 
 - **Locally:** open `index.html` in any browser.
-- **Online (GitHub Pages):** go to *Settings → Pages*, set the source to *Deploy from a branch*, choose `main` / `root`, and save. The site appears at `https://<your-username>.github.io/living-donor-journey/`.
+- **Online (GitHub Pages):** go to *Settings → Pages*, set the source to *Deploy from a branch*, choose `main` / `root`, and save. The site appears at `https://<your-username>.github.io/mykidney/`.
 
 ## Editing the content
 
