@@ -451,6 +451,10 @@ footer .in span{max-width:90ch}
   .food-card .ico{grid-column:2;grid-row:1/4}
   .food h3{margin-top:40px}
 }
+.fc-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin:0 0 14px}
+.fc-who label{font-weight:700;font-size:.92rem}
+.fc-who select{flex:0 1 auto;min-width:0;max-width:100%;min-height:44px;padding:8px 40px 8px 12px;border:1px solid var(--ink);border-radius:var(--r);font:inherit;font-weight:700;color:var(--ink);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 8l5 5 5-5' fill='none' stroke='%231c2331' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center/16px;appearance:none;-webkit-appearance:none;cursor:pointer}
+.fc-who select:focus{outline:3px solid var(--stamp);outline-offset:1px}
 .fc-box{position:relative;border:1px solid var(--ink);border-radius:var(--r);background:var(--surface);padding:18px;margin-top:16px}
 .fc-in{display:flex;gap:8px}
 .fc-in input{flex:1;min-width:0;min-height:48px;padding:10px 14px;border:1px solid var(--ink);border-radius:var(--r);font:inherit;color:var(--ink);background:#fff}
@@ -1304,8 +1308,8 @@ const FOOD_MYTHS = [
 Object.assign(UI.en,{
  foodTitle:"Food and your kidneys", foodShort:"Food",
  foodDraft:"Draft · pending dietitian review",
- foodIntro:"Lots of food advice about kidneys is passed around in families and WhatsApp groups. Some is right, some is wrong, and some depends on your situation. Pick the one that describes you, then check the common beliefs below.",
- foodWho:"Which describes you?", foodAsk:"Ask your team", foodSrc:"Sources",
+ foodIntro:"Lots of food advice about kidneys is passed around in families and WhatsApp groups. Some is right, some is wrong, and some depends on your situation. Start by checking what you ate today. Below that: guidance for your situation, and common beliefs to test yourself on.",
+ foodWho:"Guidance for your situation", foodAsk:"Ask your team", foodSrc:"Sources",
  foodMythH:"Healthy or not?", foodMythIntro:"Common Malaysian food beliefs, checked against the evidence.",
  foodV:["Myth","Depends on you","Can harm"], foodFor:"Matters most for",
  foodNoNum:"This page gives no gram or millilitre limits for people with kidney disease on purpose. Those depend on your blood tests and are set by your doctor and dietitian.",
@@ -1315,8 +1319,8 @@ Object.assign(UI.en,{
 Object.assign(UI.ms,{
  foodTitle:"Makanan dan buah pinggang anda", foodShort:"Makanan",
  foodDraft:"Draf · menunggu semakan pakar dietetik",
- foodIntro:"Banyak nasihat makanan tentang buah pinggang tersebar dalam keluarga dan kumpulan WhatsApp. Ada yang betul, ada yang salah, dan ada yang bergantung pada keadaan anda. Pilih keadaan yang paling tepat menggambarkan anda, kemudian semak kepercayaan biasa di bawah.",
- foodWho:"Yang mana menggambarkan anda?", foodAsk:"Tanya pasukan rawatan", foodSrc:"Sumber",
+ foodIntro:"Banyak nasihat makanan tentang buah pinggang tersebar dalam keluarga dan kumpulan WhatsApp. Ada yang betul, ada yang salah, dan ada yang bergantung pada keadaan anda. Mulakan dengan menyemak apa yang anda makan hari ini. Di bawahnya: panduan untuk keadaan anda, dan kepercayaan biasa untuk menguji diri anda.",
+ foodWho:"Panduan untuk keadaan anda", foodAsk:"Tanya pasukan rawatan", foodSrc:"Sumber",
  foodMythH:"Sihat atau tidak?", foodMythIntro:"Kepercayaan makanan yang biasa di Malaysia, disemak berdasarkan bukti.",
  foodV:["Mitos","Bergantung pada anda","Boleh memudaratkan"], foodFor:"Paling penting untuk",
  foodNoNum:"Halaman ini sengaja tidak memberi had gram atau mililiter untuk pesakit buah pinggang. Had itu bergantung pada ujian darah anda dan ditetapkan oleh doktor serta pakar dietetik.",
@@ -1883,8 +1887,7 @@ function fcResults(){
    ${shown.length?`<ul class="fc-msgs">${shown.map(k=>`<li>${fMsg(k)}</li>`).join("")}</ul>`:`<p class="fc-none">${U("fcNone")}</p>`}
    ${f.sw&&s>=2?`<p class="fc-sw"><b>${U("fcSwap")}:</b> ${L(f.sw)}</p>`:""}
    ${refs.length?`<p class="f-src">${fRef(refs)}</p>`:""}</li>`; }).join("");
- return `<p class="fc-for">${U("fcFor")}: <b>${L(FOOD_SIT[foodSit].label)}</b> <span class="small">(${U("fcChange")})</span></p>
-  <div class="fc-sum">${cnt.map((n,i)=>`<div class="fc-sc fc-sc${i}"><span class="num-t">${n}</span>${U("fcSum")[i]}</div>`).join("")}</div>
+ return `<div class="fc-sum">${cnt.map((n,i)=>`<div class="fc-sc fc-sc${i}"><span class="num-t">${n}</span>${U("fcSum")[i]}</div>`).join("")}</div>
   <h4>${U("fcPlate")}</h4><p class="small fc-pn">${U("fcPlateNote")}</p><div class="fc-plate">${bars}</div><p class="fc-pm">${U("fcPlateMsg")[pm]}</p>
   ${known.length?`<h4>${U("fcEach")}</h4><ul class="fc-items">${items}</ul>`:""}
   ${unk.length?`<div class="fc-unk"><h4>${U("fcUnknown")}</h4><p>${unk.map(esc).join(", ")}</p><p class="small">${U("fcUnknownNote")}</p></div>`:""}`;
@@ -1909,13 +1912,9 @@ function renderFood(){
  $("#view").innerHTML=`<div class="page"><article class="check food">
   <header class="chap-h" style="grid-template-columns:1fr"><p class="f-draft">${U("foodDraft")}</p><h2>${U("foodTitle")}</h2></header>
   <p class="lead-s">${U("foodIntro")}</p>
-  <section class="f-who" aria-labelledby="fWhoH"><h3 id="fWhoH">${U("foodWho")}</h3>
-   <div class="f-tabs" role="tablist">${FOOD_SIT.map((s,i)=>`<button role="tab" id="ft-${i}" aria-controls="fPanel" aria-selected="${i===foodSit}" tabindex="${i===foodSit?0:-1}" data-s="${i}" class="${i===foodSit?"on":""}">${L(s.label)}</button>`).join("")}</div>
-   <div class="f-panel" id="fPanel" role="tabpanel" aria-labelledby="ft-${foodSit}">${foodPanel()}</div>
-   <p class="small f-nonum">${U("foodNoNum")}</p>
-  </section>
   <section class="f-chk" aria-labelledby="fcH"><h3 id="fcH">${U("fcH")}</h3><p>${U("fcIntro")}</p>
    <div class="fc-box">
+    <div class="fc-who"><label for="fcSit">${U("fcFor")}</label><select id="fcSit">${FOOD_SIT.map((x,n)=>`<option value="${n}" ${n===foodSit?"selected":""}>${L(x.label)}</option>`).join("")}</select></div>
     <div class="fc-in"><label class="sr" for="fcIn">${U("fcH")}</label><input id="fcIn" type="text" autocomplete="off" placeholder="${U("fcPh")}" role="combobox" aria-expanded="false" aria-controls="fcSug" aria-autocomplete="list"><button class="btn" id="fcAdd">${U("fcAdd")}</button></div>
     <ul class="fc-sug" id="fcSug" role="listbox" hidden></ul>
     <div class="fc-quick"><span class="small">${U("fcQuick")}:</span>${FOOD_QUICK.map(id=>`<button data-q="${id}">+ ${L(FDB[id].n).replace(/\s*\(.*\)/,"")}</button>`).join("")}</div>
@@ -1924,6 +1923,11 @@ function renderFood(){
    </div>
    <div class="fc-res" id="fcRes" aria-live="polite">${fcResults()}</div>
    <p class="small fc-note">${U("fcNote")}</p>
+  </section>
+  <section class="f-who" aria-labelledby="fWhoH"><h3 id="fWhoH">${U("foodWho")}</h3>
+   <div class="f-tabs" role="tablist">${FOOD_SIT.map((s,i)=>`<button role="tab" id="ft-${i}" aria-controls="fPanel" aria-selected="${i===foodSit}" tabindex="${i===foodSit?0:-1}" data-s="${i}" class="${i===foodSit?"on":""}">${L(s.label)}</button>`).join("")}</div>
+   <div class="f-panel" id="fPanel" role="tabpanel" aria-labelledby="ft-${foodSit}">${foodPanel()}</div>
+   <p class="small f-nonum">${U("foodNoNum")}</p>
   </section>
   <section class="f-myths" aria-labelledby="fMythH"><h3 id="fMythH">${U("fgH")}</h3><p>${U("fgIntro")}</p>
    <p class="fg-score"><span id="fgScore" class="num-t" aria-live="polite">${fgScore()}</span> <button class="btn quiet" id="fgReset">${U("fgReset")}</button></p>
@@ -1935,10 +1939,11 @@ function renderFood(){
  const tabs=[...document.querySelectorAll(".f-tabs button")];
  const pick=(i,focus)=>{ foodSit=i; store.set("ld_food",i);
   tabs.forEach((b,j)=>{const on=j===i; b.classList.toggle("on",on); b.setAttribute("aria-selected",on); b.tabIndex=on?0:-1;});
-  const p=$("#fPanel"); p.innerHTML=foodPanel(); p.setAttribute("aria-labelledby","ft-"+i); $("#fcRes").innerHTML=fcResults(); if(focus) tabs[i].focus(); };
+  const p=$("#fPanel"); p.innerHTML=foodPanel(); p.setAttribute("aria-labelledby","ft-"+i); $("#fcRes").innerHTML=fcResults(); $("#fcSit").value=i; if(focus) tabs[i].focus(); };
  tabs.forEach((b,i)=>{ b.onclick=()=>pick(i);
   b.onkeydown=e=>{ const k=e.key; if(k==="ArrowRight"||k==="ArrowDown"){e.preventDefault();pick((i+1)%tabs.length,true);} else if(k==="ArrowLeft"||k==="ArrowUp"){e.preventDefault();pick((i+tabs.length-1)%tabs.length,true);} }; });
  // checker
+ $("#fcSit").onchange=e=>pick(+e.target.value);
  const inp=$("#fcIn"), sug=$("#fcSug"); let sel=-1, cand=[];
  const hide=()=>{ sug.hidden=true; inp.setAttribute("aria-expanded","false"); sel=-1; };
  const show=()=>{ const q=inp.value.split(/[,;]/).pop(); cand=fMatch(q).slice(0,6);
