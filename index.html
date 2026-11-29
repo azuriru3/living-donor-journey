@@ -100,7 +100,9 @@ html{scrollbar-color:var(--rule-strong) var(--paper)}
 @keyframes fade{to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.plate .draw{stroke-dashoffset:0}.plate .fade{opacity:1}}
 
-.contents{border-top:1px solid var(--ink);padding:44px 0 24px}
+.contents{padding:44px 0 72px}
+.toc li:last-child{border-bottom:0}
+@media (min-width:641px){.toc li:nth-last-child(2){border-bottom:0}}
 .contents-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:18px}
 .contents-h h2{margin:0}
 .toc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:56px}
@@ -1005,12 +1007,6 @@ function renderCover(){
    <li><button data-i="${MYTH_IDX}"><span class="n num-t">${MYTH_IDX+1}</span><span class="t">${U("myths")}</span><span class="d">${MYTHS.length} ${lang==="ms"?"kenyataan untuk dinilai":"statements to judge"}</span></button></li>
   </ol>
  </section>
- <dl class="colophon">
-  <div><dt>${U("metaVersion")}</dt><dd>${EDITION.version}</dd></div>
-  <div><dt>${U("metaChecked")}</dt><dd>${fmtDate(EDITION.checked)}</dd></div>
-  <div><dt>${U("metaReview")}</dt><dd class="status-pending">${U("metaReviewVal")}</dd></div>
-  <div><dt>${U("metaAudience")}</dt><dd>${U("metaAudienceVal")}</dd></div>
- </dl>
  </div>`;
  $("#startBtn").onclick=()=>goStage(0);
  $("#reviewBtn").onclick=()=>{view="review";render();toTop();};
