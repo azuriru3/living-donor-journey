@@ -366,6 +366,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--stamp);outline-off
 .rvw-sec input{width:20px;height:20px;accent-color:var(--ink)}
 .rvw-sec .n{color:var(--stamp);font-weight:700}
 .rvw-sec .m{color:var(--muted);text-align:right}
+.rvw-x{display:inline-block;margin-left:6px;padding:1px 8px;border:1px solid var(--stamp);border-radius:99px;color:var(--stamp);font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:2px}
 .rvw-total{font-weight:700;margin:16px 0}
 .rvw-endorse{border:0;border-top:1px solid var(--rule-strong);padding:18px 0 0;margin:26px 0 0;min-width:0}
 .rvw-endorse legend{font-family:Newsreader,serif;font-size:1.2rem;font-weight:600;padding:18px 0 0;float:left;width:100%}
@@ -713,7 +714,7 @@ const UI = {
   foot2:(v,d,n,e)=>`Content version ${v} · Sources last checked ${d} · ${n?`Reviewed by ${n} verified clinician${n>1?"s":""}${e?`, ${e} endorse${e>1?"":"s"} it for patient education`:""}`:"Clinical review pending"}`,
   rvTitle:"Clinician review", rvIntro:"Thank you for helping. Each key claim appears on its own card. Tap Accurate to go straight to the next one, or flag it and suggest a fix. Your progress is saved on this device, so you can stop and come back, and you can submit whatever you have done at any point.",
   rvOverview:"Overview", rvFinalH:"Final thoughts", rvOf:(i,n)=>`${i} of ${n}`, rvLeft:m=>`about ${m} min left`, rvProgress:"Review progress",
-  rvScopeH:"Choose what to review", rvAll:"Select all", rvNone:"Clear", rvDoneShort:"done", rvClaimsMin:(n,m)=>`${n} claim${n>1?"s":""} · ~${m} min`,
+  rvScopeH:"Choose what to review", rvAll:"Select all", rvExtra:"Extra", rvNone:"Clear", rvDoneShort:"done", rvClaimsMin:(n,m)=>`${n} claim${n>1?"s":""} · ~${m} min`,
   rvTotal:(n,m)=>n?`${n} claims selected · about ${m} minutes`:"Select at least one section", rvStart:"Start review", rvContinue:"Continue where I left off", rvSkipEnd:"Skip to comments and submit",
   rvClaimNo:n=>`Claim ${n}`, rvHint:"Keyboard: 1–4 to mark · ← → to move", rvAddNote:"Add a note", rvSkip:"Skip",
   rvRateStep:"Section rating", rvRateQ2:l=>`Overall, how clear is “${l}” for patients?`, rvRate1:"1 · Confusing", rvRate5:"5 · Very clear",
@@ -768,7 +769,7 @@ const UI = {
   foot2:(v,d,n,e)=>`Versi kandungan ${v} · Sumber terakhir disemak ${d} · ${n?`Disemak oleh ${n} klinisian yang disahkan${e?`, ${e} menyokongnya untuk pendidikan pesakit`:""}`:"Semakan klinikal belum dibuat"}`,
   rvTitle:"Semakan klinikal", rvIntro:"Terima kasih kerana membantu. Setiap kenyataan utama dipaparkan pada kadnya sendiri. Ketik Tepat untuk terus ke kenyataan seterusnya, atau tandakannya dan cadangkan pembetulan. Kemajuan anda disimpan pada peranti ini, jadi anda boleh berhenti dan kembali, dan anda boleh menghantar apa-apa yang telah dibuat pada bila-bila masa.",
   rvOverview:"Senarai", rvFinalH:"Ulasan akhir", rvOf:(i,n)=>`${i} daripada ${n}`, rvLeft:m=>`kira-kira ${m} minit lagi`, rvProgress:"Kemajuan semakan",
-  rvScopeH:"Pilih bahagian untuk disemak", rvAll:"Pilih semua", rvNone:"Kosongkan", rvDoneShort:"selesai", rvClaimsMin:(n,m)=>`${n} kenyataan · ~${m} minit`,
+  rvScopeH:"Pilih bahagian untuk disemak", rvAll:"Pilih semua", rvExtra:"Tambahan", rvNone:"Kosongkan", rvDoneShort:"selesai", rvClaimsMin:(n,m)=>`${n} kenyataan · ~${m} minit`,
   rvTotal:(n,m)=>n?`${n} kenyataan dipilih · kira-kira ${m} minit`:"Pilih sekurang-kurangnya satu bahagian", rvStart:"Mula menyemak", rvContinue:"Sambung dari tempat terakhir", rvSkipEnd:"Langkau ke ulasan dan hantar",
   rvClaimNo:n=>`Kenyataan ${n}`, rvHint:"Papan kekunci: 1–4 untuk menanda · ← → untuk beralih", rvAddNote:"Tambah catatan", rvSkip:"Langkau",
   rvRateStep:"Penilaian bahagian", rvRateQ2:l=>`Secara keseluruhan, sejauh mana “${l}” jelas untuk pesakit?`, rvRate1:"1 · Mengelirukan", rvRate5:"5 · Sangat jelas",
@@ -2241,7 +2242,7 @@ function loadRvStatus(){ if(!rvStatusP) rvStatusP=fetch("/api/review-status").th
 function saveReview(){ store.set("ld_review",review); }
 function reviewCounts(){ const v=Object.values(review.marks); return [v.filter(x=>x==="ok").length,v.filter(x=>x==="factual"||x==="wording").length,v.filter(x=>x==="unsure").length]; }
 function roleLabel(r){ return (U("rvRoles")[r])||r; }
-function rvGroups(){ return [...STAGES.map((s,si)=>({si:String(si),n:si+1,label:L(s.short)})),{si:"f",n:"F",label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>ci).filter(ci=>String(CLAIMS[ci][0])===g.si)})); }
+function rvGroups(){ return [...STAGES.map((s,si)=>({si:String(si),n:si+1,label:L(s.short)})),{si:"f",n:"",extra:true,label:U("foodShort")}].map(g=>({...g,items:CLAIMS.map((cl,ci)=>ci).filter(ci=>String(CLAIMS[ci][0])===g.si)})); }
 function rvScope(){ const all=rvGroups().map(g=>g.si); return Array.isArray(review.scope)?review.scope.filter(x=>all.includes(x)):all; }
 function rvSteps(){ const sc=rvScope(), st=[{t:"intro"}];
  rvGroups().filter(g=>sc.includes(g.si)).forEach(g=>{ g.items.forEach(ci=>st.push({t:"claim",ci,g})); st.push({t:"rate",g}); });
@@ -2264,7 +2265,7 @@ function renderReview(){
  const pct=Math.round(100*review.pos/(steps.length-1));
  const top=step.t==="intro"?"":`<div class="rvw-top">
    <button class="rvw-ov" id="rvOv">${ICO.left} ${U("rvOverview")}</button>
-   <span class="rvw-where">${step.g?`<b>${step.g.n}</b> ${esc(step.g.label)}`:U(step.t==="final"?"rvFinalH":"rvWhoH")}</span>
+   <span class="rvw-where">${step.g?`${step.g.n?`<b>${step.g.n}</b> `:""}${esc(step.g.label)}${step.g.extra?` <span class="rvw-x">${U("rvExtra")}</span>`:""}`:U(step.t==="final"?"rvFinalH":"rvWhoH")}</span>
    <span class="rvw-cnt num-t">${[step.t==="claim"?U("rvOf")(claimIdx,nClaims):"",left?U("rvLeft")(Math.max(1,Math.ceil(left*RV_SEC_PER_CLAIM/60))):""].filter(Boolean).join(" · ")}</span>
    <div class="rvw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${U("rvProgress")}"><i style="width:${pct}%"></i></div></div>`;
  let body="", nav="";
@@ -2278,7 +2279,7 @@ function renderReview(){
    <fieldset class="rvw-scope"><legend>${U("rvScopeH")}</legend>
     <div class="rvw-scope-all"><button class="linkish" id="rvAll">${U("rvAll")}</button> · <button class="linkish" id="rvNone">${U("rvNone")}</button></div>
     ${rvGroups().map(g=>{ const done=g.items.filter(ci=>review.marks[ci]).length;
-     return `<label class="rvw-sec"><input type="checkbox" data-sc="${g.si}" ${sc.includes(g.si)?"checked":""}><span class="n num-t">${g.n}</span><span class="t">${esc(g.label)}</span><span class="m small num-t">${done?`${done}/${g.items.length} ${U("rvDoneShort")} · `:""}${U("rvClaimsMin")(g.items.length,Math.max(1,Math.round(g.items.length*RV_SEC_PER_CLAIM/60)))}</span></label>`; }).join("")}
+     return `<label class="rvw-sec"><input type="checkbox" data-sc="${g.si}" ${sc.includes(g.si)?"checked":""}><span class="n num-t">${g.n}</span><span class="t">${esc(g.label)}${g.extra?` <span class="rvw-x">${U("rvExtra")}</span>`:""}</span><span class="m small num-t">${done?`${done}/${g.items.length} ${U("rvDoneShort")} · `:""}${U("rvClaimsMin")(g.items.length,Math.max(1,Math.round(g.items.length*RV_SEC_PER_CLAIM/60)))}</span></label>`; }).join("")}
    </fieldset>
    <p class="rvw-total num-t" id="rvTotal">${U("rvTotal")(tot,Math.max(1,Math.ceil(tot*RV_SEC_PER_CLAIM/60)))}</p>
    <div class="cta"><button class="btn" id="rvStart" ${tot?"":"disabled"}>${started?U("rvContinue"):U("rvStart")} ${ICO.right}</button><button class="btn quiet" id="rvToEnd">${U("rvSkipEnd")}</button></div>
