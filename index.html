@@ -295,7 +295,10 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--stamp);outline-off
 .claim textarea{margin:10px 0 0 2.2rem;width:calc(100% - 2.2rem);min-height:52px;resize:vertical}
 .rv-who{border:1px solid var(--rule-strong);border-radius:var(--r);background:var(--surface);padding:6px 20px 16px;margin:24px 0;display:grid;grid-template-columns:1fr 1fr;column-gap:20px;min-width:0}
 .rv-who legend{font-family:Newsreader,serif;font-size:1.25rem;font-weight:600;padding:0 6px;margin-left:-6px}
-.rv-who .field{margin:12px 0;max-width:none;min-width:0}
+.rv-who .field{margin:12px 0;max-width:none;min-width:0;align-content:start}
+.field[hidden]{display:none}
+.rv-who .rv-reg,.rv-who .rv-wide{grid-column:1/-1}
+.rv-who .rv-reg input{max-width:calc(50% - 10px)}
 .rv-who .field input,.rv-who .field select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--rule-strong);border-radius:var(--r);font:inherit;background:var(--paper);color:var(--ink)}
 .rv-who [aria-invalid="true"]{border-color:var(--kidney);box-shadow:0 0 0 2px var(--kidney-soft)}
 .rv-chk,.rv-pdpa{grid-column:1/-1}
@@ -319,6 +322,7 @@ input[type=text]:focus,textarea:focus{outline:2px solid var(--stamp);outline-off
 .rv-msg.ok{color:var(--good)}
 .rv-msg.err{color:var(--kidney)}
 .linkish{background:none;border:0;padding:0;font:inherit;color:var(--stamp);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rvw{padding-top:56px;padding-bottom:80px}
 .rvw .chapter.review{max-width:760px;margin:0 auto;outline:none}
 .rvw-lead{max-width:var(--measure)}
 .rvw-top{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;margin-bottom:22px}
@@ -392,6 +396,8 @@ footer .in span{max-width:90ch}
 @media (max-width:980px){
   .book{grid-template-columns:1fr;gap:0;padding-top:0}
   .chapter.review{padding-top:32px}
+  .rvw{padding-top:0}
+  .rv-who .rv-reg input{max-width:none}
   .rail{display:none}
   .toc-m{display:block;position:sticky;top:var(--mast-h,61px);z-index:4;background:var(--paper);border-bottom:1px solid var(--ink);margin:0 -28px 28px;padding:0 28px}
   .toc-m summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;cursor:pointer;min-height:48px}
@@ -761,7 +767,7 @@ const UI = {
   foot1:"Projek pendidikan pesakit secara bebas, disediakan oleh seorang bakal penderma hidup. Tidak bergabung dengan atau disokong oleh Kementerian Kesihatan Malaysia, Hospital Kuala Lumpur atau Pusat Transplan Nasional.",
   foot2:(v,d,n,e)=>`Versi kandungan ${v} · Sumber terakhir disemak ${d} · ${n?`Disemak oleh ${n} klinisian yang disahkan${e?`, ${e} menyokongnya untuk pendidikan pesakit`:""}`:"Semakan klinikal belum dibuat"}`,
   rvTitle:"Semakan klinikal", rvIntro:"Terima kasih kerana membantu. Setiap kenyataan utama dipaparkan pada kadnya sendiri. Ketik Tepat untuk terus ke kenyataan seterusnya, atau tandakannya dan cadangkan pembetulan. Kemajuan anda disimpan pada peranti ini, jadi anda boleh berhenti dan kembali, dan anda boleh menghantar apa-apa yang telah dibuat pada bila-bila masa.",
-  rvOverview:"Gambaran keseluruhan", rvFinalH:"Ulasan akhir", rvOf:(i,n)=>`${i} daripada ${n}`, rvLeft:m=>`kira-kira ${m} minit lagi`, rvProgress:"Kemajuan semakan",
+  rvOverview:"Senarai", rvFinalH:"Ulasan akhir", rvOf:(i,n)=>`${i} daripada ${n}`, rvLeft:m=>`kira-kira ${m} minit lagi`, rvProgress:"Kemajuan semakan",
   rvScopeH:"Pilih bahagian untuk disemak", rvAll:"Pilih semua", rvNone:"Kosongkan", rvDoneShort:"selesai", rvClaimsMin:(n,m)=>`${n} kenyataan · ~${m} minit`,
   rvTotal:(n,m)=>n?`${n} kenyataan dipilih · kira-kira ${m} minit`:"Pilih sekurang-kurangnya satu bahagian", rvStart:"Mula menyemak", rvContinue:"Sambung dari tempat terakhir", rvSkipEnd:"Langkau ke ulasan dan hantar",
   rvClaimNo:n=>`Kenyataan ${n}`, rvHint:"Papan kekunci: 1–4 untuk menanda · ← → untuk beralih", rvAddNote:"Tambah catatan", rvSkip:"Langkau",
@@ -2259,7 +2265,7 @@ function renderReview(){
  const top=step.t==="intro"?"":`<div class="rvw-top">
    <button class="rvw-ov" id="rvOv">${ICO.left} ${U("rvOverview")}</button>
    <span class="rvw-where">${step.g?`<b>${step.g.n}</b> ${esc(step.g.label)}`:U(step.t==="final"?"rvFinalH":"rvWhoH")}</span>
-   <span class="rvw-cnt num-t">${step.t==="claim"?U("rvOf")(claimIdx,nClaims):""}${left?` · ${U("rvLeft")(Math.max(1,Math.ceil(left*RV_SEC_PER_CLAIM/60)))}`:""}</span>
+   <span class="rvw-cnt num-t">${[step.t==="claim"?U("rvOf")(claimIdx,nClaims):"",left?U("rvLeft")(Math.max(1,Math.ceil(left*RV_SEC_PER_CLAIM/60))):""].filter(Boolean).join(" · ")}</span>
    <div class="rvw-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="${U("rvProgress")}"><i style="width:${pct}%"></i></div></div>`;
  let body="", nav="";
  const navBtns=(nextLbl,primary)=>`<div class="rvw-nav"><button class="btn ghost" id="rvPrev">${ICO.left} ${U("back")}</button><button class="btn ${primary?"":"quiet"}" id="rvNext">${nextLbl} ${ICO.right}</button></div>`;
@@ -2319,10 +2325,10 @@ function renderReview(){
    <fieldset class="rv-who" id="rvWho"><legend>${U("rvWhoH")}</legend>
     <div class="field"><label for="rvName">${U("rvFName")} *</label><input type="text" id="rvName" data-w="name" value="${esc(w.name)}" autocomplete="name" maxlength="120"></div>
     <div class="field"><label for="rvRole">${U("rvFRole")} *</label><select id="rvRole" data-w="role"><option value="">${U("rvFChoose")}</option>${RV_ROLES.map(r=>`<option value="${r}" ${w.role===r?"selected":""}>${roleLabel(r)}</option>`).join("")}</select></div>
-    <div class="field" id="rvRoleOtherF" ${w.role==="other"?"":"hidden"}><label for="rvRoleOther">${U("rvFRoleOther")}</label><input type="text" id="rvRoleOther" data-w="roleOther" value="${esc(w.roleOther)}" maxlength="80"></div>
+    <div class="field rv-wide" id="rvRoleOtherF" ${w.role==="other"?"":"hidden"}><label for="rvRoleOther">${U("rvFRoleOther")}</label><input type="text" id="rvRoleOther" data-w="roleOther" value="${esc(w.roleOther)}" maxlength="80"></div>
     <div class="field"><label for="rvHosp">${U("rvFHosp")} *</label><input type="text" id="rvHosp" data-w="hospital" value="${esc(w.hospital)}" autocomplete="organization" maxlength="160"></div>
-    <div class="field"><label for="rvReg">${U("rvFReg")}</label><input type="text" id="rvReg" data-w="regNo" value="${esc(w.regNo)}" maxlength="40"><span class="small">${U("rvFRegHint")}</span></div>
     <div class="field"><label for="rvEmail">${U("rvFEmail")} *</label><input type="email" id="rvEmail" data-w="email" value="${esc(w.email)}" autocomplete="email" maxlength="160"></div>
+    <div class="field rv-reg"><label for="rvReg">${U("rvFReg")}</label><input type="text" id="rvReg" data-w="regNo" value="${esc(w.regNo)}" maxlength="40"><span class="small">${U("rvFRegHint")}</span></div>
     <label class="rv-chk"><input type="checkbox" data-w="consentContact" ${w.consentContact?"checked":""}> <span>${U("rvFContact")}</span></label>
     <label class="rv-chk"><input type="checkbox" data-w="consentName" ${w.consentName?"checked":""}> <span>${U("rvFNameOk")}</span></label>
     <p class="small rv-pdpa">${U("rvPdpa")}</p>
