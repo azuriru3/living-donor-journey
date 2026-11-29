@@ -1799,7 +1799,8 @@ Object.assign(UI.en,{
  dyStep:(a,b)=>`Step ${a} of ${b}`, dyBack:"Back", dyCont:"Next", dySave:"Save visit", dyCancel:"Cancel", dySaveNext:"Save",
  dyS1:"When and where?", dyS1h:"The date of the visit and the hospital or clinic.", dyDate:"Date of visit", dyPlace:"Hospital or clinic", dyPlacePh:"e.g. HKL",
  dyS2:"What was done?", dyS2h:"Tap everything that happened. You don't need the exact names.", dyOther:"Anything else?", dyOtherPh:"e.g. weighed, height measured",
- dyFiles:"Papers from the hospital", dyFilesH:"Optional. A photo or PDF of a form, letter or appointment card. Forms often show your IC number: they stay on this phone and are never added to family messages.", dyAddFile:"Add photo or PDF", dyFileBig:"That file is too big (15 MB at most).", dyFileNo:"This browser can't keep files. Try Chrome or Safari, not private mode.", dyRm:"Remove", dyOpen:"Open", dyPapers:"Papers", dyClose:"Close", dyShareFile:"Save or share", dyPdfTip:"PDFs open best in your phone's own viewer.",
+ dyFiles:"Papers from the hospital", dyFilesH:"Optional. A photo or PDF of a form, letter or appointment card. Forms often show your IC number: they stay on this phone and are never added to family messages.", dyAddFile:"Add photo or PDF", dyFileBig:"That file is too big (15 MB at most).", dyFileNo:"This browser can't keep files. Try Chrome or Safari, not private mode.", dyRm:"Remove", dyOpen:"Open", dyPapers:"Papers", dyFuture:d=>`${d} hasn't happened yet. You log a visit after it happens. Do you want to save this date as your next visit?`, dyFutureYes:"Save as next visit", dyFutureNo:"Change the date",
+ dyClose:"Close", dyShareFile:"Save or share", dyPdfTip:"PDFs open best in your phone's own viewer.",
  dyCal:"Add to calendar", dyCalIcs:"Phone calendar (.ics)", dyCalG:"Google Calendar", dyCalTip:"Adds a reminder the evening before. If you need to collect 24-hour urine, it also adds a 7am reminder the day before to start.",
  dyCalVisit:"Hospital visit", dyCalStart:"Start 24-hour urine collection", dyCalStartD:"Follow the nurse's instructions. Bring the container to tomorrow's visit.", dyCalPrep:"Before you go", dyCalQs:"Questions to ask",
  dyS3:"What did the doctor or nurse say?", dyS3h:"Pick the closest one. Add their words if you remember them.", dyNote:"In their words (optional)", dyNotePh:"e.g. results in 2 weeks",
@@ -1844,7 +1845,8 @@ Object.assign(UI.ms,{
  dyStep:(a,b)=>`Langkah ${a} daripada ${b}`, dyBack:"Kembali", dyCont:"Seterusnya", dySave:"Simpan lawatan", dyCancel:"Batal", dySaveNext:"Simpan",
  dyS1:"Bila dan di mana?", dyS1h:"Tarikh lawatan dan nama hospital atau klinik.", dyDate:"Tarikh lawatan", dyPlace:"Hospital atau klinik", dyPlacePh:"cth. HKL",
  dyS2:"Apa yang dibuat?", dyS2h:"Tekan semua yang berlaku. Anda tidak perlu tahu nama tepatnya.", dyOther:"Ada lagi?", dyOtherPh:"cth. timbang berat, ukur tinggi",
- dyFiles:"Kertas dari hospital", dyFilesH:"Pilihan. Gambar atau PDF borang, surat atau kad temu janji. Borang biasanya ada nombor IC anda: ia kekal di telefon ini dan tidak dimasukkan ke dalam mesej keluarga.", dyAddFile:"Tambah gambar atau PDF", dyFileBig:"Fail itu terlalu besar (maksimum 15 MB).", dyFileNo:"Pelayar ini tidak boleh menyimpan fail. Cuba Chrome atau Safari, bukan mod peribadi.", dyRm:"Buang", dyOpen:"Buka", dyPapers:"Kertas", dyClose:"Tutup", dyShareFile:"Simpan atau kongsi", dyPdfTip:"PDF paling elok dibuka dengan aplikasi telefon anda sendiri.",
+ dyFiles:"Kertas dari hospital", dyFilesH:"Pilihan. Gambar atau PDF borang, surat atau kad temu janji. Borang biasanya ada nombor IC anda: ia kekal di telefon ini dan tidak dimasukkan ke dalam mesej keluarga.", dyAddFile:"Tambah gambar atau PDF", dyFileBig:"Fail itu terlalu besar (maksimum 15 MB).", dyFileNo:"Pelayar ini tidak boleh menyimpan fail. Cuba Chrome atau Safari, bukan mod peribadi.", dyRm:"Buang", dyOpen:"Buka", dyPapers:"Kertas", dyFuture:d=>`${d} belum berlaku. Lawatan direkod selepas ia berlaku. Simpan tarikh ini sebagai lawatan seterusnya?`, dyFutureYes:"Simpan sebagai lawatan seterusnya", dyFutureNo:"Tukar tarikh",
+ dyClose:"Tutup", dyShareFile:"Simpan atau kongsi", dyPdfTip:"PDF paling elok dibuka dengan aplikasi telefon anda sendiri.",
  dyCal:"Tambah ke kalendar", dyCalIcs:"Kalendar telefon (.ics)", dyCalG:"Google Calendar", dyCalTip:"Menambah peringatan pada petang sebelumnya. Jika perlu kumpul air kencing 24 jam, ia juga menambah peringatan jam 7 pagi sehari sebelum untuk mula.",
  dyCalVisit:"Lawatan hospital", dyCalStart:"Mula kumpul air kencing 24 jam", dyCalStartD:"Ikut arahan jururawat. Bawa bekas ke lawatan esok.", dyCalPrep:"Sebelum pergi", dyCalQs:"Soalan untuk ditanya",
  dyS3:"Apa kata doktor atau jururawat?", dyS3h:"Pilih yang paling hampir. Tambah kata-kata mereka jika anda ingat.", dyNote:"Dalam kata-kata mereka (pilihan)", dyNotePh:"cth. keputusan dalam 2 minggu",
@@ -2886,7 +2888,7 @@ function renderDyForm(){
  const chip=(on,attr,label)=>`<button type="button" class="${on?"on":""}" ${attr} aria-pressed="${on}">${ICO.check}${label}</button>`;
  let body="";
  if(st===1) body=`<h3>${U("dyS1")}</h3><p class="hint">${U("dyS1h")}</p>
-  <label class="fl" for="fDate">${U("dyDate")}</label><input id="fDate" type="date" value="${esc(d.date||"")}" max="${dyToday()}">
+  <label class="fl" for="fDate">${U("dyDate")}</label><input id="fDate" type="date" value="${esc(d.date||"")}" aria-describedby="fDateMsg"><div id="fDateMsg" aria-live="polite"></div>
   <label class="fl" for="fPlace">${U("dyPlace")}</label><input id="fPlace" type="text" value="${esc(d.place||"")}" placeholder="${esc(U("dyPlacePh"))}" autocomplete="off">`;
  if(st===2) body=`<h3>${U("dyS2")}</h3><p class="hint">${U("dyS2h")}</p>
   ${DY_TESTS.map(g=>`<div class="dy-g"><h4>${L(g.g)}</h4><div class="dy-chk">${g.t.map(([id,l])=>chip(d.done.includes(id),`data-t="${id}"`,L(l))).join("")}</div></div>`).join("")}
@@ -2934,7 +2936,13 @@ function renderDyForm(){
  document.querySelectorAll("[data-rp]").forEach(b=>b.onclick=()=>{ keep(); d.prep.splice(+b.dataset.rp,1); renderDyForm(); });
  const pa=$("#fPrepAdd"); if(pa){ const add=()=>{ const v=$("#fPrepIn").value.trim(); if(!v) return; keep(); d.prep.push({t:v,done:false}); renderDyForm(); $("#fPrepIn").focus(); }; pa.onclick=add; $("#fPrepIn").onkeydown=e=>{ if(e.key==="Enter"){ e.preventDefault(); add(); } }; }
  $("#fBack").onclick=()=>{ if(first){ dyForm=null; render(); toTop(); return; } keep(); f.step--; renderDyForm(); toTop(); };
- $("#dyF").onsubmit=e=>{ e.preventDefault(); keep(); if(!last){ f.step++; renderDyForm(); toTop(); const h=document.querySelector(".dy-f h3"); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } return; } dyCommit(); };
+ $("#dyF").onsubmit=e=>{ e.preventDefault(); keep();
+  if(st===1&&f.mode!=="next"&&d.date>dyToday()){ // a future date is a plan, not a visit that happened
+   $("#fDateMsg").innerHTML=`<div class="dy-card" style="margin:10px 0 0;padding:14px 16px"><p style="margin:0 0 10px">${U("dyFuture")(dyFmt(d.date))}</p><div class="dy-acts" style="margin:0"><button type="button" class="btn" id="fAsNext">${U("dyFutureYes")}</button><button type="button" class="btn ghost" id="fFixDate">${U("dyFutureNo")}</button></div></div>`;
+   $("#fAsNext").onclick=()=>{ if(d.place) diary.place=d.place; const n=diary.next; dyForm={mode:"next",step:4,blobs:{},rmF:[],d:{nextDate:d.date,nextWhat:n.date===d.date?n.what:"",prep:n.date===d.date?n.prep.map(p=>Object.assign({},p)):[]}}; renderDyForm(); toTop(); };
+   $("#fFixDate").onclick=()=>{ $("#fDateMsg").innerHTML=""; $("#fDate").focus(); };
+   return;
+  } if(!last){ f.step++; renderDyForm(); toTop(); const h=document.querySelector(".dy-f h3"); if(h){ h.tabIndex=-1; h.focus({preventScroll:true}); } return; } dyCommit(); };
  const h=document.querySelector(".dy-f input,.dy-f textarea"); if(h&&st!==2&&st!==3&&matchMedia("(pointer:fine)").matches) h.focus();
 }
 function dyUnsureBox(){ return `<div class="dy-card" style="margin:12px 0 0;padding:14px 16px"><p style="margin:0 0 6px">${U("dyUnsureTip")}</p><div class="dy-add" style="margin:0"><label class="sr" for="fUnsureIn">${U("dyQsPh")}</label><input id="fUnsureIn" type="text" placeholder="${esc(U("dyQsPh"))}" autocomplete="off"><button type="button" class="btn ghost" id="fUnsureAdd">${U("dyUnsureAdd")}</button></div></div>`; }
