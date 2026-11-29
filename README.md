@@ -106,6 +106,8 @@ A private diary for a donor going through evaluation. After each visit, a five-s
 
 **Papers:** each visit can hold photos or PDFs (forms, letters, appointment cards). They are stored in IndexedDB on the device, large photos are resized to 2000px, they are included in the backup file, and they are never added to family messages.
 
+**Calendar:** the next visit can be added to the phone calendar (.ics) or Google Calendar, with a reminder the evening before, and a 7am reminder the day before to start a 24-hour urine collection when that prep is ticked.
+
 **Update my family** writes a short or detailed message in English or BM from a logged visit. You can edit it, then send it with WhatsApp, the share sheet or copy. Private notes are never included.
 
 **Privacy:** everything is stored in the browser (IndexedDB, with a localStorage fallback). Nothing is sent to a server. Users can save and restore a JSON backup. The site is installable as an app (`manifest.webmanifest`, `sw.js`, `icons/`). Installing matters on iPhone, because Safari can clear website data after 7 days of not using the site.

@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Kidney · Living Donor Journey</title>
 <meta name="description" content="A bilingual (English and Bahasa Malaysia) guide to living kidney donation in Malaysia, stage by stage, with sources.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Kidney">
+<meta property="og:title" content="My Kidney · Living kidney donation in Malaysia, one stage at a time">
+<meta property="og:description" content="A free bilingual (EN/BM) guide for people thinking about donating a kidney, with a checklist and a private visit diary.">
+<meta property="og:url" content="https://mykidney.riril.dev/">
+<meta property="og:image" content="https://mykidney.riril.dev/icons/og-card.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Kidney: living kidney donation in Malaysia, one stage at a time">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f5f2ea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -682,6 +691,15 @@ footer .in span{max-width:90ch}
 .dy-v h4 span{font:400 .9rem var(--body);color:var(--muted)}
 .dy-v p{margin:4px 0}
 .dy-v .dy-tests{margin:8px 0}
+.dy-viewer{position:fixed;inset:0;z-index:200;background:#12161e;display:flex;flex-direction:column;color:#fff}
+.dy-viewer .bar{display:flex;align-items:center;gap:10px;padding:10px 12px;padding-top:max(10px,env(safe-area-inset-top));border-bottom:1px solid rgba(255,255,255,.15)}
+.dy-viewer .bar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.dy-viewer .bar button,.dy-viewer .bar a{background:#fff;color:var(--ink);border:0;border-radius:var(--r);padding:10px 14px;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer;text-decoration:none;white-space:nowrap}
+.dy-viewer .body{flex:1;min-height:0;display:grid;place-items:center;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom));overflow:auto}
+.dy-viewer img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
+.dy-viewer iframe{width:100%;height:100%;border:0;background:#fff}
+.dy-viewer .pdf{text-align:center;max-width:320px}.dy-viewer .pdf p{color:#d8dbe2}
+.dy-calopts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .dy-files{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
 .dy-file{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule);background:var(--paper);border-radius:var(--r);padding:5px 6px 5px 5px;font-size:.88rem;max-width:100%}
 .dy-file a{display:inline-flex;align-items:center;gap:8px;color:var(--ink);min-width:0}
@@ -1781,7 +1799,9 @@ Object.assign(UI.en,{
  dyStep:(a,b)=>`Step ${a} of ${b}`, dyBack:"Back", dyCont:"Next", dySave:"Save visit", dyCancel:"Cancel", dySaveNext:"Save",
  dyS1:"When and where?", dyS1h:"The date of the visit and the hospital or clinic.", dyDate:"Date of visit", dyPlace:"Hospital or clinic", dyPlacePh:"e.g. HKL",
  dyS2:"What was done?", dyS2h:"Tap everything that happened. You don't need the exact names.", dyOther:"Anything else?", dyOtherPh:"e.g. weighed, height measured",
- dyFiles:"Papers from the hospital", dyFilesH:"Optional. A photo or PDF of a form, letter or appointment card. Forms often show your IC number: they stay on this phone and are never added to family messages.", dyAddFile:"Add photo or PDF", dyFileBig:"That file is too big (15 MB at most).", dyFileNo:"This browser can't keep files. Try Chrome or Safari, not private mode.", dyRm:"Remove", dyOpen:"Open", dyPapers:"Papers",
+ dyFiles:"Papers from the hospital", dyFilesH:"Optional. A photo or PDF of a form, letter or appointment card. Forms often show your IC number: they stay on this phone and are never added to family messages.", dyAddFile:"Add photo or PDF", dyFileBig:"That file is too big (15 MB at most).", dyFileNo:"This browser can't keep files. Try Chrome or Safari, not private mode.", dyRm:"Remove", dyOpen:"Open", dyPapers:"Papers", dyClose:"Close", dyShareFile:"Save or share", dyPdfTip:"PDFs open best in your phone's own viewer.",
+ dyCal:"Add to calendar", dyCalIcs:"Phone calendar (.ics)", dyCalG:"Google Calendar", dyCalTip:"Adds a reminder the evening before. If you need to collect 24-hour urine, it also adds a 7am reminder the day before to start.",
+ dyCalVisit:"Hospital visit", dyCalStart:"Start 24-hour urine collection", dyCalStartD:"Follow the nurse's instructions. Bring the container to tomorrow's visit.", dyCalPrep:"Before you go", dyCalQs:"Questions to ask",
  dyS3:"What did the doctor or nurse say?", dyS3h:"Pick the closest one. Add their words if you remember them.", dyNote:"In their words (optional)", dyNotePh:"e.g. results in 2 weeks",
  dyUnsureTip:"Good to know. Add it as a question for next time:", dyUnsureAdd:"Add question",
  dyS4:"When is the next visit?", dyS4h:"Leave the date empty if you don't know yet.", dyNDate:"Date", dyNWhat:"What it's for", dyNWhatPh:"e.g. glucose test", dyNPrep:"Anything to do before?",
@@ -1824,7 +1844,9 @@ Object.assign(UI.ms,{
  dyStep:(a,b)=>`Langkah ${a} daripada ${b}`, dyBack:"Kembali", dyCont:"Seterusnya", dySave:"Simpan lawatan", dyCancel:"Batal", dySaveNext:"Simpan",
  dyS1:"Bila dan di mana?", dyS1h:"Tarikh lawatan dan nama hospital atau klinik.", dyDate:"Tarikh lawatan", dyPlace:"Hospital atau klinik", dyPlacePh:"cth. HKL",
  dyS2:"Apa yang dibuat?", dyS2h:"Tekan semua yang berlaku. Anda tidak perlu tahu nama tepatnya.", dyOther:"Ada lagi?", dyOtherPh:"cth. timbang berat, ukur tinggi",
- dyFiles:"Kertas dari hospital", dyFilesH:"Pilihan. Gambar atau PDF borang, surat atau kad temu janji. Borang biasanya ada nombor IC anda: ia kekal di telefon ini dan tidak dimasukkan ke dalam mesej keluarga.", dyAddFile:"Tambah gambar atau PDF", dyFileBig:"Fail itu terlalu besar (maksimum 15 MB).", dyFileNo:"Pelayar ini tidak boleh menyimpan fail. Cuba Chrome atau Safari, bukan mod peribadi.", dyRm:"Buang", dyOpen:"Buka", dyPapers:"Kertas",
+ dyFiles:"Kertas dari hospital", dyFilesH:"Pilihan. Gambar atau PDF borang, surat atau kad temu janji. Borang biasanya ada nombor IC anda: ia kekal di telefon ini dan tidak dimasukkan ke dalam mesej keluarga.", dyAddFile:"Tambah gambar atau PDF", dyFileBig:"Fail itu terlalu besar (maksimum 15 MB).", dyFileNo:"Pelayar ini tidak boleh menyimpan fail. Cuba Chrome atau Safari, bukan mod peribadi.", dyRm:"Buang", dyOpen:"Buka", dyPapers:"Kertas", dyClose:"Tutup", dyShareFile:"Simpan atau kongsi", dyPdfTip:"PDF paling elok dibuka dengan aplikasi telefon anda sendiri.",
+ dyCal:"Tambah ke kalendar", dyCalIcs:"Kalendar telefon (.ics)", dyCalG:"Google Calendar", dyCalTip:"Menambah peringatan pada petang sebelumnya. Jika perlu kumpul air kencing 24 jam, ia juga menambah peringatan jam 7 pagi sehari sebelum untuk mula.",
+ dyCalVisit:"Lawatan hospital", dyCalStart:"Mula kumpul air kencing 24 jam", dyCalStartD:"Ikut arahan jururawat. Bawa bekas ke lawatan esok.", dyCalPrep:"Sebelum pergi", dyCalQs:"Soalan untuk ditanya",
  dyS3:"Apa kata doktor atau jururawat?", dyS3h:"Pilih yang paling hampir. Tambah kata-kata mereka jika anda ingat.", dyNote:"Dalam kata-kata mereka (pilihan)", dyNotePh:"cth. keputusan dalam 2 minggu",
  dyUnsureTip:"Bagus anda sedar. Jadikan soalan untuk lawatan akan datang:", dyUnsureAdd:"Tambah soalan",
  dyS4:"Bila lawatan seterusnya?", dyS4h:"Biarkan tarikh kosong jika anda belum tahu.", dyNDate:"Tarikh", dyNWhat:"Untuk apa", dyNWhatPh:"cth. ujian glukosa", dyNPrep:"Ada apa-apa yang perlu dibuat sebelumnya?",
@@ -1876,6 +1898,20 @@ const DY_TESTS = [
   ["nurse",{en:"Saw the coordinator / nurse",ms:"Jumpa penyelaras / jururawat"}] ]}
 ];
 const DY_T = Object.fromEntries(DY_TESTS.flatMap(g=>g.t));
+// Plain names for the family message. Tests go under "Done", people under "Saw".
+const DY_FAMN = {
+ blood:{en:"blood test",ms:"ujian darah"}, urine:{en:"urine test",ms:"ujian air kencing"},
+ urine24:{en:"24-hour urine collection",ms:"kumpul air kencing 24 jam"}, ct:{en:"CT scan",ms:"imbasan CT"},
+ us:{en:"ultrasound scan",ms:"imbasan ultrabunyi"}, bloodgroup:{en:"blood group test",ms:"ujian kumpulan darah"},
+ xmatch:{en:"blood match test (crossmatch)",ms:"ujian padanan darah (crossmatch)"}, bp:{en:"blood pressure check",ms:"periksa tekanan darah"},
+ glucose:{en:"blood sugar test",ms:"ujian gula darah"}, ecg:{en:"heart tracing (ECG)",ms:"ECG jantung"},
+ heart:{en:"heart check",ms:"pemeriksaan jantung"}, xray:{en:"chest X-ray",ms:"X-ray dada"}, cancer:{en:"cancer screening",ms:"saringan kanser"}
+};
+const DY_FAMP = {
+ doctor:{en:"the doctor",ms:"doktor"}, nurse:{en:"the transplant coordinator",ms:"penyelaras transplan"},
+ psych:{en:"a psychologist / psychiatrist",ms:"pakar psikologi / psikiatri"}, social:{en:"the social worker",ms:"pegawai kerja sosial"},
+ advocate:{en:"the donor advocate",ms:"advokat penderma"}
+};
 const DY_SAID = [
  ["fine",{en:"So far, so good",ms:"Setakat ini baik"}],
  ["wait",{en:"Waiting for results",ms:"Menunggu keputusan"}],
@@ -2756,7 +2792,8 @@ function dyNextCard(){
    <p>${n.what?dyFmt(n.date,null,{weekday:"long",day:"numeric",month:"long"})+" · ":""}${when}${d<0?` <button class="btn quiet" id="dyLogNow">${U("dyLog")}</button>`:""}</p></div>`;
  } else head=`<p style="margin:0">${U("dyNextNone")}</p>`;
  return `${head}
-  <div class="dy-vact" style="margin-top:10px"><button id="dyEditNext">${n.date||n.what?U("dyEditNext"):U("dySetNext")}</button></div>
+  <div class="dy-vact" style="margin-top:10px"><button id="dyEditNext">${n.date||n.what?U("dyEditNext"):U("dySetNext")}</button>${n.date&&dyDays(n.date)>=0?`<button id="dyCalBtn" aria-expanded="false" aria-controls="dyCalOpts">${U("dyCal")}</button>`:""}</div>
+  ${n.date&&dyDays(n.date)>=0?`<div id="dyCalOpts" hidden><div class="dy-calopts"><button type="button" class="btn ghost" id="dyIcs">${U("dyCalIcs")}</button><a class="btn ghost" id="dyGcal" href="${dyGcal()}" target="_blank" rel="noopener">${U("dyCalG")}</a></div><p class="small" style="margin:8px 0 0">${U("dyCalTip")}</p></div>`:""}
   <p class="dy-sub">${U("dyPrep")}</p>
   ${n.prep.length?`<ul class="dy-ticks">${n.prep.map((p,i)=>`<li style="display:flex"><button class="dy-tick ${p.done?"on":""}" data-prep="${i}" aria-pressed="${!!p.done}"><span class="box">${ICO.check}</span><span class="tx">${esc(p.k?L(Object.fromEntries(DY_PREP)[p.k]||{en:p.t,ms:p.t}):p.t)}</span><span></span></button><button class="dy-x" data-rmprep="${i}" aria-label="${esc(U("dyDel"))}">${ICO.cross}</button></li>`).join("")}</ul>`:`<p class="small" style="margin:0">${U("dyPrepNone")}</p>`}
   <form class="dy-add" id="dyPrepF"><label class="sr" for="dyPrepIn">${U("dyPrepPh")}</label><input id="dyPrepIn" type="text" placeholder="${esc(U("dyPrepPh"))}" autocomplete="off"><button class="btn ghost" type="submit">${U("dyAdd")}</button></form>
@@ -2776,6 +2813,8 @@ function bindDyNext(){
  $("#dyPrepF").onsubmit=e=>{ e.preventDefault(); const v=$("#dyPrepIn").value.trim(); if(!v) return; diary.next.prep.push({t:v,done:false}); dySave(); repaint(); $("#dyPrepIn").focus(); };
  $("#dyQF").onsubmit=e=>{ e.preventDefault(); const v=$("#dyQIn").value.trim(); if(!v) return; diary.qs.own.push({id:dyId(),t:v}); dySave(); repaint(); $("#dyQIn").focus(); };
  $("#dyEditNext").onclick=()=>dyOpenForm(null,"next");
+ const cb=$("#dyCalBtn"); if(cb) cb.onclick=()=>{ const o=$("#dyCalOpts"); o.hidden=!o.hidden; cb.setAttribute("aria-expanded",!o.hidden); };
+ const ic=$("#dyIcs"); if(ic) ic.onclick=dyIcs;
  const ln=$("#dyLogNow"); if(ln) ln.onclick=()=>dyOpenForm();
  const s1=box.querySelector("[data-stage1]"); if(s1) s1.onclick=e=>{ e.preventDefault(); goStage(0); };
 }
@@ -2804,6 +2843,29 @@ function bindDyVisits(){
  document.querySelectorAll("[data-delyes]").forEach(b=>b.onclick=()=>{ const gone=diary.visits.find(v=>v.id===b.dataset.delyes); if(gone) DYDB.fdel((gone.files||[]).map(x=>x.id)).catch(()=>{}); diary.visits=diary.visits.filter(v=>v.id!==b.dataset.delyes); dyDelId=null; if(dyFam.id===b.dataset.delyes) dyFam.id=null; dySave(); const y=scrollY; render(); scrollTo(0,y); });
 }
 function dyRepaintVisits(){ const ol=document.querySelector(".dy-tl"); if(!ol) return; ol.innerHTML=dySorted().reverse().map(dyVisitItem).join(""); bindDyVisits(); dyFillThumbs(); }
+
+/* ---------- My Journey: calendar (.ics file or Google Calendar link; no server, no account) ---------- */
+function dyCalText(){
+ const n=diary.next, P=Object.fromEntries(DY_PREP);
+ const prep=n.prep.filter(p=>!p.done).map(p=>"- "+(p.k?L(P[p.k]):p.t));
+ const qs=dyQList().filter(q=>!diary.qs.asked[q.id]).map(q=>"- "+q.t);
+ const title=(n.what?n.what:U("dyCalVisit"))+(diary.place?" · "+diary.place:"");
+ const body=[prep.length?U("dyCalPrep")+":\n"+prep.join("\n"):"",qs.length?U("dyCalQs")+":\n"+qs.join("\n"):""].filter(Boolean).join("\n\n");
+ return {title,body,urine:n.prep.some(p=>p.k==="urine24")};
+}
+const dyYmd=(d,add)=>{ const x=new Date(d+"T00:00:00"); x.setDate(x.getDate()+(add||0)); return x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0"); };
+function dyGcal(){ const n=diary.next, c=dyCalText(); return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(c.title)+"&dates="+dyYmd(n.date)+"/"+dyYmd(n.date,1)+"&details="+encodeURIComponent(c.body+"\n\nmykidney.riril.dev")+(diary.place?"&location="+encodeURIComponent(diary.place):""); }
+function dyIcs(){
+ const n=diary.next, c=dyCalText(), x=t=>t.replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g,"\\n");
+ const stamp=new Date().toISOString().replace(/[-:]/g,"").replace(/\.\d+/,"");
+ const ev=(uid,day,sum,desc,trig,alarm,home)=>["BEGIN:VEVENT","UID:"+uid+"@mykidney.riril.dev","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+dyYmd(day),"DTEND;VALUE=DATE:"+dyYmd(day,1),"SUMMARY:"+x(sum),desc?"DESCRIPTION:"+x(desc):"",!home&&diary.place?"LOCATION:"+x(diary.place):"","TRANSP:TRANSPARENT","BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+x(alarm),"TRIGGER:"+trig,"END:VALARM","END:VEVENT"].filter(Boolean);
+ let lines=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//My Kidney//My Journey//EN","CALSCALE:GREGORIAN","METHOD:PUBLISH"];
+ lines=lines.concat(ev("visit-"+dyYmd(n.date),n.date,c.title,c.body,"-PT6H",c.title));
+ if(c.urine){ const pd=dyYmd(n.date,-1); lines=lines.concat(ev("urine-"+pd,pd.slice(0,4)+"-"+pd.slice(4,6)+"-"+pd.slice(6),U("dyCalStart"),U("dyCalStartD"),"PT7H",U("dyCalStart"),true)); }
+ lines.push("END:VCALENDAR");
+ const blob=new Blob([lines.join("\r\n")+"\r\n"],{type:"text/calendar"});
+ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="mykidney-visit-"+n.date+".ics"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1000);
+}
 
 /* ---------- My Journey: the 2-minute debrief (one question per screen) ---------- */
 function dyOpenForm(v,mode){
@@ -2906,6 +2968,23 @@ async function dyFillThumbs(pending){
   if(/^image/.test(dyURLs[id+"t"])){ const th=a.querySelector(".th"); if(th&&!th.firstChild) th.innerHTML=`<img src="${dyURLs[id]}" alt="">`; }
  }
 }
+async function dyViewFile(id,name){
+ let b; try{ b=await DYDB.fget(id); }catch(e){} if(!b) return;
+ const url=dyURLs[id]||(dyURLs[id]=URL.createObjectURL(b)), pdf=/pdf/.test(b.type), wide=matchMedia("(pointer:fine)").matches;
+ const prev=document.activeElement, el=document.createElement("div");
+ el.className="dy-viewer"; el.setAttribute("role","dialog"); el.setAttribute("aria-modal","true"); el.setAttribute("aria-label",name);
+ const file=new File([b],name,{type:b.type}), canShare=navigator.canShare&&navigator.canShare({files:[file]});
+ el.innerHTML=`<div class="bar"><b>${esc(name)}</b>${canShare?`<button type="button" data-vshare>${U("dyShareFile")}</button>`:`<a href="${url}" download="${esc(name)}">${U("dyShareFile")}</a>`}<button type="button" data-vclose>${U("dyClose")}</button></div>
+  <div class="body">${!pdf?`<img src="${url}" alt="${esc(name)}">`:wide?`<iframe src="${url}" title="${esc(name)}"></iframe>`:`<div class="pdf"><p>${U("dyPdfTip")}</p><a class="btn" href="${url}" target="_blank" rel="noopener" style="background:#fff;color:var(--ink)">${U("dyOpen")} PDF</a></div>`}</div>`;
+ document.body.appendChild(el); document.documentElement.style.overflow="hidden";
+ const close=()=>{ el.remove(); document.documentElement.style.overflow=""; document.removeEventListener("keydown",key); if(prev) prev.focus(); };
+ const key=e=>{ if(e.key==="Escape") close(); };
+ document.addEventListener("keydown",key);
+ el.querySelector("[data-vclose]").onclick=close; el.querySelector("[data-vclose]").focus();
+ const sh=el.querySelector("[data-vshare]"); if(sh) sh.onclick=()=>navigator.share({files:[file],title:name}).catch(()=>{});
+ el.onclick=e=>{ if(e.target===el||e.target.classList.contains("body")) close(); };
+}
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-fid]"); if(!a||e.metaKey||e.ctrlKey) return; e.preventDefault(); dyViewFile(a.dataset.fid,a.querySelector(".nm").textContent); });
 async function dyShrink(file){ // big phone photos: resize to 2000px JPEG so the diary stays small
  if(!/^image\/(jpeg|png|webp)/.test(file.type)||file.size<1.5e6) return file;
  try{ const bmp=await createImageBitmap(file), k=Math.min(1,2000/Math.max(bmp.width,bmp.height)); const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k); c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
@@ -2913,21 +2992,24 @@ async function dyShrink(file){ // big phone photos: resize to 2000px JPEG so the
 }
 
 /* ---------- My Journey: family update ---------- */
+const dyCap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const dyLc=t=>/^[A-Z]{2}/.test(t)?t:t.charAt(0).toLowerCase()+t.slice(1);
 function dyMessage(v,lg,long,inc){
  const ms=lg==="ms", T=(e,m)=>ms?m:e, lines=[], num=dyNum(v);
  const day=d=>dyFmt(d,lg,{weekday:"long",day:"numeric",month:"long"});
  lines.push(T(`Update from my hospital visit${v.place?" at "+v.place:""} (${day(v.date)}):`,`Berita lawatan saya${v.place?" ke "+v.place:""} (${day(v.date)}):`));
  if(long) lines.push(T(`This was visit ${num} of my donor evaluation.`,`Ini lawatan ke-${num} untuk penilaian penderma saya.`));
- const done=(v.done||[]).map(t=>dyTL(t,lg)).concat(v.other?[v.other]:[]);
- if(inc.done&&done.length) lines.push("• "+T("Done: ","Dibuat: ")+done.join(", ").toLowerCase().replace(/^./,c=>c.toUpperCase()).replace(/\bct\b/gi,"CT").replace(/\becg\b/gi,"ECG").replace(/\bx-ray\b/gi,"X-ray").replace(/\bic\b/gi,"IC"));
+ const ids=v.done||[], done=ids.filter(t=>!DY_FAMP[t]).map(t=>DY_FAMN[t]?DY_FAMN[t][lg]:dyLc(dyTL(t,lg))).concat(v.other?[dyLc(v.other)]:[]), met=ids.filter(t=>DY_FAMP[t]).map(t=>DY_FAMP[t][lg]);
+ if(inc.done&&done.length) lines.push("• "+T("Done: ","Dibuat: ")+dyCap(done.join(", ")));
+ if(inc.done&&met.length) lines.push("• "+T("Saw: ","Berjumpa: ")+met.join(", "));
  if(inc.said&&(v.said&&v.said!=="none"||v.note)){
   const s=v.said&&v.said!=="none"&&v.said!=="unsure"?DY_S[v.said][lg]:"";
   const said=s+(long&&v.note?(s?" (":"")+v.note+(s?")":""):"");
   if(said) lines.push("• "+T("Doctor said: ","Kata doktor: ")+said);
  }
  if(inc.next&&(v.nextDate||v.nextWhat)){
-  lines.push("• "+T("Next visit: ","Lawatan seterusnya: ")+(v.nextDate?day(v.nextDate):"")+(v.nextDate&&v.nextWhat?", ":"")+(v.nextWhat||""));
-  if(long&&(v.prep||[]).length) lines.push("• "+T("Before then: ","Sebelum itu: ")+v.prep.map(p=>p.k?Object.fromEntries(DY_PREP)[p.k][lg]:p.t).join(", ").toLowerCase().replace(/\bic\b/gi,"IC"));
+  lines.push("• "+T("Next visit: ","Lawatan seterusnya: ")+(v.nextDate?day(v.nextDate):"")+(v.nextDate&&v.nextWhat?", ":"")+(v.nextDate?dyLc(v.nextWhat||""):(v.nextWhat||"")));
+  if(long&&(v.prep||[]).length) lines.push("• "+T("Before then: ","Sebelum itu: ")+dyCap(v.prep.map(p=>dyLc(p.k?Object.fromEntries(DY_PREP)[p.k][lg]:p.t)).join(", ")));
  }
  if(inc.ok) lines.push("", T("I'm doing okay.","Saya okay."));
  return lines.join("\n");
@@ -2975,7 +3057,7 @@ function paintDySafe(){
   ${inst}
   ${dyPersisted===true?`<p class="small" style="margin:0">${ICO.check} ${U("dyPersist")}</p>`:dyPersisted===false&&diary.visits.length?`<p class="small" style="margin:0">${U("dyNoPersist")}</p>`:""}
   <hr style="border:0;border-top:1px solid var(--rule);margin:4px 0">
-  <div class="row" id="dyWipeRow"><button type="button" class="btn quiet" id="dyWipe" style="color:var(--kidney)">${U("dyWipe")}</button></div>`;
+  <div class="row" id="dyWipeRow"><button type="button" class="btn quiet" id="dyWipe" style="color:var(--kidney);padding-left:0">${U("dyWipe")}</button></div>`;
  $("#dyBk").onclick=dyBackup;
  $("#dyRsIn").onchange=e=>{ const file=e.target.files[0]; if(file) dyRestore(file); e.target.value=""; };
  const ib=$("#dyInst"); if(ib) ib.onclick=()=>{ dyInstallEvt.prompt(); dyInstallEvt.userChoice.finally(()=>{ dyInstallEvt=null; paintDySafe(); }); };
