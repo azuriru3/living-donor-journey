@@ -98,6 +98,20 @@ html{scrollbar-color:var(--rule-strong) var(--paper)}
 .plate .fade{opacity:0;animation:fade .8s ease-out 1.1s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes fade{to{opacity:1}}
+.plate-box{position:relative}
+.plate-box canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;opacity:0;transition:opacity .9s ease;touch-action:pan-y;cursor:grab}
+.plate-box svg{position:relative;z-index:1}
+.plate-box .art{transition:opacity .6s ease}
+.plate-box.is3d canvas{opacity:1}
+.plate-box.is3d .art{opacity:0}
+.plate-box.is3d svg{pointer-events:none}
+.plate .giv{transition:opacity .6s ease}
+.plate.after .giv{opacity:.12}
+.plate-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:20px}
+.plate-ctl .chips{margin:0}
+.plate-hint{font-size:.85rem;color:var(--muted);opacity:0;transition:opacity .6s}
+.plate-box.is3d+.plate-ctl .plate-hint{opacity:1}
+.plate-cap{flex-basis:100%;margin:0;font-size:.92rem;line-height:1.55;color:var(--muted);min-height:4.65em;max-width:46ch}
 @media (prefers-reduced-motion: reduce){.plate .draw{stroke-dashoffset:0}.plate .fade{opacity:1}}
 
 .contents{padding:0 0 104px}
@@ -397,7 +411,7 @@ const UI = {
   stage:"Stage", finish:"Finish", myths:"Myth or fact", summary:"Summary",
   stepOf:(a,b)=>`Step ${a} of ${b}`, score:(c,t,q)=>`Scenarios right: ${c}/${t} · Questions saved: ${q}`,
   scenario:"Scenario", addQ:"Save questions for your transplant team", stageSources:"Sources for this stage",
-  back:"Back", next:"Next", toMyths:"Myth or fact round", toFinish:"See my summary", upNext:"Up next", contents:"Contents", plateStays:"This kidney|stays", plateGiven:"Kidney|given", plateBladder:"Bladder", plateUreter:"Ureter", plateAria:"Diagram of both kidneys seen from the front: one is given, one stays.", qsSub:"Tick the ones you want to ask. They are collected on your summary page.", coverFacts:(n)=>`10 stages, about 20 minutes, in English and Bahasa Malaysia, drawn from ${n} referenced sources.`, scoreRight:"scenarios right", scoreQs:"questions saved", mythsRight:"myth or fact correct",
+  back:"Back", next:"Next", toMyths:"Myth or fact round", toFinish:"See my summary", upNext:"Up next", contents:"Contents", plateStays:"This kidney|stays", plateGiven:"Kidney|given", plateBladder:"Bladder", plateUreter:"Ureter", plateAria:"Diagram of both kidneys seen from the front: one is given, one stays.", plateBefore:"Before donation", plateAfter:"After donation", plateHint:"Drag to turn", plateCap0:"Most people are born with two kidneys. One healthy kidney can do the work of both.", plateCap1:"The surgeon clips the artery, vein and ureter, then removes the kidney through small keyhole cuts. The kidney that stays grows a little and takes on the work.", qsSub:"Tick the ones you want to ask. They are collected on your summary page.", coverFacts:(n)=>`10 stages, about 20 minutes, in English and Bahasa Malaysia, drawn from ${n} referenced sources.`, scoreRight:"scenarios right", scoreQs:"questions saved", mythsRight:"myth or fact correct",
   notQuite:"Not quite. ", correctHi:"The correct answer is highlighted in green.",
   mythTitle:"Myth or fact? A quick round", mythIntro:"Decide whether each statement is a myth or a fact. These are things people often hear about living donation.",
   myth:"Myth", fact:"Fact", itsMyth:"It's a myth.", itsFact:"It's a fact.",
@@ -433,7 +447,7 @@ const UI = {
   stage:"Peringkat", finish:"Tamat", myths:"Mitos atau fakta", summary:"Ringkasan",
   stepOf:(a,b)=>`Langkah ${a} daripada ${b}`, score:(c,t,q)=>`Senario betul: ${c}/${t} · Soalan disimpan: ${q}`,
   scenario:"Senario", addQ:"Simpan soalan untuk pasukan transplan anda", stageSources:"Sumber bagi peringkat ini",
-  back:"Kembali", next:"Seterusnya", toMyths:"Pusingan mitos atau fakta", toFinish:"Lihat ringkasan saya", upNext:"Seterusnya", contents:"Kandungan", plateStays:"Buah pinggang|ini kekal", plateGiven:"Buah pinggang|yang diderma", plateBladder:"Pundi kencing", plateUreter:"Ureter", plateAria:"Rajah kedua-dua buah pinggang dilihat dari depan: satu diderma, satu kekal.", qsSub:"Tandakan soalan yang ingin anda tanya. Semuanya dikumpulkan di halaman ringkasan.", coverFacts:(n)=>`10 peringkat, kira-kira 20 minit, dalam Bahasa Inggeris dan Bahasa Malaysia, berdasarkan ${n} sumber rujukan.`, scoreRight:"senario betul", scoreQs:"soalan disimpan", mythsRight:"mitos atau fakta betul",
+  back:"Kembali", next:"Seterusnya", toMyths:"Pusingan mitos atau fakta", toFinish:"Lihat ringkasan saya", upNext:"Seterusnya", contents:"Kandungan", plateStays:"Buah pinggang|ini kekal", plateGiven:"Buah pinggang|yang diderma", plateBladder:"Pundi kencing", plateUreter:"Ureter", plateAria:"Rajah kedua-dua buah pinggang dilihat dari depan: satu diderma, satu kekal.", plateBefore:"Sebelum derma", plateAfter:"Selepas derma", plateHint:"Seret untuk pusing", plateCap0:"Kebanyakan orang dilahirkan dengan dua buah pinggang. Sebuah buah pinggang yang sihat boleh melakukan kerja kedua-duanya.", plateCap1:"Pakar bedah mengklip arteri, vena dan ureter, kemudian mengeluarkan buah pinggang melalui hirisan kecil (laparoskopi). Buah pinggang yang kekal membesar sedikit dan mengambil alih kerjanya.", qsSub:"Tandakan soalan yang ingin anda tanya. Semuanya dikumpulkan di halaman ringkasan.", coverFacts:(n)=>`10 peringkat, kira-kira 20 minit, dalam Bahasa Inggeris dan Bahasa Malaysia, berdasarkan ${n} sumber rujukan.`, scoreRight:"senario betul", scoreQs:"soalan disimpan", mythsRight:"mitos atau fakta betul",
   notQuite:"Kurang tepat. ", correctHi:"Jawapan yang betul ditandakan dengan warna hijau.",
   mythTitle:"Mitos atau fakta? Pusingan pantas", mythIntro:"Tentukan sama ada setiap kenyataan ialah mitos atau fakta. Ini perkara yang sering didengar orang tentang pendermaan semasa hidup.",
   myth:"Mitos", fact:"Fakta", itsMyth:"Ini mitos.", itsFact:"Ini fakta.",
@@ -952,30 +966,118 @@ function plateSVG(){
  let vert=""; for(let y=62;y<340;y+=22) vert+=`<rect x="163" y="${y}" width="34" height="17" rx="6" fill="var(--paper-2)" stroke="var(--rule)" stroke-width="1"/>`;
  return `<svg viewBox="-80 20 520 410" role="img" aria-label="${esc(U("plateAria"))}">
  <defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--stamp)" stroke-width="1.6" opacity=".55"/></pattern></defs>
+ <g class="art">
  <g class="fade">${vert}</g>
  <path class="draw" style="--len:100" pathLength="100" d="M172 48V350" stroke="var(--stamp)" stroke-width="8" opacity=".42" fill="none" stroke-linecap="round"/>
  <path class="draw" style="--len:100" pathLength="100" d="M189 44V350" stroke="var(--kidney)" stroke-width="6.5" opacity=".5" fill="none" stroke-linecap="round"/>
  <path class="draw" style="--len:100" pathLength="100" d="M172 174C154 174 140 177 126 180" stroke="var(--stamp)" stroke-width="4.5" opacity=".5" fill="none" stroke-linecap="round"/>
  <path class="draw" style="--len:100" pathLength="100" d="M189 166C162 164 144 167 128 171" stroke="var(--kidney)" stroke-width="3.5" opacity=".6" fill="none" stroke-linecap="round"/>
- <path class="draw" style="--len:100" pathLength="100" d="M172 162C198 159 216 160 233 164" stroke="var(--stamp)" stroke-width="4.5" opacity=".5" fill="none" stroke-linecap="round"/>
- <path class="draw" style="--len:100" pathLength="100" d="M189 152C206 150 220 151 232 155" stroke="var(--kidney)" stroke-width="3.5" opacity=".6" fill="none" stroke-linecap="round"/>
  <path class="draw" style="--len:100" pathLength="100" d="M127 196C131 258 152 306 166 352" stroke="var(--ink)" stroke-width="1.8" fill="none"/>
+ <g class="giv">
  <path class="draw" style="--len:100" pathLength="100" d="M232 182C229 252 208 304 194 352" stroke="var(--ink)" stroke-width="1.8" fill="none"/>
+ </g>
  <ellipse class="fade" cx="180" cy="372" rx="38" ry="25" fill="var(--paper-2)" stroke="var(--ink)" stroke-width="1.6"/>
  <path class="fade" d="${kL}" fill="var(--kidney)"/>
  <path class="draw" style="--len:100" pathLength="100" d="${kL}" fill="none" stroke="color-mix(in srgb,var(--kidney) 70%,#000)" stroke-width="1.6"/>
+ <g class="giv">
+ <path class="draw" style="--len:100" pathLength="100" d="M172 162C198 159 216 160 233 164" stroke="var(--stamp)" stroke-width="4.5" opacity=".5" fill="none" stroke-linecap="round"/>
+ <path class="draw" style="--len:100" pathLength="100" d="M189 152C206 150 220 151 232 155" stroke="var(--kidney)" stroke-width="3.5" opacity=".6" fill="none" stroke-linecap="round"/>
  <path class="fade" d="${kR}" fill="url(#hatch)"/>
  <path class="draw" style="--len:100" pathLength="100" d="${kR}" fill="none" stroke="var(--stamp)" stroke-width="2.2" stroke-dasharray="5 4"/>
+ </g>
+ </g>
  <g class="fade" fill="none" stroke="var(--ink)" stroke-width=".9">
-  <path d="M66 200L20 250H-76"/><path d="M294 190L340 250H436"/><path d="M210 300L250 330H436"/><path d="M218 372L250 400H436"/>
+  <path data-lead="0" d="M66 200L20 250H-76"/><path data-lead="1" d="M294 190L340 250H436"/><path data-lead="2" d="M210 300L250 344H436"/><path data-lead="3" d="M218 372L250 400H436"/>
  </g>
  <g class="fade">
   ${tl(U("plateStays"),-76,272,"lbl","start")}
   ${tl(U("plateGiven"),436,272,"lbl","end")}
-  ${tl(U("plateUreter"),436,322,"lbl-s","end")}
+  ${tl(U("plateUreter"),436,336,"lbl-s","end")}
   ${tl(U("plateBladder"),436,392,"lbl-s","end")}
  </g>
 </svg>`;
+}
+
+/* ---------- Cover plate in 3D: loaded after first paint, the line drawing stays as fallback ---------- */
+let plateMode=0;
+const K3={};
+function webglOK(){ try{ const c=document.createElement("canvas"); return !!(window.WebGLRenderingContext&&(c.getContext("webgl2")||c.getContext("webgl"))); }catch(e){ return false; } }
+function queueKidney3D(box){
+ if(!box||K3.failed) return;
+ K3.box=box;
+ if(K3.ready) return attach3D();
+ if(K3.loading) return;
+ if(!webglOK()||(navigator.connection&&navigator.connection.saveData)){ K3.failed=true; return; }
+ K3.loading=true;
+ const go=()=>{ const s=document.createElement("script"); s.src="vendor/three.min.js"; s.async=true;
+  s.onload=()=>{ try{ build3D(); K3.ready=true; attach3D(); }catch(e){ K3.failed=true; console.warn("3D plate off:",e); } };
+  s.onerror=()=>{ K3.failed=true; }; document.head.appendChild(s); };
+ ("requestIdleCallback" in window)?requestIdleCallback(go,{timeout:1500}):setTimeout(go,600);
+}
+function build3D(){
+ const T=THREE, css=getComputedStyle(document.documentElement), col=v=>new T.Color(css.getPropertyValue(v).trim()||"#888");
+ const RED=col("--kidney"), BLUE=col("--stamp"), BONE=col("--paper-2");
+ const r=new T.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(devicePixelRatio||1,2));
+ const sc=new T.Scene(), cam=new T.PerspectiveCamera(30,520/410,.1,100); cam.position.set(0,-.4,12.6); cam.lookAt(0,-.55,0);
+ sc.add(new T.HemisphereLight(0xfffaf0,0xb8ab8a,.62)); const dl=new T.DirectionalLight(0xffffff,.5); dl.position.set(3,5,7); sc.add(dl);
+ const g=new T.Group(); sc.add(g);
+ const M=(c,o)=>new T.MeshStandardMaterial(Object.assign({color:c.clone?c.clone():new T.Color(c),roughness:.62,metalness:0,transparent:true},o||{}));
+ const V=a=>new T.Vector3(a[0],a[1],a[2]);
+ const bean=s=>{ const q=new T.SphereGeometry(1,64,40),p=q.attributes.position; for(let i=0;i<p.count;i++){ const x=p.getX(i),y=p.getY(i); p.setX(i,x-s*Math.exp(-y*y/.12)*Math.max(0,x*s)*.55); } q.computeVertexNormals(); return q; };
+ const tube=(pts,rad,c)=>new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(V)),48,rad,14,false),M(c));
+ const add=m=>{ g.add(m); return m; };
+ for(let y=-2.3;y<2.2;y+=.56){ const v=add(new T.Mesh(new T.CylinderGeometry(.3,.3,.4,28),M(BONE,{roughness:1,opacity:.9}))); v.position.set(0,y,-.8); }
+ const ao=add(new T.Mesh(new T.CylinderGeometry(.13,.13,4.7,24),M(RED,{opacity:.6}))); ao.position.set(.28,-.25,0);
+ const ivc=add(new T.Mesh(new T.CylinderGeometry(.16,.16,4.7,24),M(BLUE,{opacity:.55}))); ivc.position.set(-.32,-.25,0);
+ const kept=add(new T.Mesh(bean(1),M(RED))); kept.position.set(-1.6,.05,0); kept.rotation.z=-.22;
+ const given=add(new T.Mesh(bean(-1),M(RED))); given.position.set(1.6,.35,0); given.rotation.z=.22;
+ [kept,given].forEach(k=>k.scale.set(.62,1.05,.42));
+ add(tube([[.28,.5,0],[0,.45,-.28],[-.6,.3,-.15],[-1.22,.15,0]],.065,RED));
+ add(tube([[-1.22,0,.05],[-.8,.05,.05],[-.32,.1,0]],.085,BLUE));
+ add(tube([[-1.25,-.1,0],[-1.05,-.8,.05],[-.8,-1.9,.1],[-.45,-2.75,.3]],.05,0x3a3f4a));
+ const gArt=add(tube([[.28,.55,.05],[.8,.6,0],[1.25,.45,0]],.07,RED));
+ const gVein=add(tube([[1.22,.32,.08],[.7,.36,.32],[.28,.32,.32],[-.32,.25,.12]],.085,BLUE));
+ const gUre=add(tube([[1.25,.2,0],[1.05,-.6,.05],[.8,-1.8,.1],[.45,-2.75,.3]],.05,0x3a3f4a));
+ const bl=add(new T.Mesh(new T.SphereGeometry(.68,48,32),M(BONE,{roughness:.8}))); bl.position.set(0,-3.12,.35); bl.scale.set(1,.72,.85);
+ const clips=[[.52,.58,.04],[.56,.35,.34],[.74,-2.05,.13]].map(p=>{ const c=add(new T.Mesh(new T.BoxGeometry(.22,.09,.22),M(0x6b7280,{metalness:.5,roughness:.35,opacity:0}))); c.position.set(p[0],p[1],p[2]); return c; });
+ Object.assign(K3,{T,r,sc,cam,g,kept,given,givenSet:[given,gArt,gVein,gUre],clips,RED,BLUE,
+  anchors:[[-1.98,-.12,.12],[1.98,.2,.12],[.98,-1.2,.08],[.5,-3.2,.55]].map(V), elbows:[[20,250,-76],[340,250,436],[250,344,436],[250,400,436]],
+  yaw:0, pitch:0, idleFrom:performance.now(), reduce:matchMedia("(prefers-reduced-motion: reduce)").matches, visible:true});
+ const cv=r.domElement; cv.setAttribute("aria-hidden","true");
+ let drag=null;
+ cv.addEventListener("pointerdown",e=>{ drag={x:e.clientX,y:e.clientY,yaw:K3.yaw,pitch:K3.pitch}; cv.setPointerCapture(e.pointerId); cv.style.cursor="grabbing"; });
+ cv.addEventListener("pointermove",e=>{ if(!drag) return; K3.yaw=Math.max(-1.1,Math.min(1.1,drag.yaw+(e.clientX-drag.x)*.008)); if(e.pointerType==="mouse") K3.pitch=Math.max(-.3,Math.min(.3,drag.pitch+(e.clientY-drag.y)*.005)); K3.idleFrom=performance.now(); });
+ const end=()=>{ drag=null; cv.style.cursor=""; K3.idleFrom=performance.now(); };
+ cv.addEventListener("pointerup",end); cv.addEventListener("pointercancel",end);
+ K3.io=new IntersectionObserver(es=>{ K3.visible=es[0].isIntersecting; if(K3.visible) loop3D(); });
+ K3.ro=new ResizeObserver(()=>size3D());
+}
+function size3D(){ if(!K3.box) return; const w=K3.box.clientWidth,h=K3.box.clientHeight; if(!w||!h) return; K3.r.setSize(w,h,false); K3.cam.aspect=w/h; K3.cam.updateProjectionMatrix(); K3.w=w; K3.h=h; }
+function attach3D(){
+ const box=K3.box; if(!box||!box.isConnected) return;
+ K3.svg=box.querySelector("svg"); K3.leads=[...box.querySelectorAll("[data-lead]")];
+ box.insertBefore(K3.r.domElement,box.firstChild);
+ K3.io.disconnect(); K3.io.observe(box); K3.ro.disconnect(); K3.ro.observe(box);
+ size3D(); frame3D(performance.now());
+ requestAnimationFrame(()=>box.classList.add("is3d"));
+ loop3D();
+}
+function loop3D(){ if(K3.running) return; K3.running=true; const tick=t=>{ if(!K3.box||!K3.box.isConnected||!K3.visible){ K3.running=false; return; } frame3D(t); requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+function frame3D(t){
+ const k=K3, T=k.T, after=plateMode===1, ease=.07;
+ const idle=t-k.idleFrom;
+ if(!k.reduce&&idle>2500){ const target=Math.sin((t-k.idleFrom-2500)/2600)*.42; k.yaw+=(target-k.yaw)*Math.min(1,(idle-2500)/4000)*.04; k.pitch+=(0-k.pitch)*.02; }
+ k.g.rotation.y=k.yaw; k.g.rotation.x=k.pitch;
+ k.givenSet.forEach((m,i)=>{ const o=after?(i?.1:.22):1; m.material.opacity+=(o-m.material.opacity)*ease; m.material.depthWrite=m.material.opacity>.6; });
+ k.given.material.color.lerp(after?k.BLUE:k.RED,ease);
+ k.clips.forEach(c=>{ c.material.opacity+=((after?1:0)-c.material.opacity)*ease; });
+ const s=after?1.07:1; k.kept.scale.lerp(new T.Vector3(.62*s,1.05*s,.42*s),.05);
+ k.r.render(k.sc,k.cam);
+ if(!k.w) return;
+ k.g.updateMatrixWorld();
+ k.anchors.forEach((a,i)=>{ const p=a.clone().applyMatrix4(k.g.matrixWorld).project(k.cam);
+  const x=-80+(p.x+1)/2*520, y=20+(1-p.y)/2*410, e=k.elbows[i], L=k.leads[i];
+  if(L) L.setAttribute("d",`M${x.toFixed(1)} ${y.toFixed(1)}L${e[0]} ${e[1]}H${e[2]}`); });
 }
 
 /* ---------- Chrome ---------- */
@@ -1008,7 +1110,14 @@ function renderCover(){
    <div class="cta"><button class="btn" id="startBtn">${U("start")} ${ICO.right}</button><button class="btn quiet" id="reviewBtn">${U("review")}</button></div>
    <div class="notice">${U("coverDisc")}</div>
   </div>
-  <figure class="plate">${plateSVG()}</figure>
+  <figure class="plate${plateMode?" after":""}" id="plate">
+   <div class="plate-box">${plateSVG()}</div>
+   <figcaption class="plate-ctl">
+    <div class="chips" role="group" aria-label="${esc(U("plateAria"))}"><button data-m="0" class="${plateMode?"":"on"}" aria-pressed="${!plateMode}">${U("plateBefore")}</button><button data-m="1" class="${plateMode?"on":""}" aria-pressed="${!!plateMode}">${U("plateAfter")}</button></div>
+    <span class="plate-hint">${U("plateHint")}</span>
+    <p class="plate-cap" aria-live="polite">${U(plateMode?"plateCap1":"plateCap0")}</p>
+   </figcaption>
+  </figure>
  </section>
  <section class="contents" aria-labelledby="insideH">
   <div class="contents-h"><h2 id="insideH">${U("inside")}</h2><p class="small">${U("coverFacts")(REFS.length)}</p></div>
@@ -1021,6 +1130,14 @@ function renderCover(){
  $("#startBtn").onclick=()=>goStage(0);
  $("#reviewBtn").onclick=()=>{view="review";render();toTop();};
  document.querySelectorAll(".toc button").forEach(b=>b.onclick=()=>goStage(+b.dataset.i));
+ document.querySelectorAll("#plate .chips button").forEach(b=>b.onclick=()=>setPlateMode(+b.dataset.m));
+ queueKidney3D($("#plate .plate-box"));
+}
+function setPlateMode(m){
+ plateMode=m; const f=$("#plate"); if(!f) return;
+ f.classList.toggle("after",!!m);
+ f.querySelectorAll(".chips button").forEach(b=>{const on=+b.dataset.m===m; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);});
+ f.querySelector(".plate-cap").textContent=U(m?"plateCap1":"plateCap0");
 }
 
 /* ---------- Journey ---------- */
