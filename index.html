@@ -824,7 +824,7 @@ footer .in span{max-width:90ch}
 
 <script>
 /* ---------- Edition ---------- */
-const EDITION = {version:"1.1", checked:"2026-11-29"};
+const EDITION = {version:"1.2", checked:"2026-12-05"};
 
 /* ---------- UI strings ---------- */
 const UI = {
@@ -959,10 +959,14 @@ const REFS = [
  {t:"NKF Kidney Transplant Subsidy", o:"National Kidney Foundation of Malaysia", y:"2023", u:"https://nkf.org.my/patient-welfare/nkf-kidney-transplant-subsidy/"},
  {t:"The Cost of Dialysis in Malaysia: Haemodialysis and Continuous Ambulatory Peritoneal Dialysis (MOH centres, 2016–17 data: HD RM39,790 per patient per year). Malaysian Journal of Public Health Medicine", o:"Ministry of Health costing study", y:"2018", u:"https://search.bvsalud.org/gim/resource/en/wpr-780836"},
  {t:"Matas AJ, Rule AD. Long-term Medical Outcomes of Living Kidney Donors. Mayo Clin Proc", o:"PMC", y:"2022", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC9747133"},
- {t:"Rabbani MU et al. Health inequities in likelihood and time to renal recovery after living kidney donation", o:"PMC", y:"2024", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10947888"}
+ {t:"Rabbani MU et al. Health inequities in likelihood and time to renal recovery after living kidney donation", o:"PMC", y:"2024", u:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10947888"},
+ {t:"Mjøen G et al. Long-term risks for kidney donors. Kidney Int 86(1):162–167", o:"PubMed", y:"2014", u:"https://pubmed.ncbi.nlm.nih.gov/24284516/"},
+ {t:"Long-term mortality of living kidney donors: a systematic review and meta-analysis. International Urology and Nephrology", o:"Springer", y:"2021", u:"https://doi.org/10.1007/s11255-021-02854-2"},
+ {t:"Living kidney donation: after donating your kidney", o:"MyHealth Alberta (Canada)", y:"n.d.", u:"https://myhealth.alberta.ca/KidneyTransplant/living-kidney-donation/after-donation"},
+ {t:"Yahya R et al. From MOSS to MyKAS: improving kidney allocation system in Malaysia", o:"Malaysian Society of Nephrology", y:"n.d.", u:"https://app.msn.org.my/enrr/doc/From%20MOSS%20to%20MyKAS_Final-forMSN.pdf"}
 ];
 /* reference numbers (1-based) per stage */
-const STAGE_REFS = [[17,13,16,12],[2,1],[4,5],[1,2],[1,2,3,11],[2,15],[6,9,2],[8,2],[18,7,10],[2,7]];
+const STAGE_REFS = [[17,13,16,12],[2,1],[4,5],[1,2],[1,2,3,11],[2,15],[6,9,2],[8,2],[18,7,10,19,20],[2,7,21,22]];
 
 /* ---------- Claims for clinician review (English, linked to refs) ---------- */
 const CLAIMS = [
@@ -993,13 +997,13 @@ const CLAIMS = [
  [7,"Return to work averages 2–4 weeks after laparoscopic surgery and 4–7 weeks after open surgery.",[8]],
  [7,"MOH advises avoiding heavy lifting for 4–6 weeks; MOH forms allow a recovery period of 4–12 weeks.",[2]],
  [8,"Donors lose about 50% of GFR at nephrectomy, with partial compensation by the remaining kidney afterwards.",[18]],
- [8,"Donation does not shorten life expectancy.",[7]],
+ [8,"Most studies find no increase in long-term mortality after donation (2021 meta-analysis), but a Norwegian cohort with long follow-up found higher all-cause mortality (hazard ratio 1.30).",[20,19]],
  [8,"Under 1% of donors develop kidney failure; Norwegian cohort: 0.47% of donors vs 0.06% of matched healthy non-donors (median ~19 years).",[7,10]],
  [8,"Female donors have somewhat higher risk of gestational hypertension, pre-eclampsia and gestational diabetes.",[7]],
  [8,"The MOH leaflet (2011) states donation does not increase future kidney disease risk; this simulator follows newer evidence of a small increase.",[2,10]],
  [9,"Donors need lifelong follow-up, including at least annual blood pressure, urine protein and kidney function checks.",[2,7]],
- [9,"Donors are advised to avoid regular NSAID use.",[]],
- [9,"Donors with later kidney failure may receive waiting-list priority in some countries; Malaysian practice to be confirmed.",[]]
+ [9,"Donors are advised to avoid regular NSAID use.",[21]],
+ [9,"Under MyKAS (Malaysian deceased-donor kidney allocation, from 2020), kidney donors who develop kidney failure are prioritised first among eligible patients of the same blood group.",[22]]
 ];
 
 
@@ -1321,7 +1325,7 @@ const STAGES = [
  body:{
  en:`<ul class="facts">
   <li>Right after surgery you lose about <b>half</b> of your kidney filtering capacity. Your remaining kidney then grows and partly makes up for it.</li>
-  <li><b>Lifespan:</b> studies have found that donating doesn't shorten life. Donors are screened to be healthy in the first place.</li>
+  <li><b>Lifespan:</b> most studies find that donors are no more likely to die than similar healthy people. One long Norwegian study did find a higher risk of death many years later. Ask your transplant team what this means for you.</li>
   <li><b>Kidney failure:</b> less than 1% of donors develop it. That's small, but higher than for equally healthy people who didn't donate. In a large Norwegian study, about 47 in 10,000 donors developed kidney failure over roughly 19 years, compared with about 6 in 10,000 similar healthy non-donors. See the risk lab in Stage 7.</li>
   <li><b>Blood pressure</b> can be slightly higher in later years. It's managed like anyone else's.</li>
   <li><b>Pregnancy</b> (female donors): you can still have children, but there's a somewhat higher risk of high blood pressure, pre-eclampsia and gestational diabetes. Discuss this if you plan to have children.</li>
@@ -1330,7 +1334,7 @@ const STAGES = [
  <div class="note">MOH's 2011 donor leaflet says donation doesn't raise the future risk of kidney disease. Large studies published since 2014 have found a small increase. This page follows the newer evidence. Ask your team how they explain it.</div>`,
  ms:`<ul class="facts">
   <li>Sejurus selepas pembedahan, anda kehilangan kira-kira <b>separuh</b> daripada keupayaan penapisan buah pinggang. Buah pinggang yang tinggal kemudiannya membesar dan menggantikan sebahagian daripada fungsi itu.</li>
-  <li><b>Jangka hayat:</b> kajian mendapati menderma tidak memendekkan hayat. Penderma memang disaring supaya sihat sejak awal.</li>
+  <li><b>Jangka hayat:</b> kebanyakan kajian mendapati penderma tidak lebih cenderung meninggal dunia berbanding orang sihat yang setara. Namun satu kajian jangka panjang di Norway mendapati risiko kematian yang lebih tinggi bertahun-tahun kemudian. Tanya pasukan transplan anda apa maksudnya untuk anda.</li>
   <li><b>Kegagalan buah pinggang:</b> kurang daripada 1% penderma mengalaminya. Ia kecil, tetapi lebih tinggi berbanding orang yang sama sihat tetapi tidak menderma. Dalam satu kajian besar di Norway, kira-kira 47 dalam 10,000 penderma mengalami kegagalan buah pinggang dalam tempoh kira-kira 19 tahun, berbanding kira-kira 6 dalam 10,000 orang sihat yang tidak menderma. Lihat makmal risiko di Peringkat 7.</li>
   <li><b>Tekanan darah</b> mungkin sedikit lebih tinggi pada tahun-tahun kemudian. Ia dikawal seperti orang lain.</li>
   <li><b>Kehamilan</b> (penderma wanita): anda masih boleh mempunyai anak, tetapi risiko tekanan darah tinggi, preeklampsia dan kencing manis semasa hamil adalah sedikit lebih tinggi. Bincangkan perkara ini jika anda merancang untuk mempunyai anak.</li>
@@ -1359,7 +1363,7 @@ const STAGES = [
   <li><b>Everyday habits:</b> keep a healthy weight, don't smoke, stay active, drink enough water, and get diabetes or high blood pressure treated early if they appear.</li>
   <li><b>Tell your doctors</b> you have one kidney before any scans with contrast dye, new medicines or surgery.</li>
   <li><b>Contact sports:</b> ask your doctor about activities with a high risk of a hard blow to the side of the body.</li>
-  <li>Donors who later develop kidney failure may get priority on transplant waiting lists in some countries. Ask how this works in Malaysia.</li>
+  <li>If a donor later develops kidney failure, Malaysia's kidney allocation system (MyKAS, from 2020) puts kidney donors first among eligible patients of the same blood group. You would still need to qualify for the waiting list, and a kidney is not guaranteed. Ask whether these rules are still current.</li>
  </ul>`,
  ms:`<ul class="facts">
   <li><b>Pemeriksaan seumur hidup:</b> sekurang-kurangnya setahun sekali, periksa tekanan darah, protein dalam air kencing dan fungsi buah pinggang (kreatinin darah/eGFR).</li>
@@ -1367,7 +1371,7 @@ const STAGES = [
   <li><b>Tabiat harian:</b> kekalkan berat badan yang sihat, jangan merokok, kekal aktif, minum air secukupnya, dan dapatkan rawatan awal jika kencing manis atau tekanan darah tinggi muncul.</li>
   <li><b>Beritahu doktor anda</b> bahawa anda mempunyai satu buah pinggang sebelum sebarang imbasan yang menggunakan pewarna kontras, ubat baharu atau pembedahan.</li>
   <li><b>Sukan lasak:</b> tanya doktor anda tentang aktiviti yang berisiko tinggi menyebabkan hentakan kuat di bahagian sisi badan.</li>
-  <li>Di sesetengah negara, penderma yang kemudiannya mengalami kegagalan buah pinggang mungkin diberi keutamaan dalam senarai menunggu pemindahan. Tanya bagaimana perkara ini diuruskan di Malaysia.</li>
+  <li>Jika penderma kemudiannya mengalami kegagalan buah pinggang, sistem peruntukan buah pinggang Malaysia (MyKAS, sejak 2020) mengutamakan penderma buah pinggang dalam kalangan pesakit yang layak daripada kumpulan darah yang sama. Anda masih perlu memenuhi syarat senarai menunggu, dan buah pinggang tidak dijamin. Tanya sama ada peraturan ini masih terpakai.</li>
  </ul>`},
  q:{prompt:{en:"Five years after donating, which habit protects you most?",ms:"Lima tahun selepas menderma, tabiat manakah yang paling melindungi anda?"},
   opts:[

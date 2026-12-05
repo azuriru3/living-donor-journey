@@ -13,7 +13,7 @@ It takes you through 10 steps: how kidneys work, who can donate, blood group mat
 - A blood group checker, a grid of 10,000 people showing risk, and a chart of dialysis against transplant survival
 - Myth or fact quiz, a glossary, and a list of your questions that you can export
 - **Doctor review mode**: 34 key claims, each with its source. A doctor can mark each one *Accurate*, *Needs change* or *Unsure*, add notes, and copy the result as text
-- 18 numbered references (MOH Malaysia, medical papers, NICE)
+- 22 numbered references (MOH Malaysia, medical papers, NICE)
 - Works on phones, and works with a keyboard
 
 ## Run it
@@ -62,7 +62,7 @@ Everything is in `index.html`. The content is plain JavaScript data near the top
 - [ ] A native speaker and a doctor to check the Bahasa Malaysia text
 - [ ] Some MOH sources are from 2011. Check that they still apply
 - [ ] Nothing yet for transplant recipients or liver donation
-- [ ] Sources still needed for the NSAID advice and the waiting-list claims
+- [ ] Confirm that the MyKAS donor priority rule is still current
 - [ ] Ideas: Chinese and Tamil versions, offline use
 
 ## Other pages
